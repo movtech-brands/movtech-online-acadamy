@@ -80,8 +80,6 @@ table{width:100%;border-collapse:collapse;font-size:12px;min-width:390px}
 th,td{border:1px solid #DCE7EF;padding:10px;text-align:left}
 th{background:#EAF5FC;color:var(--navy)}
 td{background:white}
-
-/* Audio player */
 .audio-player{margin-top:20px;padding:15px 16px;background:#fff;border:1px solid #E1EAF1;border-radius:14px;box-shadow:0 4px 14px rgba(16,43,70,.045)}
 .audio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 .audio-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--navy)}
@@ -147,6 +145,65 @@ td{background:white}
 .enrolment-message.error{color:#B42318}
 .enrolment-message.success{color:var(--green)}
 
+/* Upgrade card */
+.upgrade-panel{
+ background:linear-gradient(135deg,#102B46,#075C99);
+ color:white;border-radius:18px;padding:25px;
+ margin-top:22px;box-shadow:var(--shadow);
+ animation:fadeUp .45s ease both;
+}
+.upgrade-panel h3{
+ font-family:Manrope,sans-serif;font-size:20px;margin-bottom:7px;
+}
+.upgrade-panel p{font-size:13px;color:#D9EAF7;margin-bottom:14px}
+.upgrade-price{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;padding:14px 0;
+ border-top:1px solid rgba(255,255,255,.18);
+ border-bottom:1px solid rgba(255,255,255,.18);
+ margin-bottom:16px;
+}
+.upgrade-price span{font-size:12px;color:#D9EAF7}
+.upgrade-price strong{font-size:23px;font-family:Manrope,sans-serif}
+.upgrade-panel .primary-btn{background:white;color:var(--navy)}
+.upgrade-panel .primary-btn:hover{background:#EAF5FC}
+.upgrade-note{font-size:11px!important;color:#D9EAF7!important;margin-top:12px!important;margin-bottom:0!important}
+
+/* Modal overlays */
+.modal-overlay{
+ position:fixed;inset:0;background:rgba(8,24,40,.68);
+ display:none;align-items:center;justify-content:center;
+ padding:18px;z-index:100;
+ backdrop-filter:blur(5px);
+}
+.modal-overlay.show{display:flex;animation:fadeIn .2s ease}
+.modal-box{
+ width:100%;max-width:450px;background:white;border-radius:21px;
+ padding:29px;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,.22);
+ animation:modalIn .3s ease;
+}
+.modal-icon{
+ width:60px;height:60px;border-radius:18px;
+ display:grid;place-items:center;background:var(--pale);
+ color:var(--blue);font-size:26px;font-weight:900;margin:0 auto 16px;
+}
+.modal-box h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:22px;margin-bottom:9px}
+.modal-box p{font-size:13px;color:var(--muted);margin-bottom:18px}
+.modal-actions{display:grid;gap:10px}
+.modal-actions button{width:100%}
+.payment-price{
+ padding:13px;background:#F0F7FC;border-radius:12px;
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:17px;gap:10px;
+}
+.payment-price span{font-size:12px;color:var(--muted)}
+.payment-price strong{font-size:21px;color:var(--navy);font-family:Manrope,sans-serif}
+.modal-footnote{font-size:10px!important;color:#8A98A5!important;margin-top:13px!important;margin-bottom:0!important}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 @media(max-width:650px){
  .container{margin:20px auto;padding:0 13px 40px}
  .hero{padding:25px 21px;border-radius:17px}
@@ -160,6 +217,8 @@ td{background:white}
  .topbar-inner{padding:11px 13px}
  .brand img{width:37px;height:37px}
  .enrolment-card{padding:25px 18px;margin:25px auto}
+ .modal-box{padding:23px 19px}
+ .upgrade-panel{padding:21px}
 }
 </style>
 </head>
@@ -181,7 +240,6 @@ td{background:white}
 
 <main class="container">
 
-<!-- Enrolment screen -->
 <section id="enrolmentView" class="hidden">
  <div class="enrolment-card">
   <div class="enrolment-icon">X</div>
@@ -198,7 +256,6 @@ td{background:white}
  </div>
 </section>
 
-<!-- Course page -->
 <section id="courseView" class="hidden">
 
  <div class="hero">
@@ -261,6 +318,28 @@ td{background:white}
   </div>
  </div>
 
+ <!-- Persistent upgrade card -->
+ <div class="upgrade-panel hidden" id="upgradePanel">
+  <h3>Ready for the next level?</h3>
+  <p>
+   Congratulations on completing Microsoft Excel Beginner!
+   Unlock Intermediate and Expert together and continue developing your Excel skills.
+  </p>
+
+  <div class="upgrade-price">
+   <span>One-time payment for both levels</span>
+   <strong>MWK 15,000</strong>
+  </div>
+
+  <button class="primary-btn" onclick="showPaymentPrompt()">
+   Unlock Intermediate & Expert →
+  </button>
+
+  <p class="upgrade-note">
+   You can return here whenever you are ready to upgrade.
+  </p>
+ </div>
+
 </section>
 
 <section class="lesson-view" id="lessonView">
@@ -283,12 +362,62 @@ td{background:white}
   <p>Answer all 10 questions. You need at least 6 correct answers to pass.</p>
  </div>
  <div class="assessment-card" id="questionsContainer"></div>
- <button class="primary-btn" style="margin-top:18px" onclick="submitAssessment()">Submit assessment</button>
+ <button class="primary-btn" style="margin-top:18px" id="submitAssessmentButton" onclick="submitAssessment()">Submit assessment</button>
  <div id="assessmentResult"></div>
  <button class="secondary-btn" style="margin-top:15px" onclick="showCourse()">← Back to course</button>
 </section>
 
 </main>
+
+<!-- Assessment invitation modal -->
+<div class="modal-overlay" id="assessmentPromptOverlay">
+ <div class="modal-box">
+  <div class="modal-icon">✓</div>
+  <h2>Beginner lessons completed!</h2>
+  <p>
+   Excellent work! You have successfully completed all eight Microsoft Excel
+   Beginner lessons. You are now ready to take your final assessment.
+  </p>
+  <div class="modal-actions">
+   <button class="primary-btn" onclick="startAssessmentFromPrompt()">
+    Start assessment →
+   </button>
+   <button class="secondary-btn" onclick="closeAssessmentPrompt()">
+    Maybe later
+   </button>
+  </div>
+ </div>
+</div>
+
+<!-- Upgrade/payment modal -->
+<div class="modal-overlay" id="paymentOverlay">
+ <div class="modal-box">
+  <div class="modal-icon">★</div>
+  <h2>Congratulations!</h2>
+  <p>
+   You have passed the Microsoft Excel Beginner assessment.
+   Continue your learning journey by unlocking Intermediate and Expert.
+  </p>
+
+  <div class="payment-price">
+   <span>One-time payment</span>
+   <strong>MWK 15,000</strong>
+  </div>
+
+  <div class="modal-actions">
+   <button class="primary-btn" onclick="beginPayment()">
+    Continue to payment →
+   </button>
+   <button class="secondary-btn" onclick="closePayment()">
+    Maybe later
+   </button>
+  </div>
+
+  <p class="modal-footnote">
+   Both higher levels are unlocked after successful payment verification.
+  </p>
+ </div>
+</div>
 
 <div class="footer">
  © <span id="year"></span> Movtech Academy • Learn. Practise. Grow.
@@ -310,13 +439,22 @@ const supabaseClient=window.supabase.createClient(
 const COURSE_ID="excel";
 const COURSE_NAME="Microsoft Excel";
 
+/*
+ Configure this only after connecting a secure payment backend.
+ Do not use a frontend URL that directly marks students as paid.
+*/
+const PAYMENT_CHECKOUT_URL="";
+
 let currentUser=null;
 let isEnrolled=false;
+let enrollment=null;
+
 let progress={
  completed:[],
  assessmentPassed:false,
  assessmentScore:null
 };
+
 let progressSaving=false;
 
 
@@ -680,6 +818,31 @@ let selectedVoice=null;
 
 
 /* =========================================================
+   PAYMENT ACCESS CHECK
+========================================================= */
+
+function hasPaidAccess(){
+ const level=String(enrollment?.access_level||"").toLowerCase();
+ const status=String(enrollment?.payment_status||"").toLowerCase();
+
+ return ["intermediate","expert","all","premium","paid"].includes(level)||
+        ["paid","completed","successful","success","verified"].includes(status);
+}
+
+
+function updateUpgradePanel(){
+ const panel=document.getElementById("upgradePanel");
+
+ if(!panel)return;
+
+ const shouldShow=
+  progress.assessmentPassed&&!hasPaidAccess();
+
+ panel.classList.toggle("hidden",!shouldShow);
+}
+
+
+/* =========================================================
    AUTHENTICATION AND ENROLMENT
 ========================================================= */
 
@@ -699,7 +862,7 @@ async function initializeCourse(){
 
   currentUser=session.user;
 
-  const {data:enrollment,error:enrollmentError}=await supabaseClient
+  const {data:enrollmentData,error:enrollmentError}=await supabaseClient
    .from("course_enrollments")
    .select("*")
    .eq("student_id",currentUser.id)
@@ -708,12 +871,13 @@ async function initializeCourse(){
 
   if(enrollmentError)throw enrollmentError;
 
-  if(!enrollment){
+  if(!enrollmentData){
    courseView.classList.add("hidden");
    enrolmentView.classList.remove("hidden");
    return;
   }
 
+  enrollment=enrollmentData;
   isEnrolled=true;
 
   await loadProgress();
@@ -752,7 +916,7 @@ async function enrollInCourse(){
  message.className="enrolment-message";
 
  try{
-  const {error}=await supabaseClient
+  const {data,error}=await supabaseClient
    .from("course_enrollments")
    .insert({
     student_id:currentUser.id,
@@ -760,14 +924,27 @@ async function enrollInCourse(){
     course_name:COURSE_NAME,
     access_level:"beginner",
     payment_status:"free"
-   });
+   })
+   .select("*")
+   .single();
 
   if(error){
    if(error.code==="23505"){
-    // Existing enrolment: continue loading the course.
+    const {data:existing,error:fetchError}=await supabaseClient
+     .from("course_enrollments")
+     .select("*")
+     .eq("student_id",currentUser.id)
+     .eq("course_id",COURSE_ID)
+     .single();
+
+    if(fetchError)throw fetchError;
+
+    enrollment=existing;
    }else{
     throw error;
    }
+  }else{
+   enrollment=data;
   }
 
   isEnrolled=true;
@@ -916,6 +1093,8 @@ function renderCourse(){
   :count===lessons.length
    ?"Start assessment"
    :"Assessment locked";
+
+ updateUpgradePanel();
 }
 
 
@@ -1351,6 +1530,8 @@ function openLesson(index){
 
  const completeButton=document.getElementById("completeButton");
 
+ completeButton.disabled=false;
+
  completeButton.textContent=
   progress.completed.includes(index)
    ?(index===lessons.length-1
@@ -1376,19 +1557,22 @@ async function completeLesson(){
  button.disabled=true;
  button.textContent="Saving progress...";
 
- if(!progress.completed.includes(currentLesson)){
+ const wasCompleted=progress.completed.includes(currentLesson);
+
+ if(!wasCompleted){
   progress.completed.push(currentLesson);
   progress.completed.sort((a,b)=>a-b);
  }
 
  const saved=await saveProgress();
 
- button.disabled=false;
-
  if(!saved){
-  progress.completed=progress.completed.filter(n=>n!==currentLesson);
-  renderCourse();
+  if(!wasCompleted){
+   progress.completed=progress.completed.filter(n=>n!==currentLesson);
+  }
 
+  renderCourse();
+  button.disabled=false;
   button.textContent="Complete lesson & continue →";
   return;
  }
@@ -1401,9 +1585,9 @@ async function completeLesson(){
  }else{
   showCourse();
 
-  alert(
-   "Congratulations! You have completed all eight Beginner lessons. Your assessment is now available."
-  );
+  if(progress.completed.length===lessons.length&&!progress.assessmentPassed){
+   setTimeout(showAssessmentPrompt,450);
+  }
  }
 }
 
@@ -1422,6 +1606,29 @@ function showCourse(){
  renderCourse();
 
  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* =========================================================
+   ASSESSMENT INVITATION
+========================================================= */
+
+function showAssessmentPrompt(){
+ if(progress.completed.length!==lessons.length)return;
+ if(progress.assessmentPassed)return;
+
+ document.getElementById("assessmentPromptOverlay").classList.add("show");
+}
+
+
+function closeAssessmentPrompt(){
+ document.getElementById("assessmentPromptOverlay").classList.remove("show");
+}
+
+
+function startAssessmentFromPrompt(){
+ closeAssessmentPrompt();
+ openAssessment();
 }
 
 
@@ -1456,12 +1663,18 @@ function openAssessment(){
 
  document.getElementById("assessmentResult").innerHTML="";
 
+ document.getElementById("submitAssessmentButton").disabled=false;
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 
 async function submitAssessment(){
  if(!isEnrolled)return;
+
+ const submitButton=document.getElementById("submitAssessmentButton");
+
+ if(submitButton.disabled)return;
 
  let score=0;
  let unanswered=0;
@@ -1481,30 +1694,35 @@ async function submitAssessment(){
   return;
  }
 
- const passed=score>=6;
+ submitButton.disabled=true;
+ submitButton.textContent="Saving result...";
 
- const result=document.getElementById("assessmentResult");
+ const passed=score>=6;
+ const previousPassed=progress.assessmentPassed;
+ const previousScore=progress.assessmentScore;
 
  if(passed){
   progress.assessmentPassed=true;
   progress.assessmentScore=score;
+ }else{
+  progress.assessmentScore=score;
+ }
 
+ const result=document.getElementById("assessmentResult");
+
+ if(passed){
   result.innerHTML=`
    <div class="result-box result-pass">
     <strong>Congratulations! You passed.</strong><br>
     Your score: ${score}/10 (${score*10}%).
     You have completed the Beginner assessment.
-    Intermediate and Expert access still requires the one-time
+    Intermediate and Expert access requires the one-time
     verified course payment of MWK 15,000.
     <br><br>
     Saving your assessment result...
    </div>
   `;
-
  }else{
-  // Do not remove a previously earned pass.
-  progress.assessmentScore=score;
-
   result.innerHTML=`
    <div class="result-box result-fail">
     <strong>Keep practising.</strong><br>
@@ -1519,29 +1737,86 @@ async function submitAssessment(){
 
  const saved=await saveProgress();
 
- if(saved){
-  const message=passed
-   ?"Your assessment result has been saved to your account."
-   :"Your latest assessment score has been saved.";
+ if(!saved){
+  progress.assessmentPassed=previousPassed;
+  progress.assessmentScore=previousScore;
 
-  const resultMessage=document.createElement("p");
-  resultMessage.style.marginTop="10px";
-  resultMessage.style.fontSize="12px";
-  resultMessage.textContent=message;
-
-  result.querySelector(".result-box").appendChild(resultMessage);
-
- }else{
   const errorMessage=document.createElement("p");
   errorMessage.style.marginTop="10px";
-  errorMessage.style.fontSize="12px";
   errorMessage.textContent=
-   "Your result could not be saved. Please check your connection and try again.";
+   "Your result could not be saved. Please check your connection and submit again.";
 
   result.querySelector(".result-box").appendChild(errorMessage);
+
+  submitButton.disabled=false;
+  submitButton.textContent="Submit assessment";
+
+  return;
  }
 
+ const resultMessage=document.createElement("p");
+ resultMessage.style.marginTop="10px";
+ resultMessage.style.fontSize="12px";
+ resultMessage.textContent=
+  "Your assessment result has been saved to your account.";
+
+ result.querySelector(".result-box").appendChild(resultMessage);
+
  renderCourse();
+
+ if(passed){
+  setTimeout(()=>{
+   showCourse();
+   setTimeout(showPaymentPrompt,450);
+  },900);
+ }else{
+  submitButton.disabled=false;
+  submitButton.textContent="Try assessment again";
+ }
+}
+
+
+/* =========================================================
+   UPGRADE AND PAYMENT PROMPT
+========================================================= */
+
+function showPaymentPrompt(){
+ if(!progress.assessmentPassed)return;
+ if(hasPaidAccess())return;
+
+ document.getElementById("paymentOverlay").classList.add("show");
+}
+
+
+function closePayment(){
+ document.getElementById("paymentOverlay").classList.remove("show");
+
+ // The persistent upgrade panel remains available.
+ updateUpgradePanel();
+}
+
+
+function beginPayment(){
+ if(!progress.assessmentPassed){
+  alert("Please pass the Beginner assessment before upgrading.");
+  return;
+ }
+
+ if(hasPaidAccess()){
+  closePayment();
+  alert("Your account already has paid access.");
+  return;
+ }
+
+ if(!PAYMENT_CHECKOUT_URL){
+  alert(
+   "The payment gateway is not connected yet. Your Beginner progress and assessment result are saved. You can return to this upgrade option later."
+  );
+  return;
+ }
+
+ // Payment must be handled by a secure checkout and verified backend.
+ window.location.href=PAYMENT_CHECKOUT_URL;
 }
 
 
