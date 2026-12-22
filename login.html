@@ -712,7 +712,7 @@ body {
 
 const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
 
-const SUPABASE_KEY = sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a;
+const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
@@ -860,7 +860,7 @@ loginForm.addEventListener("submit", async (event) => {
     loginBtn.textContent =
         currentLanguage === "en"
             ? "Signing in..."
-            : "Mukulowa...";
+            : "Signing in...";
 
     try {
 
@@ -951,7 +951,7 @@ loginForm.addEventListener("submit", async (event) => {
         loginBtn.textContent =
             currentLanguage === "en"
                 ? "Sign In to Your Account"
-                : "Lowani mu Akaunti Yanu";
+                : "Sign In to Your Account";
 
     }
 
@@ -987,7 +987,7 @@ document.getElementById("forgotPassword").addEventListener(
         const originalText = document.getElementById("forgotPassword").textContent;
 
         document.getElementById("forgotPassword").textContent =
-            currentLanguage === "en" ? "Sending..." : "Ikutumiza...";
+            currentLanguage === "en" ? "Sending..." : "Sending...";
 
         try {
 
@@ -1005,7 +1005,7 @@ document.getElementById("forgotPassword").addEventListener(
             showMessage(
                 currentLanguage === "en"
                     ? "If an account exists for this email, a password reset link will be sent. Please check your inbox."
-                    : "Ngati akaunti ilipo pa imelo iyi, ulalo wokonzera mawu achinsinsi utumizidwa. Chonde onani imelo yanu.",
+                    : "If an account exists for this email, a password reset link will be sent. Please check your inbox.",
                 "success"
             );
 
