@@ -11,14 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<!-- Supabase is loaded asynchronously by JavaScript below. -->
-
 <style>
-:root {
-  --navy:#101d36;--navy2:#172c50;--blue:#1675dc;--blue2:#3295f4;
-  --light:#f4f7fc;--white:#fff;--text:#18243b;--muted:#8290a5;
-  --border:#e8edf5;--green:#12a879;--orange:#ed9b35;
-  --shadow:0 10px 35px rgba(22,43,78,.07);
+:root{
+--navy:#101d36;--navy2:#172c50;--blue:#1675dc;--blue2:#3295f4;
+--light:#f4f7fc;--white:#fff;--text:#18243b;--muted:#8290a5;
+--border:#e8edf5;--green:#12a879;--orange:#ed9b35;
+--shadow:0 10px 35px rgba(22,43,78,.07)
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,sans-serif;background:var(--light);color:var(--text);min-height:100vh}
@@ -68,6 +66,8 @@ button{font-family:inherit;cursor:pointer}
 .primary-btn:hover{background:#095dbb;transform:translateY(-2px)}
 .secondary-btn{background:#eef5ff;color:var(--blue);border:1px solid #dceaff;padding:10px 15px;border-radius:8px;font-size:11px;font-weight:700}
 .empty-state{text-align:center;padding:42px 20px;border:1px dashed #d7e0ed;border-radius:13px;background:#fbfcff}
+.empty-state h3{font-size:14px;margin-bottom:7px}
+.empty-state p{font-size:11px;color:var(--muted);line-height:1.7}
 
 /* WELCOME */
 .welcome{background:linear-gradient(115deg,#102344,#155eae 65%,#2388e9);border-radius:17px;padding:32px;color:white;position:relative;overflow:hidden;margin-bottom:27px}
@@ -108,11 +108,10 @@ button{font-family:inherit;cursor:pointer}
 .course-category{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:var(--blue);font-weight:800}
 .course-body h3{font-size:15px;margin:8px 0}
 .course-body p{font-size:11px;color:var(--muted);line-height:1.7;min-height:38px}
-.course-meta{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:15px;padding-top:13px}
+.course-meta{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:15px;padding-top:13px;gap:8px}
 .course-meta span{font-size:10px;color:var(--muted)}
 .course-action{border:0;background:#eaf3ff;color:var(--blue);border-radius:7px;padding:9px 12px;font-size:10px;font-weight:800}
 .coming-card{opacity:.82}
-.coming-card:hover{transform:translateY(-4px)}
 .coming-badge{display:inline-block;background:#fff1dc;color:#a86a13;font-size:9px;font-weight:800;padding:6px 9px;border-radius:20px}
 .available-badge{display:inline-block;background:#e5f8f0;color:#07815b;font-size:9px;font-weight:800;padding:6px 9px;border-radius:20px}
 .catalogue-label{display:flex;align-items:center;gap:10px;margin:30px 0 17px}
@@ -121,6 +120,19 @@ button{font-family:inherit;cursor:pointer}
 .course-link{display:block;color:inherit;text-decoration:none}
 .course-link .course-card{height:100%}
 .course-link:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:14px}
+
+/* PROGRESS */
+.progress-list{display:grid;gap:14px}
+.progress-card{background:white;border:1px solid var(--border);border-radius:13px;padding:18px}
+.progress-card-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.progress-card h3{font-size:13px;margin-bottom:5px}
+.progress-card p{font-size:10px;color:var(--muted);line-height:1.6}
+.progress-track{height:8px;background:#edf1f7;border-radius:20px;overflow:hidden;margin:14px 0 9px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#1675dc,#3295f4);border-radius:20px;transition:width .4s}
+.progress-foot{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted)}
+.status-pill{display:inline-block;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:800;background:#eaf3ff;color:#1675dc}
+.status-pill.done{background:#e5f8f0;color:#07815b}
+.status-pill.pending{background:#fff4e6;color:#a86a13}
 
 /* TWO COLUMN */
 .two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:25px}
@@ -141,6 +153,19 @@ button{font-family:inherit;cursor:pointer}
 .detail{padding:14px;background:#f7f9fd;border-radius:9px}
 .detail label{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
 .detail strong{font-size:12px;overflow-wrap:anywhere}
+
+/* CERTIFICATES */
+.certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.certificate-card{background:white;border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.certificate-preview{border:2px solid #d7e5f6;border-radius:10px;padding:22px;text-align:center;background:linear-gradient(145deg,#fff,#f5f9ff);margin-bottom:16px}
+.certificate-preview .cert-brand{font-size:9px;letter-spacing:2px;font-weight:900;color:#1675dc}
+.certificate-preview .cert-icon{font-size:30px;margin:12px 0}
+.certificate-preview h3{font-family:Georgia,serif;font-size:19px;color:#172c50}
+.certificate-preview p{font-size:10px;color:#8290a5;margin-top:8px;line-height:1.6}
+.certificate-card h4{font-size:13px;margin-bottom:6px}
+.certificate-card>p{font-size:10px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.certificate-actions{display:flex;gap:8px;flex-wrap:wrap}
+.certificate-actions button{flex:1}
 
 /* MODAL */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,19,39,.65);z-index:300;align-items:center;justify-content:center;padding:20px}
@@ -163,32 +188,35 @@ button{font-family:inherit;cursor:pointer}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-screen p{font-size:12px;color:var(--muted);text-align:center}
 .mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:90}
+.inline-error{padding:15px;background:#fff4e6;border:1px solid #f5dfbb;border-radius:10px;color:#8a5a14;font-size:11px;line-height:1.7}
 
 /* RESPONSIVE */
 @media(max-width:1100px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
-  .mobile-overlay.show{display:block}
-  .main{margin-left:0;width:100%}
-  .menu-btn{display:block}
-  .topbar{padding:0 17px;height:67px}
-  .content{padding:22px 17px 40px}
-  .user-mini .user-info{display:none}
-  .welcome{padding:25px 21px}
-  .welcome h1{font-size:22px}
-  .two-col,.profile-grid{grid-template-columns:1fr}
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.mobile-overlay.show{display:block}
+.main{margin-left:0;width:100%}
+.menu-btn{display:block}
+.topbar{padding:0 17px;height:67px}
+.content{padding:22px 17px 40px}
+.user-mini .user-info{display:none}
+.welcome{padding:25px 21px}
+.welcome h1{font-size:22px}
+.two-col,.profile-grid{grid-template-columns:1fr}
+.certificate-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){
-  .course-grid{grid-template-columns:1fr}
-  .stats{gap:10px}
-  .stat-card{padding:14px}
-  .stat-number{font-size:21px}
-  .stat-label{font-size:10px}
-  .section-heading h2{font-size:18px}
-  .profile-details{grid-template-columns:1fr}
-  .topbar{gap:8px}
-  .lang-btn{padding:8px;font-size:10px}
+.course-grid{grid-template-columns:1fr}
+.stats{gap:10px}
+.stat-card{padding:14px}
+.stat-number{font-size:21px}
+.stat-label{font-size:10px}
+.section-heading h2{font-size:18px}
+.profile-details{grid-template-columns:1fr}
+.topbar{gap:8px}
+.lang-btn{padding:8px;font-size:10px}
+.progress-card-top{flex-direction:column}
 }
 </style>
 </head>
@@ -262,10 +290,10 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <div class="stats">
-    <div class="stat-card"><div class="stat-top"><div class="stat-icon">▤</div></div><div class="stat-number">4</div><div class="stat-label">Available Courses</div></div>
-    <div class="stat-card"><div class="stat-top"><div class="stat-icon">✓</div></div><div class="stat-number">0</div><div class="stat-label">Enrolled Courses</div></div>
-    <div class="stat-card"><div class="stat-top"><div class="stat-icon">◴</div></div><div class="stat-number">0%</div><div class="stat-label">Learning Progress</div></div>
-    <div class="stat-card"><div class="stat-top"><div class="stat-icon">♧</div></div><div class="stat-number">0</div><div class="stat-label">Certificates Earned</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-icon">▤</div></div><div class="stat-number" id="statAvailable">4</div><div class="stat-label">Available Courses</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-icon">✓</div></div><div class="stat-number" id="statEnrolled">0</div><div class="stat-label">Enrolled Courses</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-icon">◴</div></div><div class="stat-number" id="statProgress">0%</div><div class="stat-label">Learning Progress</div></div>
+    <div class="stat-card"><div class="stat-top"><div class="stat-icon">♧</div></div><div class="stat-number" id="statCertificates">0</div><div class="stat-label">Certificates Earned</div></div>
   </div>
 
   <div class="section-heading">
@@ -277,16 +305,13 @@ button{font-family:inherit;cursor:pointer}
   <div class="two-col">
     <div class="card">
       <div class="panel-title">Your Learning Journey</div>
-      <div class="empty-state">
-        <div style="font-size:34px;margin-bottom:12px">📚</div>
-        <h3 style="font-size:14px;margin-bottom:7px">Your learning journey is waiting</h3>
-        <p style="font-size:11px;color:var(--muted);line-height:1.7">Once you enrol in a course, your lessons and learning progress will appear here.</p>
-      </div>
+      <div id="dashboardJourney"></div>
     </div>
     <div class="card">
       <div class="panel-title">Quick Access</div>
       <div class="quick-item" onclick="showView('catalogue')" style="cursor:pointer"><div class="quick-icon">📖</div><div><strong>Browse Courses</strong><small>Explore available learning programmes</small></div></div>
       <div class="quick-item" onclick="showView('progress')" style="cursor:pointer"><div class="quick-icon">📊</div><div><strong>Learning Progress</strong><small>Track your learning achievements</small></div></div>
+      <div class="quick-item" onclick="showView('certificates')" style="cursor:pointer"><div class="quick-icon">🏆</div><div><strong>My Certificates</strong><small>View your course achievements</small></div></div>
       <div class="quick-item" onclick="showView('profile')" style="cursor:pointer"><div class="quick-icon">👤</div><div><strong>My Profile</strong><small>View your account information</small></div></div>
     </div>
   </div>
@@ -294,13 +319,11 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- MY COURSES -->
 <section class="view" id="view-mycourses">
-  <div class="section-heading"><div><div class="eyebrow">YOUR EDUCATION</div><h2>My Courses</h2><p>Courses you have enrolled in will appear here.</p></div></div>
-  <div class="empty-state">
-    <div style="font-size:34px;margin-bottom:12px">📚</div>
-    <h3 style="font-size:14px;margin-bottom:7px">No enrolled courses yet</h3>
-    <p style="font-size:11px;color:var(--muted);line-height:1.7">Visit the course catalogue to explore the available courses and begin your learning journey.</p>
-    <button class="primary-btn" style="margin-top:18px" onclick="showView('catalogue')">Explore Courses</button>
+  <div class="section-heading">
+    <div><div class="eyebrow">YOUR EDUCATION</div><h2>My Courses</h2><p>Your enrolled courses and learning progress.</p></div>
+    <button class="secondary-btn" onclick="refreshLearningData()">↻ Refresh</button>
   </div>
+  <div class="course-grid" id="myCoursesGrid"></div>
 </section>
 
 <!-- CATALOGUE -->
@@ -318,20 +341,26 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- PROGRESS -->
 <section class="view" id="view-progress">
-  <div class="section-heading"><div><div class="eyebrow">YOUR DEVELOPMENT</div><h2>Learning Progress</h2><p>Monitor your learning activities and achievements.</p></div></div>
-  <div class="empty-state"><div style="font-size:34px;margin-bottom:12px">📈</div><h3 style="font-size:14px;margin-bottom:7px">No learning activity yet</h3><p style="font-size:11px;color:var(--muted);line-height:1.7">Your course progress will be displayed here after you start taking lessons.</p></div>
+  <div class="section-heading">
+    <div><div class="eyebrow">YOUR DEVELOPMENT</div><h2>Learning Progress</h2><p>Monitor your learning activities and achievements.</p></div>
+    <button class="secondary-btn" onclick="refreshLearningData()">↻ Refresh</button>
+  </div>
+  <div class="progress-list" id="progressList"></div>
 </section>
 
 <!-- ASSESSMENTS -->
 <section class="view" id="view-assessments">
-  <div class="section-heading"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Assessments</h2><p>Complete course assessments and evaluate your understanding.</p></div></div>
-  <div class="empty-state"><div style="font-size:34px;margin-bottom:12px">📝</div><h3 style="font-size:14px;margin-bottom:7px">No assessments available yet</h3><p style="font-size:11px;color:var(--muted);line-height:1.7">Assessments will appear here as you progress through your courses.</p></div>
+  <div class="section-heading"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Assessments</h2><p>Review your course assessment results.</p></div></div>
+  <div class="progress-list" id="assessmentList"></div>
 </section>
 
 <!-- CERTIFICATES -->
 <section class="view" id="view-certificates">
-  <div class="section-heading"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h2>Certificates</h2><p>Access certificates earned from completed courses.</p></div></div>
-  <div class="empty-state"><div style="font-size:34px;margin-bottom:12px">🏆</div><h3 style="font-size:14px;margin-bottom:7px">No certificates yet</h3><p style="font-size:11px;color:var(--muted);line-height:1.7">Complete your courses and meet the certification requirements to earn certificates.</p></div>
+  <div class="section-heading"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h2>Certificates</h2><p>Access certificates associated with passed course assessments.</p></div></div>
+  <div id="certificateNotice" class="modal-note" style="margin:0 0 18px">
+    Certificates are currently generated from your recorded course progress and assessment results. Official verification and permanent certificate numbers will be added through secure server-side issuance.
+  </div>
+  <div class="certificate-grid" id="certificateGrid"></div>
 </section>
 
 <!-- PROFILE -->
@@ -364,7 +393,7 @@ button{font-family:inherit;cursor:pointer}
     <div class="level-row"><div><strong>Intermediate</strong><small>Develop practical skills and knowledge</small></div><div class="level-price">MWK 15,000</div></div>
     <div class="level-row"><div><strong>Expert</strong><small>Advanced skills and applications</small></div><div class="level-price">Included</div></div>
     <div class="modal-note">One payment of MWK 15,000 for Intermediate unlocks both Intermediate and Expert. Expert does not require a separate payment.</div>
-    <p style="font-size:10px;color:#8290a5;margin-top:14px;line-height:1.7">Course lessons and enrolment functionality are being prepared.</p>
+    <p style="font-size:10px;color:#8290a5;margin-top:14px;line-height:1.7">Select an available course to open its learning page and enrol.</p>
     <button class="primary-btn" style="width:100%;margin-top:17px" onclick="closeModal()">Close</button>
   </div>
 </div>
@@ -388,6 +417,97 @@ let currentLanguage = "en";
 let authListenerRegistered = false;
 let appStarted = false;
 
+let enrolledCourses = [];
+let courseProgress = [];
+let certificateRecords = [];
+
+// Known lesson totals. Add the actual lesson totals for other courses
+// after confirming the lesson count in each course page.
+const COURSE_LESSON_TOTALS = {
+  word: 8
+};
+
+const LEVEL_NAMES = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  expert: "Expert"
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function normaliseLevel(level) {
+  return String(level || "beginner").toLowerCase();
+}
+
+function getCourse(id) {
+  return courses.find(course => course.id === id);
+}
+
+function getCourseProgress(courseId) {
+  return courseProgress.filter(row => row.course_id === courseId);
+}
+
+function getCompletedLessons(row) {
+  return Array.isArray(row?.completed_lessons)
+    ? row.completed_lessons.length
+    : 0;
+}
+
+function getProgressPercent(row) {
+  const total = COURSE_LESSON_TOTALS[row.course_id];
+  if (!total || total <= 0) return null;
+
+  return Math.min(100, Math.round(
+    (getCompletedLessons(row) / total) * 100
+  ));
+}
+
+function getCoursePercent(courseId) {
+  const rows = getCourseProgress(courseId);
+  if (!rows.length) return 0;
+
+  const percentages = rows
+    .map(getProgressPercent)
+    .filter(value => value !== null);
+
+  if (!percentages.length) {
+    return rows.some(row => row.assessment_passed) ? 100 : 0;
+  }
+
+  return Math.round(
+    percentages.reduce((sum, value) => sum + value, 0) / percentages.length
+  );
+}
+
+function getLevelLabel(level) {
+  return LEVEL_NAMES[normaliseLevel(level)] || String(level || "Beginner");
+}
+
+function formatDate(value) {
+  if (!value) return "Date unavailable";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+
+  return date.toLocaleDateString("en-GB", {
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  });
+}
+
 // ==========================================
 // LOADING SCREEN
 // ==========================================
@@ -405,8 +525,8 @@ function showLoadingError(title, message) {
   screen.innerHTML = `
     <div style="text-align:center;padding:25px;max-width:390px">
       <div style="font-size:35px;margin-bottom:15px">⚠️</div>
-      <h3 style="font-size:17px;margin-bottom:10px;color:#18243b">${title}</h3>
-      <p style="font-size:12px;color:#8290a5;line-height:1.8;margin-bottom:20px">${message}</p>
+      <h3 style="font-size:17px;margin-bottom:10px;color:#18243b">${escapeHTML(title)}</h3>
+      <p style="font-size:12px;color:#8290a5;line-height:1.8;margin-bottom:20px">${escapeHTML(message)}</p>
       <button class="primary-btn" onclick="location.reload()">Try Again</button>
       <button class="secondary-btn" style="margin-left:7px" onclick="location.href='login.html'">Login</button>
     </div>`;
@@ -424,20 +544,14 @@ function withTimeout(promise, milliseconds, message) {
 }
 
 // ==========================================
-// ASYNCHRONOUS SUPABASE LIBRARY LOADER
+// SUPABASE LIBRARY
 // ==========================================
 
 async function loadSupabaseLibrary() {
-
-  // Library is already available.
-  if (window.supabase && window.supabase.createClient) {
-    return true;
-  }
+  if (window.supabase && window.supabase.createClient) return true;
 
   return new Promise((resolve, reject) => {
-
     const script = document.createElement("script");
-
     script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
     script.async = true;
 
@@ -445,57 +559,38 @@ async function loadSupabaseLibrary() {
 
     const timeout = setTimeout(() => {
       if (finished) return;
-
       finished = true;
       script.remove();
-
-      reject(new Error(
-        "Supabase library loading timed out. Please check your internet connection and try again."
-      ));
+      reject(new Error("Supabase library loading timed out. Check your internet connection."));
     }, 10000);
 
     script.onload = () => {
       if (finished) return;
-
       finished = true;
       clearTimeout(timeout);
 
-      if (window.supabase && window.supabase.createClient) {
-        resolve(true);
-      } else {
-        reject(new Error(
-          "Supabase was downloaded but could not initialise."
-        ));
-      }
+      if (window.supabase?.createClient) resolve(true);
+      else reject(new Error("Supabase library could not initialise."));
     };
 
     script.onerror = () => {
       if (finished) return;
-
       finished = true;
       clearTimeout(timeout);
-
-      reject(new Error(
-        "Unable to download the Supabase library. Check your internet connection or try again later."
-      ));
+      reject(new Error("Unable to download the Supabase library."));
     };
 
     document.head.appendChild(script);
   });
 }
 
-// ==========================================
-// LOADING WATCHDOG
-// ==========================================
-
-// This runs independently of the Supabase request.
 const loadingWatchdog = setTimeout(() => {
   const screen = document.getElementById("loadingScreen");
 
   if (screen && screen.style.display !== "none") {
     showLoadingError(
       "Connection Taking Too Long",
-      "The dashboard is taking longer than expected to connect. Please check your internet connection and try again. If the problem continues, return to the login page."
+      "The dashboard is taking longer than expected to connect. Please check your internet connection and try again."
     );
   }
 }, 25000);
@@ -556,12 +651,12 @@ function courseCard(course) {
     return `
       <div class="course-card coming-card">
         <div class="course-cover ${course.style}">
-          <div class="course-symbol">${course.symbol}</div>
+          <div class="course-symbol">${escapeHTML(course.symbol)}</div>
         </div>
         <div class="course-body">
-          <div class="course-category">${course.category}</div>
-          <h3>${course.name}</h3>
-          <p>${course.description}</p>
+          <div class="course-category">${escapeHTML(course.category)}</div>
+          <h3>${escapeHTML(course.name)}</h3>
+          <p>${escapeHTML(course.description)}</p>
           <div style="margin-top:12px"><span class="coming-badge">COMING SOON</span></div>
           <div class="course-meta"><span>Coming soon</span><span class="course-action">Coming Soon</span></div>
         </div>
@@ -569,15 +664,15 @@ function courseCard(course) {
   }
 
   return `
-    <a class="course-link" href="${course.page}" aria-label="Open ${course.name}">
+    <a class="course-link" href="${escapeHTML(course.page)}" aria-label="Open ${escapeHTML(course.name)}">
       <div class="course-card">
         <div class="course-cover ${course.style}">
-          <div class="course-symbol">${course.symbol}</div>
+          <div class="course-symbol">${escapeHTML(course.symbol)}</div>
         </div>
         <div class="course-body">
-          <div class="course-category">${course.category}</div>
-          <h3>${course.name}</h3>
-          <p>${course.description}</p>
+          <div class="course-category">${escapeHTML(course.category)}</div>
+          <h3>${escapeHTML(course.name)}</h3>
+          <p>${escapeHTML(course.description)}</p>
           <div style="margin-top:12px"><span class="available-badge">AVAILABLE</span></div>
           <div class="course-meta"><span>3 learning levels</span><span class="course-action">View Course →</span></div>
         </div>
@@ -597,6 +692,8 @@ function renderCourses() {
 
   document.getElementById("upcomingCourses").innerHTML =
     upcoming.map(courseCard).join("");
+
+  document.getElementById("statAvailable").textContent = available.length;
 }
 
 // ==========================================
@@ -604,7 +701,7 @@ function renderCourses() {
 // ==========================================
 
 function openCourse(id) {
-  const course = courses.find(c => c.id === id);
+  const course = getCourse(id);
   if (!course || course.status !== "available") return;
 
   document.getElementById("modalCourseTitle").textContent = course.name;
@@ -681,7 +778,6 @@ function showToast(message) {
   const toast = document.getElementById("toast");
   toast.textContent = message;
   toast.classList.add("show");
-
   setTimeout(() => toast.classList.remove("show"), 3000);
 }
 
@@ -715,10 +811,6 @@ function displayProfile(user, profile) {
   document.getElementById("profilePhone").textContent = phone;
 }
 
-// ==========================================
-// LOAD PROFILE IN BACKGROUND
-// ==========================================
-
 async function loadStudentProfile(user) {
   if (!db || !user) return;
 
@@ -740,6 +832,7 @@ async function loadStudentProfile(user) {
     if (result.data) {
       studentProfile = result.data;
       displayProfile(user, studentProfile);
+      renderCertificates();
     }
   } catch (error) {
     console.warn("Profile loading issue:", error.message);
@@ -747,42 +840,475 @@ async function loadStudentProfile(user) {
 }
 
 // ==========================================
+// LOAD ENROLMENTS AND PROGRESS
+// ==========================================
+
+async function refreshLearningData() {
+  if (!db || !currentUser) return;
+
+  const myCoursesGrid = document.getElementById("myCoursesGrid");
+  myCoursesGrid.innerHTML = `
+    <div class="card" style="grid-column:1/-1;text-align:center">
+      <div class="spinner" style="margin:0 auto 12px"></div>
+      <p class="muted" style="font-size:11px">Updating your learning records...</p>
+    </div>`;
+
+  try {
+    const [enrolmentResult, progressResult] = await Promise.all([
+      withTimeout(
+        db.from("course_enrollments")
+          .select("id,student_id,course_id,course_name,access_level,payment_status,enrolled_at,updated_at")
+          .eq("student_id", currentUser.id)
+          .order("enrolled_at", {ascending:false}),
+        10000,
+        "Enrolment records request timed out."
+      ),
+      withTimeout(
+        db.from("course_progress")
+          .select("id,student_id,course_id,level,completed_lessons,assessment_passed,assessment_score,updated_at")
+          .eq("student_id", currentUser.id),
+        10000,
+        "Learning progress request timed out."
+      )
+    ]);
+
+    if (enrolmentResult.error) throw enrolmentResult.error;
+    if (progressResult.error) throw progressResult.error;
+
+    enrolledCourses = enrolmentResult.data || [];
+    courseProgress = progressResult.data || [];
+
+    renderLearningDashboard();
+
+  } catch (error) {
+    console.error("Learning data loading error:", error);
+
+    myCoursesGrid.innerHTML = `
+      <div class="inline-error" style="grid-column:1/-1">
+        We could not load your course records. Please check your internet connection and try again.
+        <br><br><button class="secondary-btn" onclick="refreshLearningData()">Try Again</button>
+      </div>`;
+
+    showToast("Unable to refresh learning records.");
+  }
+}
+
+// ==========================================
+// MY COURSES
+// ==========================================
+
+function getEnrolmentProgress(enrolment) {
+  const rows = getCourseProgress(enrolment.course_id);
+  const completed = rows.reduce((sum, row) => sum + getCompletedLessons(row), 0);
+
+  const knownTotals = rows
+    .map(row => COURSE_LESSON_TOTALS[row.course_id])
+    .filter(Boolean);
+
+  const total = knownTotals.length
+    ? knownTotals.reduce((sum, value) => sum + value, 0)
+    : 0;
+
+  const percentage = total
+    ? Math.min(100, Math.round((completed / total) * 100))
+    : (rows.some(row => row.assessment_passed) ? 100 : 0);
+
+  return {rows,completed,total,percentage};
+}
+
+function renderMyCourses() {
+  const container = document.getElementById("myCoursesGrid");
+
+  if (!enrolledCourses.length) {
+    container.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div style="font-size:34px;margin-bottom:12px">📚</div>
+        <h3>No enrolled courses yet</h3>
+        <p>Visit the course catalogue to explore available courses and begin learning.</p>
+        <button class="primary-btn" style="margin-top:18px" onclick="showView('catalogue')">Explore Courses</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = enrolledCourses.map(enrolment => {
+    const course = getCourse(enrolment.course_id);
+    const name = enrolment.course_name || course?.name || enrolment.course_id;
+    const style = course?.style || "word";
+    const symbol = course?.symbol || "C";
+    const page = course?.page || "#";
+    const info = getEnrolmentProgress(enrolment);
+
+    const level = getLevelLabel(enrolment.access_level);
+    const percentText = info.total
+      ? `${info.percentage}% complete`
+      : `${info.completed} lessons completed`;
+
+    const payment = String(enrolment.payment_status || "").toLowerCase();
+    const paymentLabel = payment === "paid" || payment === "free"
+      ? payment.toUpperCase()
+      : "PENDING";
+
+    return `
+      <div class="course-card">
+        <div class="course-cover ${style}">
+          <div class="course-symbol">${escapeHTML(symbol)}</div>
+        </div>
+        <div class="course-body">
+          <div class="course-category">${escapeHTML(course?.category || "Enrolled Course")}</div>
+          <h3>${escapeHTML(name)}</h3>
+          <p>${escapeHTML(course?.description || "Continue your learning journey with this course.")}</p>
+
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">
+            <span class="available-badge">${escapeHTML(level)}</span>
+            <span class="status-pill">${escapeHTML(paymentLabel)}</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${info.percentage}%"></div>
+          </div>
+
+          <div class="progress-foot">
+            <span>${escapeHTML(percentText)}</span>
+            <span>${info.rows.some(row => row.assessment_passed) ? "Assessment passed" : "In progress"}</span>
+          </div>
+
+          <div class="course-meta">
+            <span>Enrolled ${escapeHTML(formatDate(enrolment.enrolled_at))}</span>
+            <a class="course-action" href="${escapeHTML(page)}" style="text-decoration:none">Continue →</a>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ==========================================
+// DASHBOARD STATISTICS AND JOURNEY
+// ==========================================
+
+function renderDashboardStats() {
+  document.getElementById("statEnrolled").textContent = enrolledCourses.length;
+
+  const percentages = enrolledCourses
+    .map(enrolment => getCoursePercent(enrolment.course_id));
+
+  const average = percentages.length
+    ? Math.round(percentages.reduce((sum, value) => sum + value, 0) / percentages.length)
+    : 0;
+
+  document.getElementById("statProgress").textContent = `${average}%`;
+
+  const passedCount = courseProgress.filter(row => row.assessment_passed).length;
+  document.getElementById("statCertificates").textContent = passedCount;
+}
+
+function renderDashboardJourney() {
+  const container = document.getElementById("dashboardJourney");
+
+  if (!enrolledCourses.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:34px;margin-bottom:12px">📚</div>
+        <h3>Your learning journey is waiting</h3>
+        <p>Once you enrol in a course, your lessons and learning progress will appear here.</p>
+        <button class="primary-btn" style="margin-top:15px" onclick="showView('catalogue')">Browse Courses</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = enrolledCourses.slice(0,4).map(enrolment => {
+    const course = getCourse(enrolment.course_id);
+    const name = enrolment.course_name || course?.name || enrolment.course_id;
+    const percent = getCoursePercent(enrolment.course_id);
+
+    return `
+      <div class="progress-card" style="margin-bottom:11px">
+        <div class="progress-card-top">
+          <div><h3>${escapeHTML(name)}</h3><p>${escapeHTML(getLevelLabel(enrolment.access_level))} level</p></div>
+          <span class="status-pill">${percent}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
+        <div class="progress-foot"><span>Learning progress</span><a href="${escapeHTML(course?.page || "#")}" style="color:#1675dc;text-decoration:none;font-weight:700">Continue →</a></div>
+      </div>`;
+  }).join("");
+}
+
+// ==========================================
+// LEARNING PROGRESS VIEW
+// ==========================================
+
+function renderProgress() {
+  const container = document.getElementById("progressList");
+
+  if (!enrolledCourses.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:34px;margin-bottom:12px">📈</div>
+        <h3>No learning activity yet</h3>
+        <p>Your course progress will be displayed here after you enrol and start taking lessons.</p>
+        <button class="primary-btn" style="margin-top:16px" onclick="showView('catalogue')">Explore Courses</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = enrolledCourses.map(enrolment => {
+    const course = getCourse(enrolment.course_id);
+    const name = enrolment.course_name || course?.name || enrolment.course_id;
+    const rows = getCourseProgress(enrolment.course_id);
+
+    if (!rows.length) {
+      return `
+        <div class="progress-card">
+          <div class="progress-card-top">
+            <div><h3>${escapeHTML(name)}</h3><p>You are enrolled but have not recorded lesson progress yet.</p></div>
+            <span class="status-pill pending">Not started</span>
+          </div>
+        </div>`;
+    }
+
+    return rows.map(row => {
+      const percent = getProgressPercent(row);
+      const completed = getCompletedLessons(row);
+      const passed = !!row.assessment_passed;
+
+      return `
+        <div class="progress-card">
+          <div class="progress-card-top">
+            <div>
+              <h3>${escapeHTML(name)} — ${escapeHTML(getLevelLabel(row.level))}</h3>
+              <p>${completed} lessons completed${percent !== null ? ` out of ${COURSE_LESSON_TOTALS[row.course_id]}` : ""}</p>
+            </div>
+            <span class="status-pill ${passed ? "done" : "pending"}">${passed ? "Assessment passed" : "In progress"}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${percent === null ? (passed ? 100 : 0) : percent}%"></div>
+          </div>
+          <div class="progress-foot">
+            <span>${percent === null ? `${completed} lessons recorded` : `${percent}% complete`}</span>
+            <span>Updated ${escapeHTML(formatDate(row.updated_at))}</span>
+          </div>
+        </div>`;
+    }).join("");
+  }).join("");
+}
+
+// ==========================================
+// ASSESSMENTS VIEW
+// ==========================================
+
+function renderAssessments() {
+  const container = document.getElementById("assessmentList");
+
+  const assessmentRows = courseProgress.filter(row =>
+    row.assessment_passed ||
+    row.assessment_score !== null && row.assessment_score !== undefined
+  );
+
+  if (!assessmentRows.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:34px;margin-bottom:12px">📝</div>
+        <h3>No assessment results yet</h3>
+        <p>When you complete a course assessment, your result will appear here.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = assessmentRows.map(row => {
+    const course = getCourse(row.course_id);
+    const name = course?.name || row.course_id;
+    const passed = !!row.assessment_passed;
+    const score = row.assessment_score;
+
+    return `
+      <div class="progress-card">
+        <div class="progress-card-top">
+          <div>
+            <h3>${escapeHTML(name)} — ${escapeHTML(getLevelLabel(row.level))}</h3>
+            <p>Assessment score: ${score === null || score === undefined ? "Not recorded" : `${escapeHTML(score)}%`}</p>
+          </div>
+          <span class="status-pill ${passed ? "done" : "pending"}">${passed ? "PASSED" : "NOT PASSED"}</span>
+        </div>
+        <div class="progress-foot" style="margin-top:14px">
+          <span>Last updated ${escapeHTML(formatDate(row.updated_at))}</span>
+          <span>${passed ? "Certificate eligible" : "Further learning required"}</span>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ==========================================
+// CERTIFICATES
+// ==========================================
+
+// The course pages currently record completed lessons and assessment_passed.
+// They unlock the assessment after lesson completion. Therefore, a passed
+// assessment is treated as the current certificate eligibility signal.
+// Permanent, verifiable certificate issuance needs a trusted backend.
+
+function getEligibleCertificates() {
+  return courseProgress.filter(row =>
+    row.assessment_passed === true
+  );
+}
+
+function renderCertificates() {
+  const container = document.getElementById("certificateGrid");
+  certificateRecords = getEligibleCertificates();
+
+  if (!certificateRecords.length) {
+    container.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div style="font-size:34px;margin-bottom:12px">🏆</div>
+        <h3>No certificates available yet</h3>
+        <p>Complete all required course lessons and pass the course assessment to become eligible for a certificate.</p>
+        <button class="primary-btn" style="margin-top:16px" onclick="showView('mycourses')">View My Courses</button>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = certificateRecords.map((row,index) => {
+    const course = getCourse(row.course_id);
+    const name = course?.name || row.course_id;
+    const level = getLevelLabel(row.level);
+
+    return `
+      <div class="certificate-card">
+        <div class="certificate-preview">
+          <div class="cert-brand">MOVTECH ONLINE ACADEMY</div>
+          <div class="cert-icon">🏆</div>
+          <h3>Certificate of Achievement</h3>
+          <p>This certificate recognises the successful completion of</p>
+          <p style="font-size:14px;color:#172c50;font-weight:800">${escapeHTML(name)}</p>
+          <p>${escapeHTML(level)} Level</p>
+          <p style="margin-top:15px">Awarded to</p>
+          <p style="font-size:14px;color:#172c50;font-weight:800">${escapeHTML(getStudentName())}</p>
+        </div>
+        <h4>${escapeHTML(name)}</h4>
+        <p>${escapeHTML(level)} level · Assessment passed · ${escapeHTML(formatDate(row.updated_at))}</p>
+        <div class="certificate-actions">
+          <button class="primary-btn" onclick="printCertificate(${index})">View / Download PDF</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function getStudentName() {
+  return studentProfile?.full_name ||
+    currentUser?.user_metadata?.full_name ||
+    currentUser?.user_metadata?.name ||
+    currentUser?.email?.split("@")[0] ||
+    "Student";
+}
+
+function printCertificate(index) {
+  const row = certificateRecords[index];
+  if (!row || !row.assessment_passed) {
+    showToast("Certificate is not available.");
+    return;
+  }
+
+  const course = getCourse(row.course_id);
+  const courseName = course?.name || row.course_id;
+  const studentName = getStudentName();
+  const level = getLevelLabel(row.level);
+  const awardedDate = formatDate(row.updated_at);
+
+  const certificateWindow = window.open("", "_blank", "width=1000,height=750");
+
+  if (!certificateWindow) {
+    showToast("Please allow pop-ups to open your certificate.");
+    return;
+  }
+
+  certificateWindow.document.open();
+  certificateWindow.document.write(`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate - ${escapeHTML(courseName)}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:35px;background:#f2f5fa;font-family:Arial,sans-serif;color:#172c50}
+.certificate{max-width:1050px;min-height:690px;margin:auto;background:#fff;border:12px solid #102344;outline:3px solid #d5ad55;outline-offset:-23px;padding:65px 55px;text-align:center;position:relative}
+.inner{border:1px solid #d7e5f6;min-height:540px;padding:40px 25px}
+.brand{font-size:14px;letter-spacing:4px;font-weight:bold;color:#1675dc}
+.symbol{font-size:50px;margin:25px 0 15px}
+h1{font-family:Georgia,serif;font-size:38px;margin:0 0 18px;color:#102344}
+.intro{font-size:16px;color:#64748b;line-height:1.8}
+.student{font-family:Georgia,serif;font-size:34px;color:#1675dc;margin:23px 0 10px}
+.course{font-size:23px;font-weight:bold;margin:15px 0}
+.level{font-size:14px;color:#64748b}
+.date{font-size:13px;color:#64748b;margin-top:30px}
+.signature{margin:45px auto 0;border-top:1px solid #9aa9bd;width:220px;padding-top:10px;font-size:12px;color:#64748b}
+@media print{body{background:white;padding:0}.certificate{max-width:none;min-height:96vh;page-break-inside:avoid}}
+@page{size:landscape;margin:10mm}
+</style>
+</head>
+<body>
+<div class="certificate">
+<div class="inner">
+<div class="brand">MOVTECH ONLINE ACADEMY</div>
+<div class="symbol">🏆</div>
+<h1>Certificate of Achievement</h1>
+<p class="intro">This certificate is presented to</p>
+<div class="student">${escapeHTML(studentName)}</div>
+<p class="intro">in recognition of successfully completing the</p>
+<div class="course">${escapeHTML(courseName)}</div>
+<div class="level">${escapeHTML(level)} Level</div>
+<p class="intro" style="margin-top:25px">and passing the course assessment.</p>
+<div class="date">Date recorded: ${escapeHTML(awardedDate)}</div>
+<div class="signature">Movtech Online Academy</div>
+</div>
+</div>
+<script>window.onload=()=>setTimeout(()=>window.print(),500);<\/script>
+</body>
+</html>`);
+  certificateWindow.document.close();
+}
+
+// ==========================================
+// RENDER ALL LEARNING VIEWS
+// ==========================================
+
+function renderLearningDashboard() {
+  renderMyCourses();
+  renderDashboardStats();
+  renderDashboardJourney();
+  renderProgress();
+  renderAssessments();
+  renderCertificates();
+}
+
+// ==========================================
 // AUTHENTICATION
 // ==========================================
 
 async function initialise() {
-
   if (!navigator.onLine) {
     clearTimeout(loadingWatchdog);
-
-    showLoadingError(
-      "No Internet Connection",
-      "Please connect your device to the internet and try again."
-    );
-
+    showLoadingError("No Internet Connection","Please connect your device to the internet and try again.");
     return;
   }
 
   try {
-
-    // Wait for Supabase to load without blocking page parsing.
     await withTimeout(
       loadSupabaseLibrary(),
       11000,
       "Supabase library loading timed out."
     );
 
-    if (!window.supabase || !window.supabase.createClient) {
+    if (!window.supabase?.createClient) {
       throw new Error("Supabase library is unavailable.");
     }
 
-    // Create the Supabase client.
     if (!db) {
       db = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_KEY,
         {
-          auth: {
+          auth:{
             persistSession:true,
             autoRefreshToken:true,
             detectSessionInUrl:true
@@ -791,7 +1317,6 @@ async function initialise() {
       );
     }
 
-    // Retrieve the login session with a strict timeout.
     const response = await withTimeout(
       db.auth.getSession(),
       8000,
@@ -802,7 +1327,6 @@ async function initialise() {
 
     const session = response.data?.session;
 
-    // No active session: return to login.
     if (!session) {
       clearTimeout(loadingWatchdog);
       window.location.replace("login.html");
@@ -811,30 +1335,27 @@ async function initialise() {
 
     currentUser = session.user;
 
-    // Display authentication information immediately.
     displayProfile(currentUser, null);
-
-    // Render courses and reveal the dashboard.
     renderCourses();
+
     hideLoading();
     clearTimeout(loadingWatchdog);
 
-    // Load the full student profile in the background.
-    loadStudentProfile(currentUser);
-
-    // Listen for authentication changes.
     registerAuthListener();
 
+    // Load profile and learning data after dashboard becomes visible.
+    await Promise.all([
+      loadStudentProfile(currentUser),
+      refreshLearningData()
+    ]);
+
   } catch (error) {
-
     console.error("Dashboard initialisation error:", error);
-
     clearTimeout(loadingWatchdog);
 
     showLoadingError(
       "Unable to Connect",
-      error.message ||
-      "We could not connect to your account. Please check your internet connection and try again."
+      error.message || "We could not connect to your account. Please try again."
     );
   }
 }
@@ -849,7 +1370,6 @@ function registerAuthListener() {
   authListenerRegistered = true;
 
   db.auth.onAuthStateChange((event, session) => {
-
     if (event === "SIGNED_OUT") {
       window.location.replace("login.html");
     }
@@ -857,7 +1377,6 @@ function registerAuthListener() {
     if (event === "TOKEN_REFRESHED" && session?.user) {
       currentUser = session.user;
     }
-
   });
 }
 
@@ -866,14 +1385,12 @@ function registerAuthListener() {
 // ==========================================
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
-
   if (!db) {
     window.location.replace("login.html");
     return;
   }
 
   try {
-
     const result = await withTimeout(
       db.auth.signOut(),
       8000,
@@ -881,14 +1398,11 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     );
 
     if (result.error) throw result.error;
-
     window.location.replace("login.html");
 
   } catch (error) {
-
     console.error("Logout error:", error);
     showToast("Unable to sign out. Please try again.");
-
   }
 });
 
@@ -918,7 +1432,6 @@ const translations = {
 };
 
 function toggleLanguage() {
-
   currentLanguage = currentLanguage === "en" ? "ny" : "en";
 
   document.querySelectorAll("[data-en][data-ny]").forEach(el => {
@@ -942,6 +1455,32 @@ function toggleLanguage() {
 document.getElementById("languageBtn").addEventListener("click", toggleLanguage);
 
 // ==========================================
+// REFRESH WHEN STUDENT RETURNS TO DASHBOARD
+// ==========================================
+
+let lastRefresh = 0;
+
+window.addEventListener("focus", () => {
+  if (!db || !currentUser) return;
+
+  const now = Date.now();
+  if (now - lastRefresh < 5000) return;
+
+  lastRefresh = now;
+  refreshLearningData();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || !db || !currentUser) return;
+
+  const now = Date.now();
+  if (now - lastRefresh < 5000) return;
+
+  lastRefresh = now;
+  refreshLearningData();
+});
+
+// ==========================================
 // INTERNET CONNECTION MONITOR
 // ==========================================
 
@@ -951,6 +1490,7 @@ window.addEventListener("offline", () => {
 
 window.addEventListener("online", () => {
   showToast("Internet connection restored.");
+  if (db && currentUser) refreshLearningData();
 });
 
 // ==========================================
@@ -958,11 +1498,8 @@ window.addEventListener("online", () => {
 // ==========================================
 
 window.addEventListener("error", function(event) {
-
   console.error("Page error:", event.message);
 
-  // Only replace the loading screen if the dashboard
-  // has not yet finished initialising.
   const screen = document.getElementById("loadingScreen");
 
   if (screen && screen.style.display !== "none") {
@@ -970,16 +1507,13 @@ window.addEventListener("error", function(event) {
 
     showLoadingError(
       "Dashboard Error",
-      "Something prevented the dashboard from starting. Please reload the page. If the problem continues, check the browser console."
+      "Something prevented the dashboard from starting. Please reload the page."
     );
   }
-
 });
 
 window.addEventListener("unhandledrejection", function(event) {
-
   console.error("Unhandled promise rejection:", event.reason);
-
 });
 
 // ==========================================
@@ -987,33 +1521,18 @@ window.addEventListener("unhandledrejection", function(event) {
 // ==========================================
 
 function startApplication() {
-
   if (appStarted) return;
 
   appStarted = true;
-
-  // Display course cards immediately.
   renderCourses();
-
-  // Start authentication after the page is ready.
   initialise();
-
 }
 
 if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    startApplication,
-    {once:true}
-  );
-
+  document.addEventListener("DOMContentLoaded",startApplication,{once:true});
 } else {
-
   startApplication();
-
 }
-
 </script>
 
 </body>
