@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102B46">
 <title>Microsoft Excel | Movtech Academy</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
@@ -18,7 +20,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-button,select{font:inherit}button{cursor:pointer}
+button,select{font:inherit}
+button{cursor:pointer}
 .topbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
 .topbar-inner{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .brand{display:flex;align-items:center;gap:11px}
@@ -78,12 +81,8 @@ th,td{border:1px solid #DCE7EF;padding:10px;text-align:left}
 th{background:#EAF5FC;color:var(--navy)}
 td{background:white}
 
-/* Premium white audio player */
-.audio-player{
- margin-top:20px;padding:15px 16px;background:#fff;
- border:1px solid #E1EAF1;border-radius:14px;
- box-shadow:0 4px 14px rgba(16,43,70,.045);
-}
+/* Audio player */
+.audio-player{margin-top:20px;padding:15px 16px;background:#fff;border:1px solid #E1EAF1;border-radius:14px;box-shadow:0 4px 14px rgba(16,43,70,.045)}
 .audio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 .audio-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--navy)}
 .sound-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--blue);font-size:17px}
@@ -129,6 +128,25 @@ td{background:white}
 .notice{padding:14px 16px;background:#F0F7FC;border:1px solid #D6EAF7;border-radius:12px;font-size:12px;color:#45627A;margin-top:18px}
 .hidden{display:none!important}
 .footer{text-align:center;color:#8A9AAA;font-size:11px;padding:20px}
+
+/* Enrolment screen */
+.enrolment-card{
+ background:white;border:1px solid var(--border);border-radius:20px;
+ box-shadow:var(--shadow);padding:35px;max-width:650px;margin:45px auto;
+ text-align:center;
+}
+.enrolment-icon{
+ width:65px;height:65px;border-radius:19px;background:var(--pale);
+ color:var(--blue);display:grid;place-items:center;
+ font-size:28px;font-weight:800;margin:0 auto 18px;
+}
+.enrolment-card h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:24px;margin-bottom:9px}
+.enrolment-card p{font-size:14px;color:var(--muted);margin-bottom:20px}
+.enrolment-card .primary-btn{min-width:220px}
+.enrolment-message{font-size:12px;margin-top:15px;color:var(--muted)}
+.enrolment-message.error{color:#B42318}
+.enrolment-message.success{color:var(--green)}
+
 @media(max-width:650px){
  .container{margin:20px auto;padding:0 13px 40px}
  .hero{padding:25px 21px;border-radius:17px}
@@ -141,11 +159,13 @@ td{background:white}
  .audio-speed{max-width:67px}
  .topbar-inner{padding:11px 13px}
  .brand img{width:37px;height:37px}
+ .enrolment-card{padding:25px 18px;margin:25px auto}
 }
 </style>
 </head>
 
 <body>
+
 <header class="topbar">
  <div class="topbar-inner">
   <div class="brand">
@@ -161,7 +181,26 @@ td{background:white}
 
 <main class="container">
 
-<section id="courseView">
+<!-- Enrolment screen -->
+<section id="enrolmentView" class="hidden">
+ <div class="enrolment-card">
+  <div class="enrolment-icon">X</div>
+  <h2>Microsoft Excel Beginner</h2>
+  <p>
+   Enrol in the free Beginner course to start learning Microsoft Excel.
+   Your lessons, completed activities and assessment progress will be
+   saved to your student account.
+  </p>
+  <button class="primary-btn" id="enrolButton" onclick="enrollInCourse()">
+   Enrol in Free Beginner Course
+  </button>
+  <div class="enrolment-message" id="enrolmentMessage"></div>
+ </div>
+</section>
+
+<!-- Course page -->
+<section id="courseView" class="hidden">
+
  <div class="hero">
   <div class="eyebrow">Movtech Academy • Digital Skills</div>
   <h1>Microsoft Excel</h1>
@@ -178,10 +217,13 @@ td{background:white}
    <strong>Beginner course progress</strong>
    <span id="progressText">0 of 8 completed</span>
   </div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
  </div>
 
  <h2 class="section-heading">Course levels</h2>
+
  <div class="level-grid">
   <div class="level-card active">
    <h3>01. Beginner</h3>
@@ -205,10 +247,20 @@ td{background:white}
 
  <div class="assessment-card">
   <h3 style="color:var(--navy);font-family:Manrope;font-size:17px">Beginner assessment</h3>
-  <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Complete all eight lessons to access the 10-question assessment. You need at least 6 correct answers (60%) to pass.</p>
-  <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
-  <div class="notice">Passing the assessment completes the Beginner level. Intermediate and Expert require the one-time MWK 15,000 course payment, which unlocks both levels after payment verification.</div>
+  <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">
+   Complete all eight lessons to access the 10-question assessment.
+   You need at least 6 correct answers (60%) to pass.
+  </p>
+  <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>
+   Assessment locked
+  </button>
+  <div class="notice">
+   Passing the assessment completes the Beginner level. Intermediate and Expert
+   require the one-time MWK 15,000 course payment, which unlocks both levels
+   after payment verification.
+  </div>
  </div>
+
 </section>
 
 <section class="lesson-view" id="lessonView">
@@ -237,10 +289,41 @@ td{background:white}
 </section>
 
 </main>
-<div class="footer">© <span id="year"></span> Movtech Academy • Learn. Practise. Grow.</div>
+
+<div class="footer">
+ © <span id="year"></span> Movtech Academy • Learn. Practise. Grow.
+</div>
 
 <script>
-const STORAGE_KEY="movtech_excel_beginner_progress_v1";
+/* =========================================================
+   SUPABASE CONFIGURATION
+========================================================= */
+
+const SUPABASE_URL="https://qcvymivtcgbbjbwhyeiw.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+const COURSE_ID="excel";
+const COURSE_NAME="Microsoft Excel";
+
+let currentUser=null;
+let isEnrolled=false;
+let progress={
+ completed:[],
+ assessmentPassed:false,
+ assessmentScore:null
+};
+let progressSaving=false;
+
+
+/* =========================================================
+   COURSE CONTENT
+========================================================= */
+
 const YOUTUBE_VIDEO="QiSCaEHQ7Yo";
 
 const lessons=[
@@ -253,24 +336,58 @@ const lessons=[
    "Microsoft Excel is a spreadsheet application developed by Microsoft. It allows users to enter, organise, calculate, analyse and present information in a structured way.",
    "Excel works with a grid made up of rows and columns. The boxes created where rows and columns meet are called cells. Each cell can contain text, numbers, dates or formulas.",
    "Excel is widely used in offices, schools, businesses, government institutions and organisations because it makes working with information easier and more efficient."
-  ],bullets:["Organising information in tables.","Performing calculations automatically.","Preparing budgets and financial records.","Tracking attendance and performance.","Creating charts and reports."]},
+  ],bullets:[
+   "Organising information in tables.",
+   "Performing calculations automatically.",
+   "Preparing budgets and financial records.",
+   "Tracking attendance and performance.",
+   "Creating charts and reports."
+  ]},
   {title:"2. Where is Microsoft Excel used?",paragraphs:[
    "Excel is useful in many professional and everyday situations. Its value is not limited to accountants or finance officers. Anyone who works with information can benefit from learning Excel.",
    "For example, a small business can use Excel to record daily sales, calculate profit and monitor stock. A school can use it to manage learner attendance and examination results."
-  ],bullets:["Finance: budgets, expenditure and financial summaries.","Monitoring and Evaluation: indicators, targets and performance tracking.","Education: attendance registers, marks and learner records.","Human Resources: staff lists, leave records and payroll information.","Business: sales, stock, customers and expenses."]},
+  ],bullets:[
+   "Finance: budgets, expenditure and financial summaries.",
+   "Monitoring and Evaluation: indicators, targets and performance tracking.",
+   "Education: attendance registers, marks and learner records.",
+   "Human Resources: staff lists, leave records and payroll information.",
+   "Business: sales, stock, customers and expenses."
+  ]},
   {title:"3. Understanding a spreadsheet",paragraphs:[
    "A spreadsheet is a document made up of rows and columns. Rows run horizontally and are identified by numbers. Columns run vertically and are identified by letters.",
    "A cell is the individual box where a row and a column meet. Every cell has an address, formed from its column letter and row number. For example, A1 refers to the cell in column A and row 1.",
    "A range is a group of selected cells. For example, A1:A5 refers to the cells from A1 through A5."
-  ],bullets:["Columns use letters such as A, B, C and D.","Rows use numbers such as 1, 2, 3 and 4.","A cell is identified by its column and row.","A range contains multiple cells."]},
+  ],bullets:[
+   "Columns use letters such as A, B, C and D.",
+   "Rows use numbers such as 1, 2, 3 and 4.",
+   "A cell is identified by its column and row.",
+   "A range contains multiple cells."
+  ]},
   {title:"4. Practical application: a simple monthly budget",paragraphs:[
    "Imagine that you want to monitor your monthly expenses. Excel can help you record each expense and calculate the total automatically.",
    "The example below shows a simple budget. In later lessons, you will learn how to enter this information, format it and calculate totals using formulas."
-  ],table:[["Expense","Amount (MWK)"],["Rent","100,000"],["Food","80,000"],["Transport","30,000"],["Airtime","15,000"],["Total","225,000"]],bullets:["Create a column for the expense name.","Create another column for the amount.","Enter each expense on a separate row.","Use a formula to calculate the total."]},
+  ],table:[
+   ["Expense","Amount (MWK)"],
+   ["Rent","100,000"],
+   ["Food","80,000"],
+   ["Transport","30,000"],
+   ["Airtime","15,000"],
+   ["Total","225,000"]
+  ],bullets:[
+   "Create a column for the expense name.",
+   "Create another column for the amount.",
+   "Enter each expense on a separate row.",
+   "Use a formula to calculate the total."
+  ]},
   {title:"5. Why should you learn Excel?",paragraphs:[
    "Learning Excel can improve your productivity and confidence when working with information. Instead of calculating everything manually, you can use formulas and functions to perform repetitive tasks.",
    "Excel skills are valuable in many workplaces. They can help you prepare reports, monitor activities, manage records and make decisions based on organised information."
-  ],bullets:["Save time when handling information.","Reduce mistakes in repetitive calculations.","Present information clearly.","Support planning, monitoring and decision-making."]}
+  ],bullets:[
+   "Save time when handling information.",
+   "Reduce mistakes in repetitive calculations.",
+   "Present information clearly.",
+   "Support planning, monitoring and decision-making."
+  ]}
  ],
  activity:"Think of one activity in your work, studies or business where you handle information. Write down how a spreadsheet could make that activity easier."
 },
@@ -279,11 +396,56 @@ const lessons=[
  description:"Identify the main parts of the Excel window and understand how to navigate the application.",
  search:"Microsoft Excel interface ribbon name box formula bar worksheets tutorial",
  sections:[
-  {title:"1. The Excel window",paragraphs:["When you open Microsoft Excel, you see a workspace containing several tools and areas. These help you create, edit and manage spreadsheets.","The interface may look slightly different depending on your Excel version, but the main features are generally similar."],bullets:["Title bar: displays the workbook name.","Ribbon: contains commands grouped into tabs.","Name Box: displays the address of the selected cell.","Formula Bar: displays or edits the content of a cell.","Worksheet area: the main grid where you work.","Sheet tabs: allow you to move between worksheets."]},
-  {title:"2. The Ribbon and its tabs",paragraphs:["The Ribbon is the main command area at the top of Excel. It organises tools into tabs so that you can find commands more easily.","The Home tab contains many frequently used tools, including font formatting, alignment, number formatting and cell editing commands."],bullets:["File: open, save, print and manage workbooks.","Home: formatting, copying, pasting and editing.","Insert: tables, pictures, charts and other objects.","Page Layout: page orientation, margins and printing layout.","Formulas: functions and formula tools.","Data: sorting, filtering and data management.","Review: comments and proofing tools.","View: workbook display and zoom settings."]},
-  {title:"3. The Name Box and Formula Bar",paragraphs:["The Name Box is normally located to the left of the Formula Bar. It shows the address of the currently selected cell.","The Formula Bar displays the content of the selected cell. You can use it to view or edit text, numbers and formulas without typing directly into the cell."],bullets:["Select cell B3 and look at the Name Box.","Type a value into B3 and observe the Formula Bar.","Select another cell and notice how the displayed address changes."]},
-  {title:"4. Worksheets and sheet tabs",paragraphs:["A workbook can contain multiple worksheets. Each worksheet has its own grid of rows and columns.","Sheet tabs appear at the bottom of the workbook. You can use them to switch between worksheets. You can also rename, add, delete and move worksheets."],bullets:["Use the plus (+) button to add a worksheet.","Double-click a sheet tab to rename it.","Select a sheet tab to open that worksheet."]},
-  {title:"5. Practical interface exercise",paragraphs:["Open Microsoft Excel and create a blank workbook. Spend a few minutes identifying the Ribbon, Name Box, Formula Bar, worksheet area and sheet tabs.","Select cell C5. Check whether the Name Box displays C5. Type the word Practice and observe the Formula Bar."],bullets:["Open a blank workbook.","Select cell C5.","Enter the word Practice.","Find the Formula Bar and Name Box.","Rename Sheet1 to My Practice."]}
+  {title:"1. The Excel window",paragraphs:[
+   "When you open Microsoft Excel, you see a workspace containing several tools and areas. These help you create, edit and manage spreadsheets.",
+   "The interface may look slightly different depending on your Excel version, but the main features are generally similar."
+  ],bullets:[
+   "Title bar: displays the workbook name.",
+   "Ribbon: contains commands grouped into tabs.",
+   "Name Box: displays the address of the selected cell.",
+   "Formula Bar: displays or edits the content of a cell.",
+   "Worksheet area: the main grid where you work.",
+   "Sheet tabs: allow you to move between worksheets."
+  ]},
+  {title:"2. The Ribbon and its tabs",paragraphs:[
+   "The Ribbon is the main command area at the top of Excel. It organises tools into tabs so that you can find commands more easily.",
+   "The Home tab contains many frequently used tools, including font formatting, alignment, number formatting and cell editing commands."
+  ],bullets:[
+   "File: open, save, print and manage workbooks.",
+   "Home: formatting, copying, pasting and editing.",
+   "Insert: tables, pictures, charts and other objects.",
+   "Page Layout: page orientation, margins and printing layout.",
+   "Formulas: functions and formula tools.",
+   "Data: sorting, filtering and data management.",
+   "Review: comments and proofing tools.",
+   "View: workbook display and zoom settings."
+  ]},
+  {title:"3. The Name Box and Formula Bar",paragraphs:[
+   "The Name Box is normally located to the left of the Formula Bar. It shows the address of the currently selected cell.",
+   "The Formula Bar displays the content of the selected cell. You can use it to view or edit text, numbers and formulas without typing directly into the cell."
+  ],bullets:[
+   "Select cell B3 and look at the Name Box.",
+   "Type a value into B3 and observe the Formula Bar.",
+   "Select another cell and notice how the displayed address changes."
+  ]},
+  {title:"4. Worksheets and sheet tabs",paragraphs:[
+   "A workbook can contain multiple worksheets. Each worksheet has its own grid of rows and columns.",
+   "Sheet tabs appear at the bottom of the workbook. You can use them to switch between worksheets. You can also rename, add, delete and move worksheets."
+  ],bullets:[
+   "Use the plus (+) button to add a worksheet.",
+   "Double-click a sheet tab to rename it.",
+   "Select a sheet tab to open that worksheet."
+  ]},
+  {title:"5. Practical interface exercise",paragraphs:[
+   "Open Microsoft Excel and create a blank workbook. Spend a few minutes identifying the Ribbon, Name Box, Formula Bar, worksheet area and sheet tabs.",
+   "Select cell C5. Check whether the Name Box displays C5. Type the word Practice and observe the Formula Bar."
+  ],bullets:[
+   "Open a blank workbook.",
+   "Select cell C5.",
+   "Enter the word Practice.",
+   "Find the Formula Bar and Name Box.",
+   "Rename Sheet1 to My Practice."
+  ]}
  ],
  activity:"Open Excel and identify at least five parts of the interface. Practise selecting cell C5 and renaming the worksheet."
 },
@@ -292,11 +454,30 @@ const lessons=[
  description:"Learn how to create, save, open and organise Excel workbooks and worksheets.",
  search:"Microsoft Excel create save workbook add rename worksheets tutorial",
  sections:[
-  {title:"1. Understanding workbooks and worksheets",paragraphs:["An Excel workbook is the complete spreadsheet file. It can contain one or more worksheets.","A worksheet is an individual working page inside a workbook. For example, a monthly budget workbook may contain separate worksheets for January, February and March."]},
-  {title:"2. Creating a new workbook",paragraphs:["To create a workbook, open Excel and select Blank workbook. Excel opens a new spreadsheet where you can begin entering information.","You can also create a workbook through File and then New, depending on your Excel version."]},
-  {title:"3. Saving your workbook",paragraphs:["Saving your work protects the information you have entered. Use File and Save As when saving a new workbook for the first time.","Choose a folder, enter a meaningful file name and select the Excel Workbook format. The common file extension is .xlsx."],bullets:["Choose a descriptive name such as Monthly_Budget.","Save your work in a folder you can easily find.","Use Ctrl + S to save changes quickly."]},
-  {title:"4. Managing worksheets",paragraphs:["You can add worksheets to separate different types of information. Right-click a sheet tab to access options such as Rename, Delete, Move or Copy.","Use clear worksheet names that describe their contents. This makes a workbook easier to navigate."]},
-  {title:"5. Practical workbook exercise",paragraphs:["Create a new workbook and save it as My_First_Workbook.xlsx. Rename the first worksheet to January, then add two more worksheets named February and March.","This creates a simple workbook that you can use to record information for three months."]}
+  {title:"1. Understanding workbooks and worksheets",paragraphs:[
+   "An Excel workbook is the complete spreadsheet file. It can contain one or more worksheets.",
+   "A worksheet is an individual working page inside a workbook. For example, a monthly budget workbook may contain separate worksheets for January, February and March."
+  ]},
+  {title:"2. Creating a new workbook",paragraphs:[
+   "To create a workbook, open Excel and select Blank workbook. Excel opens a new spreadsheet where you can begin entering information.",
+   "You can also create a workbook through File and then New, depending on your Excel version."
+  ]},
+  {title:"3. Saving your workbook",paragraphs:[
+   "Saving your work protects the information you have entered. Use File and Save As when saving a new workbook for the first time.",
+   "Choose a folder, enter a meaningful file name and select the Excel Workbook format. The common file extension is .xlsx."
+  ],bullets:[
+   "Choose a descriptive name such as Monthly_Budget.",
+   "Save your work in a folder you can easily find.",
+   "Use Ctrl + S to save changes quickly."
+  ]},
+  {title:"4. Managing worksheets",paragraphs:[
+   "You can add worksheets to separate different types of information. Right-click a sheet tab to access options such as Rename, Delete, Move or Copy.",
+   "Use clear worksheet names that describe their contents. This makes a workbook easier to navigate."
+  ]},
+  {title:"5. Practical workbook exercise",paragraphs:[
+   "Create a new workbook and save it as My_First_Workbook.xlsx. Rename the first worksheet to January, then add two more worksheets named February and March.",
+   "This creates a simple workbook that you can use to record information for three months."
+  ]}
  ],
  activity:"Create a workbook named My_First_Workbook.xlsx. Add three worksheets named January, February and March."
 },
@@ -305,11 +486,31 @@ const lessons=[
  description:"Practise entering information, correcting mistakes, selecting cells and organising spreadsheet data.",
  search:"Microsoft Excel enter edit organise data cells rows columns tutorial",
  sections:[
-  {title:"1. Types of data in Excel",paragraphs:["Excel allows you to enter different types of information into cells. Common data types include text, numbers, dates and times.","Text can describe an item or person. Numbers can be used for calculations. Dates and times help you record when activities happen."],bullets:["Text: Mary, School Name, Transport.","Numbers: 100, 2500, 75.5.","Dates: 22/12/2026.","Times: 08:30 AM."]},
-  {title:"2. Entering data",paragraphs:["To enter data, select a cell, type your information and press Enter. Excel moves the active selection to another cell after you press Enter.","Use Tab to move to the next cell in the same row. This is useful when entering information into a table."]},
-  {title:"3. Editing and deleting information",paragraphs:["To replace cell content, select the cell and type the new information. To edit part of the existing content, double-click the cell or use the Formula Bar.","To remove content, select the cell and press Delete. This clears the cell content without necessarily deleting the entire row or column."]},
-  {title:"4. Selecting and organising data",paragraphs:["You can select one cell, several cells, a complete row or a complete column. Click and drag to select a range of cells.","Keep your data organised by using clear column headings. Each row should normally represent one record, while each column represents one type of information."]},
-  {title:"5. Practical data-entry exercise",paragraphs:["Create a simple learner attendance table using the headings Learner Name, Class and Attendance. Enter at least five example records.","Make sure that each learner occupies a separate row and each type of information has its own column."]}
+  {title:"1. Types of data in Excel",paragraphs:[
+   "Excel allows you to enter different types of information into cells. Common data types include text, numbers, dates and times.",
+   "Text can describe an item or person. Numbers can be used for calculations. Dates and times help you record when activities happen."
+  ],bullets:[
+   "Text: Mary, School Name, Transport.",
+   "Numbers: 100, 2500, 75.5.",
+   "Dates: 22/12/2026.",
+   "Times: 08:30 AM."
+  ]},
+  {title:"2. Entering data",paragraphs:[
+   "To enter data, select a cell, type your information and press Enter. Excel moves the active selection to another cell after you press Enter.",
+   "Use Tab to move to the next cell in the same row. This is useful when entering information into a table."
+  ]},
+  {title:"3. Editing and deleting information",paragraphs:[
+   "To replace cell content, select the cell and type the new information. To edit part of the existing content, double-click the cell or use the Formula Bar.",
+   "To remove content, select the cell and press Delete. This clears the cell content without necessarily deleting the entire row or column."
+  ]},
+  {title:"4. Selecting and organising data",paragraphs:[
+   "You can select one cell, several cells, a complete row or a complete column. Click and drag to select a range of cells.",
+   "Keep your data organised by using clear column headings. Each row should normally represent one record, while each column represents one type of information."
+  ]},
+  {title:"5. Practical data-entry exercise",paragraphs:[
+   "Create a simple learner attendance table using the headings Learner Name, Class and Attendance. Enter at least five example records.",
+   "Make sure that each learner occupies a separate row and each type of information has its own column."
+  ]}
  ],
  activity:"Create a table containing five example learners, their classes and attendance status. Practise correcting one entry and deleting another."
 },
@@ -318,11 +519,26 @@ const lessons=[
  description:"Make spreadsheets clear and professional using fonts, colours, borders, alignment and number formats.",
  search:"Microsoft Excel formatting cells tables borders currency alignment tutorial",
  sections:[
-  {title:"1. Why formatting matters",paragraphs:["Formatting improves the appearance and readability of a spreadsheet. It helps users identify headings, important figures and different categories of information.","A well-formatted spreadsheet is easier to understand and present to other people."]},
-  {title:"2. Font and text formatting",paragraphs:["The Home tab provides tools for changing font type, size, colour and style. You can make headings bold, change text colour or increase font size.","Use formatting consistently. Too many colours and font styles can make a spreadsheet difficult to read."]},
-  {title:"3. Alignment and borders",paragraphs:["Alignment controls how information is positioned inside a cell. You can align text to the left, centre or right, and adjust vertical alignment.","Borders help separate rows and columns. They are particularly useful when preparing registers, budgets and reports."]},
-  {title:"4. Number formats",paragraphs:["Excel can display numbers in different formats without changing the underlying value. Common formats include currency, percentage, date and decimal.","For example, a value can be displayed as MWK currency or as a percentage. Choose formats that match the type of information you are presenting."]},
-  {title:"5. Practical formatting exercise",paragraphs:["Open your learner attendance table from the previous lesson. Make the headings bold, apply a background colour to the heading row and add borders to the table.","Adjust the column widths so that the information is easy to read."]}
+  {title:"1. Why formatting matters",paragraphs:[
+   "Formatting improves the appearance and readability of a spreadsheet. It helps users identify headings, important figures and different categories of information.",
+   "A well-formatted spreadsheet is easier to understand and present to other people."
+  ]},
+  {title:"2. Font and text formatting",paragraphs:[
+   "The Home tab provides tools for changing font type, size, colour and style. You can make headings bold, change text colour or increase font size.",
+   "Use formatting consistently. Too many colours and font styles can make a spreadsheet difficult to read."
+  ]},
+  {title:"3. Alignment and borders",paragraphs:[
+   "Alignment controls how information is positioned inside a cell. You can align text to the left, centre or right, and adjust vertical alignment.",
+   "Borders help separate rows and columns. They are particularly useful when preparing registers, budgets and reports."
+  ]},
+  {title:"4. Number formats",paragraphs:[
+   "Excel can display numbers in different formats without changing the underlying value. Common formats include currency, percentage, date and decimal.",
+   "For example, a value can be displayed as MWK currency or as a percentage. Choose formats that match the type of information you are presenting."
+  ]},
+  {title:"5. Practical formatting exercise",paragraphs:[
+   "Open your learner attendance table from the previous lesson. Make the headings bold, apply a background colour to the heading row and add borders to the table.",
+   "Adjust the column widths so that the information is easy to read."
+  ]}
  ],
  activity:"Format your learner attendance table. Apply bold headings, borders, appropriate alignment and readable column widths."
 },
@@ -331,11 +547,31 @@ const lessons=[
  description:"Understand formulas, mathematical operators and how Excel performs calculations.",
  search:"Microsoft Excel basic formulas calculations cell references beginners tutorial",
  sections:[
-  {title:"1. What is a formula?",paragraphs:["A formula is an instruction that tells Excel to perform a calculation. Formulas begin with an equals sign (=).","For example, entering =5+3 into a cell tells Excel to add 5 and 3. The result displayed is 8."]},
-  {title:"2. Basic mathematical operators",paragraphs:["Excel uses mathematical operators to perform calculations. You can combine numbers and cell references in a formula."],bullets:["Addition: +","Subtraction: -","Multiplication: *","Division: /","Percentage: %"]},
-  {title:"3. Using cell references",paragraphs:["Instead of typing numbers directly into a formula, you can refer to cells. For example, if A1 contains 100 and B1 contains 50, the formula =A1+B1 returns 150.","Cell references make spreadsheets flexible. If the value in A1 changes, Excel automatically recalculates the formula."]},
-  {title:"4. Understanding calculation order",paragraphs:["Excel follows the standard order of mathematical operations. Brackets are evaluated first, followed by powers, multiplication and division, then addition and subtraction.","For example, =(5+3)*2 returns 16 because Excel adds the values inside the brackets first."]},
-  {title:"5. Practical calculation exercise",paragraphs:["Create a table with columns for Item, Quantity, Unit Price and Total Cost. Enter sample values for three items.","In the Total Cost column, multiply the quantity by the unit price. For example, if quantity is in B2 and unit price is in C2, enter =B2*C2."]}
+  {title:"1. What is a formula?",paragraphs:[
+   "A formula is an instruction that tells Excel to perform a calculation. Formulas begin with an equals sign (=).",
+   "For example, entering =5+3 into a cell tells Excel to add 5 and 3. The result displayed is 8."
+  ]},
+  {title:"2. Basic mathematical operators",paragraphs:[
+   "Excel uses mathematical operators to perform calculations. You can combine numbers and cell references in a formula."
+  ],bullets:[
+   "Addition: +",
+   "Subtraction: -",
+   "Multiplication: *",
+   "Division: /",
+   "Percentage: %"
+  ]},
+  {title:"3. Using cell references",paragraphs:[
+   "Instead of typing numbers directly into a formula, you can refer to cells. For example, if A1 contains 100 and B1 contains 50, the formula =A1+B1 returns 150.",
+   "Cell references make spreadsheets flexible. If the value in A1 changes, Excel automatically recalculates the formula."
+  ]},
+  {title:"4. Understanding calculation order",paragraphs:[
+   "Excel follows the standard order of mathematical operations. Brackets are evaluated first, followed by powers, multiplication and division, then addition and subtraction.",
+   "For example, =(5+3)*2 returns 16 because Excel adds the values inside the brackets first."
+  ]},
+  {title:"5. Practical calculation exercise",paragraphs:[
+   "Create a table with columns for Item, Quantity, Unit Price and Total Cost. Enter sample values for three items.",
+   "In the Total Cost column, multiply the quantity by the unit price. For example, if quantity is in B2 and unit price is in C2, enter =B2*C2."
+  ]}
  ],
  activity:"Create a three-item shopping table and calculate the total cost of each item using cell references."
 },
@@ -344,11 +580,27 @@ const lessons=[
  description:"Use common Excel functions to calculate totals, averages, counts and identify the highest and lowest values.",
  search:"Microsoft Excel SUM AVERAGE COUNT MIN MAX functions beginner tutorial",
  sections:[
-  {title:"1. What are Excel functions?",paragraphs:["A function is a predefined formula that performs a specific calculation. Functions make it easier to perform common tasks without writing long formulas.","Most functions use a function name followed by brackets containing the values or cell range to be calculated."]},
-  {title:"2. The SUM function",paragraphs:["SUM adds numbers together. For example, =SUM(B2:B6) calculates the total of the values from cell B2 through B6.","This function is useful when calculating total expenditure, sales, stock quantities and other totals."]},
-  {title:"3. The AVERAGE function",paragraphs:["AVERAGE calculates the arithmetic mean of a group of numbers. For example, =AVERAGE(C2:C6) calculates the average of the values in that range.","It can be used to calculate average examination marks, average sales or average monthly expenditure."]},
-  {title:"4. COUNT, MIN and MAX",paragraphs:["COUNT calculates how many cells in a range contain numbers. For example, =COUNT(A1:A10).","MIN identifies the smallest numerical value in a range, while MAX identifies the largest numerical value.","Examples: =MIN(B2:B10) and =MAX(B2:B10)."]},
-  {title:"5. Practical functions exercise",paragraphs:["Enter five sample examination marks into cells B2 to B6. Use SUM to calculate the total, AVERAGE to calculate the average, COUNT to count the marks, MIN to find the lowest mark and MAX to find the highest mark.","Check whether the results make sense by comparing them with the values you entered."]}
+  {title:"1. What are Excel functions?",paragraphs:[
+   "A function is a predefined formula that performs a specific calculation. Functions make it easier to perform common tasks without writing long formulas.",
+   "Most functions use a function name followed by brackets containing the values or cell range to be calculated."
+  ]},
+  {title:"2. The SUM function",paragraphs:[
+   "SUM adds numbers together. For example, =SUM(B2:B6) calculates the total of the values from cell B2 through B6.",
+   "This function is useful when calculating total expenditure, sales, stock quantities and other totals."
+  ]},
+  {title:"3. The AVERAGE function",paragraphs:[
+   "AVERAGE calculates the arithmetic mean of a group of numbers. For example, =AVERAGE(C2:C6) calculates the average of the values in that range.",
+   "It can be used to calculate average examination marks, average sales or average monthly expenditure."
+  ]},
+  {title:"4. COUNT, MIN and MAX",paragraphs:[
+   "COUNT calculates how many cells in a range contain numbers. For example, =COUNT(A1:A10).",
+   "MIN identifies the smallest numerical value in a range, while MAX identifies the largest numerical value.",
+   "Examples: =MIN(B2:B10) and =MAX(B2:B10)."
+  ]},
+  {title:"5. Practical functions exercise",paragraphs:[
+   "Enter five sample examination marks into cells B2 to B6. Use SUM to calculate the total, AVERAGE to calculate the average, COUNT to count the marks, MIN to find the lowest mark and MAX to find the highest mark.",
+   "Check whether the results make sense by comparing them with the values you entered."
+  ]}
  ],
  activity:"Enter five marks and calculate their total, average, count, highest value and lowest value using the five functions."
 },
@@ -357,16 +609,46 @@ const lessons=[
  description:"Bring together your beginner skills by creating and formatting a simple monthly budget.",
  search:"Microsoft Excel create monthly budget spreadsheet formulas tutorial",
  sections:[
-  {title:"1. Understanding the project",paragraphs:["In this final practical lesson, you will create a monthly budget that records income and expenses. You will use data entry, formatting, formulas and functions learned in previous lessons.","A budget helps you understand how money is received and spent during a particular period."]},
-  {title:"2. Set up your budget worksheet",paragraphs:["Create a new workbook and rename the worksheet Monthly Budget. Set up columns for Category, Description and Amount.","Enter your monthly income and expenses. Use separate rows for each item so that the information can be calculated easily."]},
-  {title:"3. Enter sample budget information",paragraphs:["Use the following example to practise entering and organising budget data. You can change the values to reflect your own example."],table:[["Category","Description","Amount (MWK)"],["Income","Monthly salary","650000"],["Expense","Rent","100000"],["Expense","Food","80000"],["Expense","Transport","30000"],["Expense","Airtime","15000"],["Expense","Other costs","25000"]]},
-  {title:"4. Calculate total income and expenses",paragraphs:["Use the SUM function to calculate total income and total expenses. If your expense amounts are in C3:C7, you can use =SUM(C3:C7) to calculate total expenses.","To calculate the remaining balance, subtract total expenses from total income. For example, if income is in C2 and expenses are in C8, enter =C2-C8."]},
-  {title:"5. Format and review your budget",paragraphs:["Make your budget easy to read by formatting the heading row, applying borders and using an appropriate currency format for the amounts.","Review your figures and check that your formulas refer to the correct cells. Save the workbook with a clear name such as My_Monthly_Budget.xlsx."]},
-  {title:"6. What you have achieved",paragraphs:["You have now practised the main beginner skills in Microsoft Excel: understanding spreadsheets, navigating the interface, managing workbooks, entering data, formatting cells, using formulas and applying essential functions.","These skills provide a foundation for more advanced Excel work, including data analysis, reporting, logical functions and professional dashboards."]}
+  {title:"1. Understanding the project",paragraphs:[
+   "In this final practical lesson, you will create a monthly budget that records income and expenses. You will use data entry, formatting, formulas and functions learned in previous lessons.",
+   "A budget helps you understand how money is received and spent during a particular period."
+  ]},
+  {title:"2. Set up your budget worksheet",paragraphs:[
+   "Create a new workbook and rename the worksheet Monthly Budget. Set up columns for Category, Description and Amount.",
+   "Enter your monthly income and expenses. Use separate rows for each item so that the information can be calculated easily."
+  ]},
+  {title:"3. Enter sample budget information",paragraphs:[
+   "Use the following example to practise entering and organising budget data. You can change the values to reflect your own example."
+  ],table:[
+   ["Category","Description","Amount (MWK)"],
+   ["Income","Monthly salary","650000"],
+   ["Expense","Rent","100000"],
+   ["Expense","Food","80000"],
+   ["Expense","Transport","30000"],
+   ["Expense","Airtime","15000"],
+   ["Expense","Other costs","25000"]
+  ]},
+  {title:"4. Calculate total income and expenses",paragraphs:[
+   "Use the SUM function to calculate total income and total expenses. If your expense amounts are in C3:C7, you can use =SUM(C3:C7) to calculate total expenses.",
+   "To calculate the remaining balance, subtract total expenses from total income. For example, if income is in C2 and expenses are in C8, enter =C2-C8."
+  ]},
+  {title:"5. Format and review your budget",paragraphs:[
+   "Make your budget easy to read by formatting the heading row, applying borders and using an appropriate currency format for the amounts.",
+   "Review your figures and check that your formulas refer to the correct cells. Save the workbook with a clear name such as My_Monthly_Budget.xlsx."
+  ]},
+  {title:"6. What you have achieved",paragraphs:[
+   "You have now practised the main beginner skills in Microsoft Excel: understanding spreadsheets, navigating the interface, managing workbooks, entering data, formatting cells, using formulas and applying essential functions.",
+   "These skills provide a foundation for more advanced Excel work, including data analysis, reporting, logical functions and professional dashboards."
+  ]}
  ],
  activity:"Create and save your own monthly budget workbook. Include income, at least five expenses, total income, total expenses and a remaining balance."
 }
 ];
+
+
+/* =========================================================
+   ASSESSMENT QUESTIONS
+========================================================= */
 
 const questions=[
  {q:"What is Microsoft Excel primarily used for?",o:["Editing videos","Organising and analysing data","Designing websites","Sending emails"],a:1},
@@ -381,7 +663,11 @@ const questions=[
  {q:"If A1 contains 10 and B1 contains 5, what does =A1+B1 return?",o:["2","5","10","15"],a:3}
 ];
 
-let progress=loadProgress();
+
+/* =========================================================
+   APPLICATION STATE
+========================================================= */
+
 let currentLesson=0;
 let activePlayer=null;
 let activeUtterance=null;
@@ -392,108 +678,605 @@ let pausedElapsed=0;
 let currentDuration=0;
 let selectedVoice=null;
 
-function loadProgress(){
+
+/* =========================================================
+   AUTHENTICATION AND ENROLMENT
+========================================================= */
+
+async function initializeCourse(){
+ const enrolmentView=document.getElementById("enrolmentView");
+ const courseView=document.getElementById("courseView");
+
  try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(saved&&Array.isArray(saved.completed)){
-   return {completed:saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length),assessmentPassed:!!saved.assessmentPassed};
+  const {data:{session},error}=await supabaseClient.auth.getSession();
+
+  if(error)throw error;
+
+  if(!session){
+   window.location.href="login.html";
+   return;
   }
- }catch(e){}
- return {completed:[],assessmentPassed:false};
+
+  currentUser=session.user;
+
+  const {data:enrollment,error:enrollmentError}=await supabaseClient
+   .from("course_enrollments")
+   .select("*")
+   .eq("student_id",currentUser.id)
+   .eq("course_id",COURSE_ID)
+   .maybeSingle();
+
+  if(enrollmentError)throw enrollmentError;
+
+  if(!enrollment){
+   courseView.classList.add("hidden");
+   enrolmentView.classList.remove("hidden");
+   return;
+  }
+
+  isEnrolled=true;
+
+  await loadProgress();
+
+  enrolmentView.classList.add("hidden");
+  courseView.classList.remove("hidden");
+
+  renderCourse();
+
+ }catch(error){
+  console.error("Course initialization error:",error);
+
+  document.getElementById("courseView").classList.add("hidden");
+  document.getElementById("enrolmentView").classList.remove("hidden");
+
+  document.getElementById("enrolmentMessage").textContent=
+   "We could not load your course. Please refresh the page and try again.";
+
+  document.getElementById("enrolmentMessage").classList.add("error");
+ }
 }
-function saveProgress(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+
+
+async function enrollInCourse(){
+ if(!currentUser){
+  window.location.href="login.html";
+  return;
+ }
+
+ const button=document.getElementById("enrolButton");
+ const message=document.getElementById("enrolmentMessage");
+
+ button.disabled=true;
+ button.textContent="Enrolling...";
+ message.textContent="";
+ message.className="enrolment-message";
+
+ try{
+  const {error}=await supabaseClient
+   .from("course_enrollments")
+   .insert({
+    student_id:currentUser.id,
+    course_id:COURSE_ID,
+    course_name:COURSE_NAME,
+    access_level:"beginner",
+    payment_status:"free"
+   });
+
+  if(error){
+   if(error.code==="23505"){
+    // Existing enrolment: continue loading the course.
+   }else{
+    throw error;
+   }
+  }
+
+  isEnrolled=true;
+
+  await loadProgress();
+
+  document.getElementById("enrolmentView").classList.add("hidden");
+  document.getElementById("courseView").classList.remove("hidden");
+
+  renderCourse();
+
+ }catch(error){
+  console.error("Enrolment error:",error);
+
+  message.textContent=
+   "We could not complete your enrolment. Please try again.";
+
+  message.className="enrolment-message error";
+
+  button.disabled=false;
+  button.textContent="Enrol in Free Beginner Course";
+ }
 }
+
+
+/* =========================================================
+   SUPABASE COURSE PROGRESS
+========================================================= */
+
+async function loadProgress(){
+ if(!currentUser||!isEnrolled)return;
+
+ const {data,error}=await supabaseClient
+  .from("course_progress")
+  .select("*")
+  .eq("student_id",currentUser.id)
+  .eq("course_id",COURSE_ID)
+  .eq("level","beginner")
+  .maybeSingle();
+
+ if(error)throw error;
+
+ if(data){
+  progress={
+   completed:Array.isArray(data.completed_lessons)
+    ?data.completed_lessons.filter(n=>
+      Number.isInteger(n)&&n>=0&&n<lessons.length
+     )
+    :[],
+   assessmentPassed:!!data.assessment_passed,
+   assessmentScore:data.assessment_score
+  };
+ }else{
+  progress={
+   completed:[],
+   assessmentPassed:false,
+   assessmentScore:null
+  };
+ }
+}
+
+
+async function saveProgress(){
+ if(!currentUser||!isEnrolled)return false;
+ if(progressSaving)return false;
+
+ progressSaving=true;
+
+ try{
+  const {error}=await supabaseClient
+   .from("course_progress")
+   .upsert({
+    student_id:currentUser.id,
+    course_id:COURSE_ID,
+    level:"beginner",
+    completed_lessons:progress.completed,
+    assessment_passed:progress.assessmentPassed,
+    assessment_score:progress.assessmentScore,
+    updated_at:new Date().toISOString()
+   },{
+    onConflict:"student_id,course_id,level"
+   });
+
+  if(error)throw error;
+
+  return true;
+
+ }catch(error){
+  console.error("Progress saving error:",error);
+  alert("Your progress could not be saved. Please check your internet connection and try again.");
+  return false;
+
+ }finally{
+  progressSaving=false;
+ }
+}
+
+
+/* =========================================================
+   LESSON ACCESS AND COURSE RENDERING
+========================================================= */
+
 function isUnlocked(index){
  return index===0||progress.completed.includes(index-1);
 }
+
+
 function renderCourse(){
  const list=document.getElementById("lessonList");
  list.innerHTML="";
+
  lessons.forEach((lesson,index)=>{
   const done=progress.completed.includes(index);
   const unlocked=isUnlocked(index);
+
   const button=document.createElement("button");
   button.className="lesson-item"+(done?" done":"");
   button.disabled=!unlocked;
+
   button.innerHTML=`
    <span class="lesson-number">${done?"✓":String(index+1).padStart(2,"0")}</span>
-   <span class="lesson-info"><strong>${lesson.title}</strong><small>${lesson.sections.length} learning sections • Beginner</small></span>
+   <span class="lesson-info">
+    <strong>${lesson.title}</strong>
+    <small>${lesson.sections.length} learning sections • Beginner</small>
+   </span>
    <span class="lesson-state">${done?"Completed":unlocked?"Start lesson":"🔒 Locked"}</span>`;
+
   button.onclick=()=>openLesson(index);
   list.appendChild(button);
  });
+
  const count=progress.completed.length;
- document.getElementById("progressText").textContent=`${count} of ${lessons.length} completed`;
- document.getElementById("progressFill").style.width=(count/lessons.length*100)+"%";
+
+ document.getElementById("progressText").textContent=
+  `${count} of ${lessons.length} completed`;
+
+ document.getElementById("progressFill").style.width=
+  (count/lessons.length*100)+"%";
+
  const btn=document.getElementById("assessmentButton");
+
  btn.disabled=count!==lessons.length;
- btn.textContent=progress.assessmentPassed?"Assessment passed ✓":count===lessons.length?"Start assessment":"Assessment locked";
+
+ btn.textContent=progress.assessmentPassed
+  ?"Assessment passed ✓"
+  :count===lessons.length
+   ?"Start assessment"
+   :"Assessment locked";
 }
 
-/* Use one consistent English voice for the course where the browser provides one. */
+
+/* =========================================================
+   AUDIO NARRATION
+========================================================= */
+
 function chooseVoice(){
  if(!("speechSynthesis" in window))return;
+
  const voices=window.speechSynthesis.getVoices();
  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
- selectedVoice=english.find(v=>/Google.*English|Microsoft.*English/i.test(v.name))
+
+ selectedVoice=
+  english.find(v=>/Google.*English|Microsoft.*English/i.test(v.name))
   ||english.find(v=>/English/i.test(v.name))
   ||english[0]
   ||null;
 }
+
 if("speechSynthesis" in window){
  chooseVoice();
  window.speechSynthesis.onvoiceschanged=chooseVoice;
 }
 
+
 function stopAllAudio(){
- if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ if("speechSynthesis" in window){
+  window.speechSynthesis.cancel();
+ }
+
  clearInterval(progressTimer);
+
  activePlayer=null;
  activeUtterance=null;
  paused=false;
  pausedElapsed=0;
+
  document.querySelectorAll(".audio-player").forEach(resetPlayer);
 }
+
+
 function resetPlayer(player){
  const play=player.querySelector(".audio-main");
  const status=player.querySelector(".audio-status");
  const fill=player.querySelector(".audio-progress-fill");
  const elapsed=player.querySelector(".elapsed");
+
  if(play)play.textContent="▶";
  if(status)status.textContent="Ready to play";
  if(fill)fill.style.width="0%";
  if(elapsed)elapsed.textContent="0:00";
 }
 
-function openLesson(index){
- if(!isUnlocked(index))return;
+
+function audioPlayerHTML(id){
+ return `
+ <div class="audio-player" data-section="${id}">
+  <div class="audio-top">
+   <div class="audio-label">
+    <span class="sound-icon">♫</span>
+    Listen to this section
+   </div>
+   <span class="audio-status">Ready to play</span>
+  </div>
+
+  <div class="audio-controls">
+   <button class="audio-main" onclick="toggleAudio(this)" aria-label="Play or pause">▶</button>
+   <button class="audio-small" onclick="stopAudio(this)" title="Stop" aria-label="Stop">■</button>
+
+   <div class="audio-progress-wrap">
+    <div class="audio-progress">
+     <div class="audio-progress-fill"></div>
+    </div>
+    <div class="audio-time">
+     <span class="elapsed">0:00</span>
+     <span class="duration">--:--</span>
+    </div>
+   </div>
+
+   <select class="audio-speed" aria-label="Playback speed" onchange="changeSpeed(this)">
+    <option value="0.75">0.75×</option>
+    <option value="1" selected>1×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+    <option value="2">2×</option>
+   </select>
+  </div>
+
+  <div class="audio-note">
+   Audio narration • Choose your preferred reading speed
+  </div>
+ </div>`;
+}
+
+
+function getSectionText(player){
+ const copy=player.closest(".content-card").querySelector(".lesson-copy");
+ return copy?copy.innerText.trim():"";
+}
+
+
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+
+ const s=Math.max(0,Math.floor(seconds));
+
+ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+
+
+function estimateDuration(text,rate){
+ const words=text.trim().split(/\s+/).length;
+ return Math.max(1,(words/2.5)/rate);
+}
+
+
+function updateAudioProgress(){
+ if(!activePlayer||paused)return;
+
+ const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
+ const percent=Math.min(99,(elapsed/currentDuration)*100);
+
+ activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
+ activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
+}
+
+
+function startReading(player,fromBeginning=true){
+ if(!("speechSynthesis" in window)){
+  alert("Text-to-speech is not supported by this browser. Please use a modern version of Chrome, Edge or Safari.");
+  return;
+ }
+
+ const text=getSectionText(player);
+ if(!text)return;
+
+ const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
+
+ const utterance=new SpeechSynthesisUtterance(text);
+
+ utterance.rate=rate;
+ utterance.pitch=1;
+
+ if(selectedVoice)utterance.voice=selectedVoice;
+
+ activePlayer=player;
+ activeUtterance=utterance;
+ paused=false;
+
+ if(fromBeginning)pausedElapsed=0;
+
+ currentDuration=estimateDuration(text,rate);
+
+ player.querySelector(".duration").textContent=formatTime(currentDuration);
+ player.querySelector(".audio-main").textContent="Ⅱ";
+ player.querySelector(".audio-status").textContent="Preparing audio…";
+
+ utterance.onstart=()=>{
+  if(activeUtterance!==utterance)return;
+
+  player.querySelector(".audio-status").textContent="Reading";
+
+  utteranceStart=Date.now();
+
+  clearInterval(progressTimer);
+  progressTimer=setInterval(updateAudioProgress,200);
+ };
+
+ utterance.onboundary=event=>{
+  if(activeUtterance!==utterance||paused)return;
+
+  if(event.charIndex!==undefined){
+   const pct=Math.min(99,event.charIndex/Math.max(1,text.length)*100);
+   player.querySelector(".audio-progress-fill").style.width=pct+"%";
+  }
+ };
+
+ utterance.onend=()=>{
+  if(activeUtterance!==utterance)return;
+
+  clearInterval(progressTimer);
+
+  player.querySelector(".audio-main").textContent="▶";
+  player.querySelector(".audio-status").textContent="Finished";
+  player.querySelector(".audio-progress-fill").style.width="100%";
+  player.querySelector(".elapsed").textContent=
+   player.querySelector(".duration").textContent;
+
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+  pausedElapsed=0;
+ };
+
+ utterance.onerror=event=>{
+  if(activeUtterance!==utterance)return;
+
+  clearInterval(progressTimer);
+
+  if(event.error!=="canceled"&&event.error!=="interrupted"){
+   player.querySelector(".audio-status").textContent="Audio unavailable";
+  }
+
+  player.querySelector(".audio-main").textContent="▶";
+
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+ };
+
+ window.speechSynthesis.speak(utterance);
+}
+
+
+function toggleAudio(button){
+ const player=button.closest(".audio-player");
+
+ if(activePlayer===player&&paused){
+  window.speechSynthesis.resume();
+
+  paused=false;
+  utteranceStart=Date.now();
+
+  button.textContent="Ⅱ";
+  player.querySelector(".audio-status").textContent="Reading";
+
+  clearInterval(progressTimer);
+  progressTimer=setInterval(updateAudioProgress,200);
+
+  return;
+ }
+
+ if(activePlayer===player&&!paused){
+  window.speechSynthesis.pause();
+
+  pausedElapsed+=(Date.now()-utteranceStart)/1000;
+  paused=true;
+
+  clearInterval(progressTimer);
+
+  button.textContent="▶";
+  player.querySelector(".audio-status").textContent="Paused";
+
+  return;
+ }
+
  stopAllAudio();
+ startReading(player,true);
+}
+
+
+function stopAudio(button){
+ const player=button.closest(".audio-player");
+
+ if(activePlayer===player){
+  window.speechSynthesis.cancel();
+
+  clearInterval(progressTimer);
+
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+  pausedElapsed=0;
+ }
+
+ resetPlayer(player);
+ player.querySelector(".audio-status").textContent="Stopped";
+}
+
+
+function changeSpeed(select){
+ const player=select.closest(".audio-player");
+
+ if(activePlayer===player){
+  window.speechSynthesis.cancel();
+
+  clearInterval(progressTimer);
+
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+  pausedElapsed=0;
+
+  resetPlayer(player);
+  startReading(player,true);
+ }
+}
+
+
+/* =========================================================
+   LESSON DISPLAY
+========================================================= */
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+
+function openLesson(index){
+ if(!isEnrolled)return;
+ if(!isUnlocked(index))return;
+
+ stopAllAudio();
+
  currentLesson=index;
+
  const lesson=lessons[index];
+
  document.getElementById("courseView").style.display="none";
  document.getElementById("assessmentView").style.display="none";
  document.getElementById("lessonView").style.display="block";
- document.getElementById("lessonKicker").textContent=`BEGINNER • LESSON ${String(index+1).padStart(2,"0")}`;
+
+ document.getElementById("lessonKicker").textContent=
+  `BEGINNER • LESSON ${String(index+1).padStart(2,"0")}`;
+
  document.getElementById("lessonTitle").textContent=lesson.title;
  document.getElementById("lessonDescription").textContent=lesson.description;
 
  const content=document.getElementById("lessonContent");
+
  content.innerHTML="";
+
  lesson.sections.forEach((section,sectionIndex)=>{
   const card=document.createElement("article");
   card.className="content-card";
+
   let html=`<div class="lesson-copy"><h3>${section.title}</h3>`;
-  (section.paragraphs||[]).forEach(p=>html+=`<p>${escapeHTML(p)}</p>`);
-  if(section.bullets)html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
+
+  (section.paragraphs||[]).forEach(p=>{
+   html+=`<p>${escapeHTML(p)}</p>`;
+  });
+
+  if(section.bullets){
+   html+="<ul>"+section.bullets.map(b=>
+    `<li>${escapeHTML(b)}</li>`
+   ).join("")+"</ul>";
+  }
+
   if(section.table){
    html+='<div class="table-wrap"><table>';
+
    section.table.forEach((row,rowIndex)=>{
-    html+="<tr>"+row.map(cell=>rowIndex===0?`<th>${escapeHTML(cell)}</th>`:`<td>${escapeHTML(cell)}</td>`).join("")+"</tr>";
+    html+="<tr>"+row.map(cell=>
+     rowIndex===0
+      ?`<th>${escapeHTML(cell)}</th>`
+      :`<td>${escapeHTML(cell)}</td>`
+    ).join("")+"</tr>";
    });
+
    html+="</table></div>";
   }
+
   html+="</div>"+audioPlayerHTML(sectionIndex);
+
   card.innerHTML=html;
   content.appendChild(card);
  });
@@ -503,274 +1286,291 @@ function openLesson(index){
    <div class="video-box">
     <div class="video-heading">
      <span class="video-symbol">▶</span>
-     <div><strong>Recommended video lesson</strong><small>Microsoft Mechanics • Excel basics for beginners</small></div>
+     <div>
+      <strong>Recommended video lesson</strong>
+      <small>Microsoft Mechanics • Excel basics for beginners</small>
+     </div>
     </div>
+
     <div class="video-frame">
-     <iframe src="https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO}?rel=0"
+     <iframe
+      src="https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO}?rel=0"
       title="Microsoft Excel Basics for Beginners"
       loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen></iframe>
+      allowfullscreen>
+     </iframe>
     </div>
-    <a class="video-search" href="https://www.youtube.com/watch?v=${YOUTUBE_VIDEO}" target="_blank" rel="noopener">Watch directly on YouTube ↗</a>
-   </div>`);
+
+    <a class="video-search"
+     href="https://www.youtube.com/watch?v=${YOUTUBE_VIDEO}"
+     target="_blank"
+     rel="noopener">
+     Watch directly on YouTube ↗
+    </a>
+   </div>
+  `);
+
  }else if(lesson.search){
-  const searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(lesson.search);
+
+  const searchUrl=
+   "https://www.youtube.com/results?search_query="+
+   encodeURIComponent(lesson.search);
+
   content.insertAdjacentHTML("beforeend",`
    <div class="video-box">
     <div class="video-heading">
      <span class="video-symbol">▶</span>
-     <div><strong>Related video tutorials</strong><small>Find demonstrations for this lesson on YouTube</small></div>
+     <div>
+      <strong>Related video tutorials</strong>
+      <small>Find demonstrations for this lesson on YouTube</small>
+     </div>
     </div>
-    <p style="font-size:13px;color:#607386">Explore practical video demonstrations related to ${escapeHTML(lesson.title)}.</p>
-    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">Find related videos on YouTube ↗</a>
-   </div>`);
+
+    <p style="font-size:13px;color:#607386">
+     Explore practical video demonstrations related to ${escapeHTML(lesson.title)}.
+    </p>
+
+    <a class="video-search"
+     href="${searchUrl}"
+     target="_blank"
+     rel="noopener">
+     Find related videos on YouTube ↗
+    </a>
+   </div>
+  `);
  }
 
  content.insertAdjacentHTML("beforeend",`
-  <div class="activity-box"><strong>✍ Practical activity</strong><p>${escapeHTML(lesson.activity)}</p></div>
+  <div class="activity-box">
+   <strong>✍ Practical activity</strong>
+   <p>${escapeHTML(lesson.activity)}</p>
+  </div>
  `);
 
  const completeButton=document.getElementById("completeButton");
- completeButton.textContent=progress.completed.includes(index)
-  ?(index===lessons.length-1?"Lesson completed ✓":"Continue to next lesson →")
-  :"Complete lesson & continue →";
+
+ completeButton.textContent=
+  progress.completed.includes(index)
+   ?(index===lessons.length-1
+     ?"Lesson completed ✓"
+     :"Continue to next lesson →")
+   :"Complete lesson & continue →";
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
-}
-function audioPlayerHTML(id){
- return `
- <div class="audio-player" data-section="${id}">
-  <div class="audio-top">
-   <div class="audio-label"><span class="sound-icon">♫</span> Listen to this section</div>
-   <span class="audio-status">Ready to play</span>
-  </div>
-  <div class="audio-controls">
-   <button class="audio-main" onclick="toggleAudio(this)" aria-label="Play or pause">▶</button>
-   <button class="audio-small" onclick="stopAudio(this)" title="Stop" aria-label="Stop">■</button>
-   <div class="audio-progress-wrap">
-    <div class="audio-progress"><div class="audio-progress-fill"></div></div>
-    <div class="audio-time"><span class="elapsed">0:00</span><span class="duration">--:--</span></div>
-   </div>
-   <select class="audio-speed" aria-label="Playback speed" onchange="changeSpeed(this)">
-    <option value="0.75">0.75×</option>
-    <option value="1" selected>1×</option>
-    <option value="1.25">1.25×</option>
-    <option value="1.5">1.5×</option>
-    <option value="2">2×</option>
-   </select>
-  </div>
-  <div class="audio-note">Audio narration • Choose your preferred reading speed</div>
- </div>`;
-}
-function getSectionText(player){
- const copy=player.closest(".content-card").querySelector(".lesson-copy");
- return copy?copy.innerText.trim():"";
-}
-function formatTime(seconds){
- if(!Number.isFinite(seconds))return "0:00";
- const s=Math.max(0,Math.floor(seconds));
- return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-}
-function estimateDuration(text,rate){
- const words=text.trim().split(/\s+/).length;
- return Math.max(1,(words/2.5)/rate);
-}
-function updateAudioProgress(){
- if(!activePlayer||paused)return;
- const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
- const percent=Math.min(99,(elapsed/currentDuration)*100);
- activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
- activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
-}
-function startReading(player,fromBeginning=true){
- if(!("speechSynthesis" in window)){
-  alert("Text-to-speech is not supported by this browser. Please use a modern version of Chrome, Edge or Safari.");
-  return;
- }
- const text=getSectionText(player);
- if(!text)return;
 
- const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.rate=rate;
- utterance.pitch=1;
- if(selectedVoice)utterance.voice=selectedVoice;
 
- activePlayer=player;
- activeUtterance=utterance;
- paused=false;
- if(fromBeginning)pausedElapsed=0;
- currentDuration=estimateDuration(text,rate);
- player.querySelector(".duration").textContent=formatTime(currentDuration);
- player.querySelector(".audio-main").textContent="Ⅱ";
- player.querySelector(".audio-status").textContent="Preparing audio…";
+/* =========================================================
+   COMPLETE LESSON AND SAVE TO SUPABASE
+========================================================= */
 
- utterance.onstart=()=>{
-  if(activeUtterance!==utterance)return;
-  player.querySelector(".audio-status").textContent="Reading";
-  utteranceStart=Date.now();
-  clearInterval(progressTimer);
-  progressTimer=setInterval(updateAudioProgress,200);
- };
- utterance.onboundary=event=>{
-  if(activeUtterance!==utterance||paused)return;
-  if(event.charIndex!==undefined){
-   const pct=Math.min(99,event.charIndex/Math.max(1,text.length)*100);
-   player.querySelector(".audio-progress-fill").style.width=pct+"%";
-  }
- };
- utterance.onend=()=>{
-  if(activeUtterance!==utterance)return;
-  clearInterval(progressTimer);
-  player.querySelector(".audio-main").textContent="▶";
-  player.querySelector(".audio-status").textContent="Finished";
-  player.querySelector(".audio-progress-fill").style.width="100%";
-  player.querySelector(".elapsed").textContent=player.querySelector(".duration").textContent;
-  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
- };
- utterance.onerror=event=>{
-  if(activeUtterance!==utterance)return;
-  clearInterval(progressTimer);
-  if(event.error!=="canceled"&&event.error!=="interrupted"){
-   player.querySelector(".audio-status").textContent="Audio unavailable";
-  }
-  player.querySelector(".audio-main").textContent="▶";
-  activePlayer=null;activeUtterance=null;paused=false;
- };
- window.speechSynthesis.speak(utterance);
-}
-function toggleAudio(button){
- const player=button.closest(".audio-player");
+async function completeLesson(){
+ if(!isEnrolled)return;
 
- /* Resume the same reading when paused. */
- if(activePlayer===player&&paused){
-  window.speechSynthesis.resume();
-  paused=false;
-  utteranceStart=Date.now();
-  button.textContent="Ⅱ";
-  player.querySelector(".audio-status").textContent="Reading";
-  clearInterval(progressTimer);
-  progressTimer=setInterval(updateAudioProgress,200);
-  return;
- }
+ const button=document.getElementById("completeButton");
 
- /* Pause the current reading without cancelling it. */
- if(activePlayer===player&&!paused){
-  window.speechSynthesis.pause();
-  pausedElapsed+=(Date.now()-utteranceStart)/1000;
-  paused=true;
-  clearInterval(progressTimer);
-  button.textContent="▶";
-  player.querySelector(".audio-status").textContent="Paused";
-  return;
- }
+ if(button.disabled)return;
 
- /* Only one section can read at a time. */
- stopAllAudio();
- startReading(player,true);
-}
-function stopAudio(button){
- const player=button.closest(".audio-player");
- if(activePlayer===player){
-  window.speechSynthesis.cancel();
-  clearInterval(progressTimer);
-  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
- }
- resetPlayer(player);
- player.querySelector(".audio-status").textContent="Stopped";
-}
-function changeSpeed(select){
- const player=select.closest(".audio-player");
- if(activePlayer===player){
-  /* Restart the current section at the selected speed. */
-  window.speechSynthesis.cancel();
-  clearInterval(progressTimer);
-  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
-  resetPlayer(player);
-  startReading(player,true);
- }
-}
-function completeLesson(){
+ button.disabled=true;
+ button.textContent="Saving progress...";
+
  if(!progress.completed.includes(currentLesson)){
   progress.completed.push(currentLesson);
   progress.completed.sort((a,b)=>a-b);
-  saveProgress();
  }
+
+ const saved=await saveProgress();
+
+ button.disabled=false;
+
+ if(!saved){
+  progress.completed=progress.completed.filter(n=>n!==currentLesson);
+  renderCourse();
+
+  button.textContent="Complete lesson & continue →";
+  return;
+ }
+
  stopAllAudio();
  renderCourse();
+
  if(currentLesson<lessons.length-1){
   openLesson(currentLesson+1);
  }else{
   showCourse();
-  alert("Congratulations! You have completed all eight Beginner lessons. Your assessment is now available.");
+
+  alert(
+   "Congratulations! You have completed all eight Beginner lessons. Your assessment is now available."
+  );
  }
 }
+
+
+/* =========================================================
+   COURSE NAVIGATION
+========================================================= */
+
 function showCourse(){
  stopAllAudio();
+
  document.getElementById("lessonView").style.display="none";
  document.getElementById("assessmentView").style.display="none";
  document.getElementById("courseView").style.display="block";
+
  renderCourse();
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+
+/* =========================================================
+   ASSESSMENT
+========================================================= */
+
 function openAssessment(){
+ if(!isEnrolled)return;
  if(progress.completed.length!==lessons.length)return;
+
  stopAllAudio();
+
  document.getElementById("courseView").style.display="none";
  document.getElementById("lessonView").style.display="none";
  document.getElementById("assessmentView").style.display="block";
+
  const container=document.getElementById("questionsContainer");
+
  container.innerHTML=questions.map((q,i)=>`
   <div class="question">
    <strong>${i+1}. ${q.q}</strong>
+
    ${q.o.map((option,j)=>`
     <label class="answer-option">
      <input type="radio" name="q${i}" value="${j}">
      <span>${option}</span>
-    </label>`).join("")}
-  </div>`).join("");
+    </label>
+   `).join("")}
+  </div>
+ `).join("");
+
  document.getElementById("assessmentResult").innerHTML="";
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function submitAssessment(){
- let score=0,unanswered=0;
+
+
+async function submitAssessment(){
+ if(!isEnrolled)return;
+
+ let score=0;
+ let unanswered=0;
+
  questions.forEach((q,i)=>{
   const answer=document.querySelector(`input[name="q${i}"]:checked`);
-  if(!answer)unanswered++;
-  else if(Number(answer.value)===q.a)score++;
+
+  if(!answer){
+   unanswered++;
+  }else if(Number(answer.value)===q.a){
+   score++;
+  }
  });
+
  if(unanswered){
   alert("Please answer all 10 questions before submitting.");
   return;
  }
+
  const passed=score>=6;
+
  const result=document.getElementById("assessmentResult");
+
  if(passed){
   progress.assessmentPassed=true;
-  saveProgress();
-  result.innerHTML=`<div class="result-box result-pass"><strong>Congratulations! You passed.</strong><br>Your score: ${score}/10 (${score*10}%). You have completed the Beginner assessment. Intermediate and Expert access still requires the one-time verified course payment of MWK 15,000.</div>`;
+  progress.assessmentScore=score;
+
+  result.innerHTML=`
+   <div class="result-box result-pass">
+    <strong>Congratulations! You passed.</strong><br>
+    Your score: ${score}/10 (${score*10}%).
+    You have completed the Beginner assessment.
+    Intermediate and Expert access still requires the one-time
+    verified course payment of MWK 15,000.
+    <br><br>
+    Saving your assessment result...
+   </div>
+  `;
+
  }else{
-  result.innerHTML=`<div class="result-box result-fail"><strong>Keep practising.</strong><br>Your score: ${score}/10 (${score*10}%). You need at least 6 correct answers to pass. Review the lessons and try again.</div>`;
+  // Do not remove a previously earned pass.
+  progress.assessmentScore=score;
+
+  result.innerHTML=`
+   <div class="result-box result-fail">
+    <strong>Keep practising.</strong><br>
+    Your score: ${score}/10 (${score*10}%).
+    You need at least 6 correct answers to pass.
+    Review the lessons and try again.
+    <br><br>
+    Saving your assessment result...
+   </div>
+  `;
  }
+
+ const saved=await saveProgress();
+
+ if(saved){
+  const message=passed
+   ?"Your assessment result has been saved to your account."
+   :"Your latest assessment score has been saved.";
+
+  const resultMessage=document.createElement("p");
+  resultMessage.style.marginTop="10px";
+  resultMessage.style.fontSize="12px";
+  resultMessage.textContent=message;
+
+  result.querySelector(".result-box").appendChild(resultMessage);
+
+ }else{
+  const errorMessage=document.createElement("p");
+  errorMessage.style.marginTop="10px";
+  errorMessage.style.fontSize="12px";
+  errorMessage.textContent=
+   "Your result could not be saved. Please check your connection and try again.";
+
+  result.querySelector(".result-box").appendChild(errorMessage);
+ }
+
  renderCourse();
 }
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
 function goBack(){
  if(document.getElementById("lessonView").style.display==="block"||
     document.getElementById("assessmentView").style.display==="block"){
   showCourse();
  }else{
-  if(history.length>1)history.back();
-  else window.location.href="index.html";
+  if(history.length>1){
+   history.back();
+  }else{
+   window.location.href="index.html";
+  }
  }
 }
+
+
+/* =========================================================
+   START APPLICATION
+========================================================= */
+
 document.getElementById("year").textContent=new Date().getFullYear();
-renderCourse();
+
+initializeCourse();
+
 </script>
 </body>
 </html>
