@@ -187,9 +187,6 @@ button{font-family:inherit;cursor:pointer}
   border:1px dashed #d7e0ed;border-radius:13px;
   background:#fbfcff;
 }
-.empty-icon{font-size:34px;margin-bottom:12px}
-.empty-state h3{font-size:14px;margin-bottom:7px}
-.empty-state p{font-size:11px;color:var(--muted);line-height:1.7}
 
 /* WELCOME */
 .welcome{
@@ -301,7 +298,7 @@ button{font-family:inherit;cursor:pointer}
   font-size:10px;font-weight:800;
 }
 .coming-card{opacity:.82}
-.coming-card:hover{transform:none}
+.coming-card:hover{transform:translateY(-4px)}
 .coming-badge{
   display:inline-block;background:#fff1dc;color:#a86a13;
   font-size:9px;font-weight:800;padding:6px 9px;
@@ -318,6 +315,19 @@ button{font-family:inherit;cursor:pointer}
 }
 .catalogue-label h3{font-size:15px}
 .catalogue-label span{font-size:10px;color:var(--muted)}
+
+/* COURSE LINKS */
+.course-link{
+  display:block;
+  color:inherit;
+  text-decoration:none;
+}
+.course-link .course-card{height:100%}
+.course-link:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:4px;
+  border-radius:14px;
+}
 
 /* TWO COLUMN */
 .two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:25px}
@@ -545,33 +555,22 @@ button{font-family:inherit;cursor:pointer}
 
   <div class="stats">
     <div class="stat-card">
-      <div class="stat-top">
-        <div class="stat-icon">▤</div>
-      </div>
+      <div class="stat-top"><div class="stat-icon">▤</div></div>
       <div class="stat-number">4</div>
       <div class="stat-label">Available Courses</div>
     </div>
-
     <div class="stat-card">
-      <div class="stat-top">
-        <div class="stat-icon">✓</div>
-      </div>
+      <div class="stat-top"><div class="stat-icon">✓</div></div>
       <div class="stat-number">0</div>
       <div class="stat-label">Enrolled Courses</div>
     </div>
-
     <div class="stat-card">
-      <div class="stat-top">
-        <div class="stat-icon">◴</div>
-      </div>
+      <div class="stat-top"><div class="stat-icon">◴</div></div>
       <div class="stat-number">0%</div>
       <div class="stat-label">Learning Progress</div>
     </div>
-
     <div class="stat-card">
-      <div class="stat-top">
-        <div class="stat-icon">♧</div>
-      </div>
+      <div class="stat-top"><div class="stat-icon">♧</div></div>
       <div class="stat-number">0</div>
       <div class="stat-label">Certificates Earned</div>
     </div>
@@ -592,9 +591,9 @@ button{font-family:inherit;cursor:pointer}
     <div class="card">
       <div class="panel-title">Your Learning Journey</div>
       <div class="empty-state">
-        <div class="empty-icon">📚</div>
-        <h3>Your learning journey is waiting</h3>
-        <p>Once you enrol in a course, your lessons and learning progress will appear here.</p>
+        <div style="font-size:34px;margin-bottom:12px">📚</div>
+        <h3 style="font-size:14px;margin-bottom:7px">Your learning journey is waiting</h3>
+        <p style="font-size:11px;color:var(--muted);line-height:1.7">Once you enrol in a course, your lessons and learning progress will appear here.</p>
       </div>
     </div>
 
@@ -629,9 +628,9 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div class="empty-state">
-    <div class="empty-icon">📚</div>
-    <h3>No enrolled courses yet</h3>
-    <p>Visit the course catalogue to explore the available courses and begin your learning journey.</p>
+    <div style="font-size:34px;margin-bottom:12px">📚</div>
+    <h3 style="font-size:14px;margin-bottom:7px">No enrolled courses yet</h3>
+    <p style="font-size:11px;color:var(--muted);line-height:1.7">Visit the course catalogue to explore the available courses and begin your learning journey.</p>
     <button class="primary-btn" style="margin-top:18px" onclick="showView('catalogue')">Explore Courses</button>
   </div>
 </section>
@@ -678,9 +677,9 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div class="empty-state">
-    <div class="empty-icon">📈</div>
-    <h3>No learning activity yet</h3>
-    <p>Your course progress will be displayed here after you start taking lessons.</p>
+    <div style="font-size:34px;margin-bottom:12px">📈</div>
+    <h3 style="font-size:14px;margin-bottom:7px">No learning activity yet</h3>
+    <p style="font-size:11px;color:var(--muted);line-height:1.7">Your course progress will be displayed here after you start taking lessons.</p>
   </div>
 </section>
 
@@ -694,9 +693,9 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div class="empty-state">
-    <div class="empty-icon">📝</div>
-    <h3>No assessments available yet</h3>
-    <p>Assessments will appear here as you progress through your courses.</p>
+    <div style="font-size:34px;margin-bottom:12px">📝</div>
+    <h3 style="font-size:14px;margin-bottom:7px">No assessments available yet</h3>
+    <p style="font-size:11px;color:var(--muted);line-height:1.7">Assessments will appear here as you progress through your courses.</p>
   </div>
 </section>
 
@@ -710,9 +709,9 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
   <div class="empty-state">
-    <div class="empty-icon">🏆</div>
-    <h3>No certificates yet</h3>
-    <p>Complete your courses and meet the certification requirements to earn certificates.</p>
+    <div style="font-size:34px;margin-bottom:12px">🏆</div>
+    <h3 style="font-size:14px;margin-bottom:7px">No certificates yet</h3>
+    <p style="font-size:11px;color:var(--muted);line-height:1.7">Complete your courses and meet the certification requirements to earn certificates.</p>
   </div>
 </section>
 
@@ -761,7 +760,7 @@ button{font-family:inherit;cursor:pointer}
 </main>
 </div>
 
-<!-- COURSE MODAL -->
+<!-- COURSE MODAL (RETAINED) -->
 <div class="modal-overlay" id="courseModal">
   <div class="modal">
     <div class="modal-head">
@@ -809,11 +808,12 @@ let currentUser = null;
 let studentProfile = null;
 let currentLanguage = "en";
 
-// OFFICIAL COURSE CATALOGUE
+// OFFICIAL COURSE CATALOGUE AND PAGE CONNECTIONS
 const courses = [
   {
     id:"word",
     name:"Microsoft Word",
+    page:"word.html",
     category:"Office Productivity",
     description:"Learn to create, format and manage professional documents.",
     symbol:"W",
@@ -823,6 +823,7 @@ const courses = [
   {
     id:"excel",
     name:"Microsoft Excel",
+    page:"excel.html",
     category:"Office Productivity",
     description:"Develop spreadsheet, calculation, data management and analysis skills.",
     symbol:"X",
@@ -832,6 +833,7 @@ const courses = [
   {
     id:"powerpoint",
     name:"Microsoft PowerPoint",
+    page:"powerpoint.html",
     category:"Office Productivity",
     description:"Create engaging presentations and communicate ideas effectively.",
     symbol:"P",
@@ -841,6 +843,7 @@ const courses = [
   {
     id:"publisher",
     name:"Microsoft Publisher",
+    page:"publisher.html",
     category:"Desktop Publishing",
     description:"Design professional publications, flyers, brochures and other materials.",
     symbol:"Pub",
@@ -850,6 +853,7 @@ const courses = [
   {
     id:"graphic-design",
     name:"Graphic Design",
+    page:"graphics.html",
     category:"Creative Design",
     description:"Learn visual communication, creative design principles and digital graphics.",
     symbol:"GD",
@@ -859,6 +863,7 @@ const courses = [
   {
     id:"gis",
     name:"Geographic Information Systems (GIS)",
+    page:"gis.html",
     category:"Geospatial Technology",
     description:"Explore mapping, spatial data management and geographic analysis.",
     symbol:"GIS",
@@ -868,6 +873,7 @@ const courses = [
   {
     id:"powerbi",
     name:"Microsoft Power BI",
+    page:"powerbi.html",
     category:"Data Analytics",
     description:"Learn data visualisation, reporting and interactive dashboards.",
     symbol:"BI",
@@ -876,34 +882,36 @@ const courses = [
   }
 ];
 
-// RENDER COURSE CARD
+// RENDER COURSE CARDS
 function courseCard(course) {
   const coming = course.status === "coming";
 
   return `
-    <div class="course-card ${coming ? "coming-card" : ""}">
-      <div class="course-cover ${course.style}">
-        <div class="course-symbol">${course.symbol}</div>
-      </div>
-      <div class="course-body">
-        <div class="course-category">${course.category}</div>
-        <h3>${course.name}</h3>
-        <p>${course.description}</p>
-
-        <div style="margin-top:12px">
-          ${coming
-            ? '<span class="coming-badge">COMING SOON</span>'
-            : '<span class="available-badge">AVAILABLE</span>'}
+    <a class="course-link" href="${course.page}" aria-label="Open ${course.name}">
+      <div class="course-card ${coming ? "coming-card" : ""}">
+        <div class="course-cover ${course.style}">
+          <div class="course-symbol">${course.symbol}</div>
         </div>
+        <div class="course-body">
+          <div class="course-category">${course.category}</div>
+          <h3>${course.name}</h3>
+          <p>${course.description}</p>
 
-        <div class="course-meta">
-          <span>${coming ? "Not yet open for enrolment" : "3 learning levels"}</span>
-          ${coming
-            ? '<button class="course-action" disabled style="opacity:.5;cursor:not-allowed">Coming Soon</button>'
-            : `<button class="course-action" onclick="openCourse('${course.id}')">View Course</button>`}
+          <div style="margin-top:12px">
+            ${coming
+              ? '<span class="coming-badge">COMING SOON</span>'
+              : '<span class="available-badge">AVAILABLE</span>'}
+          </div>
+
+          <div class="course-meta">
+            <span>${coming ? "Coming soon" : "3 learning levels"}</span>
+            <span class="course-action">
+              ${coming ? "View Course →" : "View Course →"}
+            </span>
+          </div>
         </div>
       </div>
-    </div>
+    </a>
   `;
 }
 
@@ -921,7 +929,7 @@ function renderCourses() {
     upcoming.map(courseCard).join("");
 }
 
-// COURSE DETAILS
+// COURSE DETAILS (RETAINED)
 function openCourse(id) {
   const course = courses.find(c => c.id === id);
   if (!course || course.status !== "available") return;
