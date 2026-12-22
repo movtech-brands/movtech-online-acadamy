@@ -4,550 +4,1032 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1f3a">
-<title>Student Dashboard | Movtech Online Academy</title>
+<meta name="theme-color" content="#102B46">
+<title>Student Login | Movtech Online Academy</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --navy:#0b1f3a;
-  --blue:#1769aa;
-  --light:#eaf4ff;
-  --bg:#f5f8fc;
-  --white:#fff;
-  --text:#172b46;
-  --muted:#718096;
-  --border:#e5ebf2;
-  --green:#16a36a;
-  --shadow:0 8px 25px rgba(11,31,58,.06);
+:root {
+    --navy:#102B46;
+    --blue:#1677C8;
+    --light-blue:#EAF4FF;
+    --text:#19334D;
+    --muted:#738397;
+    --white:#FFFFFF;
+    --border:#E3EAF2;
+    --danger:#DC3545;
+    --success:#15966A;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-button{font-family:inherit;cursor:pointer}
-a{text-decoration:none;color:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{
-  width:255px;background:var(--navy);color:white;
-  position:fixed;inset:0 auto 0 0;z-index:50;
-  display:flex;flex-direction:column;padding:25px 17px;
-  transition:.3s;
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
-.brand{display:flex;align-items:center;gap:12px;padding:0 9px 28px}
-.brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:11px;padding:4px}
-.brand h2{font-size:16px;font-weight:800}
-.brand p{font-size:9px;color:#b9d7f1;margin-top:5px;letter-spacing:.5px}
-.nav-label{font-size:9px;color:#8ca8c4;font-weight:800;letter-spacing:1.5px;padding:13px 12px 9px}
-.nav-link{
- display:flex;align-items:center;gap:13px;padding:12px 13px;
- border-radius:9px;color:#c6d7e9;font-size:12px;font-weight:600;
- margin:3px 0;transition:.2s;border:0;background:none;width:100%;text-align:left
+
+body {
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    background:#F3F7FC;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+    color:var(--text);
+    overflow-x:hidden;
 }
-.nav-link i{width:17px;text-align:center;font-size:14px}
-.nav-link:hover,.nav-link.active{background:#1b4d78;color:white}
-.nav-link.active{box-shadow:inset 3px 0 #64b6ff}
-.sidebar-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding-top:15px}
-.main{margin-left:255px;width:calc(100% - 255px);min-height:100vh}
-.topbar{
- height:76px;background:white;border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;
- padding:0 35px;position:sticky;top:0;z-index:30
+
+.background {
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
 }
-.top-left{display:flex;align-items:center;gap:15px}
-.menu-btn{display:none;border:0;background:none;font-size:19px;color:var(--navy)}
-.page-title{font-size:17px;font-weight:800;color:var(--navy)}
-.top-actions{display:flex;align-items:center;gap:18px}
-.language-btn{border:1px solid var(--border);background:white;padding:9px 12px;border-radius:8px;font-size:10px;font-weight:800;color:var(--text)}
-.notification{position:relative;color:#65758b;font-size:17px}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--light);color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:800}
-.user-top{display:flex;align-items:center;gap:10px}
-.user-top strong{display:block;font-size:11px}
-.user-top small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
-.content{padding:32px 35px 50px;max-width:1500px;margin:auto}
-.welcome{
- background:linear-gradient(115deg,#0b1f3a,#14558b 72%,#1769aa);
- border-radius:17px;padding:32px 35px;color:white;
- display:flex;justify-content:space-between;align-items:center;
- position:relative;overflow:hidden;margin-bottom:25px;
- animation:rise .5s ease
+
+.circle {
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    animation:float 9s ease-in-out infinite;
 }
-.welcome:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff24;border-radius:50%;right:10%;top:-140px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
-.welcome-text{position:relative;z-index:1}
-.welcome .eyebrow{font-size:10px;letter-spacing:1.5px;color:#c5e2ff;font-weight:700;margin-bottom:12px}
-.welcome h1{font-size:26px;letter-spacing:-.8px;margin-bottom:9px}
-.welcome p{font-size:12px;color:#d6e8f8;line-height:1.7}
-.welcome-icon{font-size:65px;color:#ffffff35;margin-right:25px;z-index:1}
-.section-heading{display:flex;justify-content:space-between;align-items:center;margin:30px 0 17px}
-.section-heading h2{font-size:16px;color:var(--navy)}
-.section-heading p{font-size:10px;color:var(--muted);margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.stat-card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:var(--shadow);animation:rise .5s ease}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{width:39px;height:39px;border-radius:11px;background:var(--light);display:grid;place-items:center;color:var(--blue);font-size:15px}
-.stat-card strong{font-size:24px;display:block;margin-top:17px;color:var(--navy)}
-.stat-card small{font-size:10px;color:var(--muted)}
-.stat-caption{font-size:10px;color:var(--muted);margin-top:5px}
-.dashboard-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
-.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:22px;box-shadow:var(--shadow)}
-.panel h3{font-size:13px;color:var(--navy)}
-.panel-subtitle{font-size:10px;color:var(--muted);margin-top:5px}
-.course-list{display:grid;gap:13px;margin-top:18px}
-.course-item{display:flex;align-items:center;gap:14px;padding:13px;border:1px solid var(--border);border-radius:10px;transition:.2s}
-.course-item:hover{border-color:#9dc8ec;transform:translateY(-2px)}
-.course-icon{width:45px;height:45px;border-radius:10px;background:var(--light);color:var(--blue);display:grid;place-items:center;font-size:17px;flex-shrink:0}
-.course-info{flex:1;min-width:0}
-.course-info strong{font-size:11px;display:block}
-.course-info small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
-.progress-track{height:6px;background:#edf1f5;border-radius:10px;margin-top:9px;overflow:hidden}
-.progress-fill{height:100%;background:var(--blue);border-radius:10px}
-.course-percent{font-size:10px;color:var(--blue);font-weight:800}
-.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
-.quick-action{border:1px solid var(--border);border-radius:10px;padding:16px 12px;background:white;text-align:left;transition:.2s}
-.quick-action:hover{background:var(--light);border-color:#b9d9f3}
-.quick-action i{font-size:17px;color:var(--blue);margin-bottom:12px;display:block}
-.quick-action strong{font-size:10px;display:block}
-.quick-action small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
-.catalogue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.catalogue-card{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;transition:.2s;box-shadow:var(--shadow)}
-.catalogue-card:hover{transform:translateY(-3px);border-color:#a6cdec}
-.catalogue-icon{width:45px;height:45px;border-radius:12px;background:var(--light);color:var(--blue);display:grid;place-items:center;font-size:18px;margin-bottom:17px}
-.catalogue-card h3{font-size:12px;margin-bottom:8px}
-.catalogue-card p{font-size:10px;color:var(--muted);line-height:1.7;min-height:34px}
-.catalogue-card button,.primary-btn{margin-top:16px;background:var(--navy);color:white;border:0;border-radius:8px;padding:10px 13px;font-size:10px;font-weight:700}
-.catalogue-card button:hover,.primary-btn:hover{background:var(--blue)}
-.badge{font-size:9px;font-weight:700;color:#087443;background:#e8f8ef;border-radius:20px;padding:5px 9px;display:inline-block;margin-top:12px}
-.empty-state{text-align:center;padding:45px 20px;color:var(--muted)}
-.empty-state i{font-size:32px;color:#9bbbd7;margin-bottom:14px}
-.empty-state h3{font-size:13px;color:var(--navy);margin-bottom:8px}
-.empty-state p{font-size:10px;line-height:1.7}
-.profile-card{display:flex;align-items:center;gap:18px;padding:22px;background:white;border:1px solid var(--border);border-radius:13px;margin-bottom:18px}
-.profile-avatar{width:65px;height:65px;border-radius:50%;background:var(--light);color:var(--blue);display:grid;place-items:center;font-size:22px;font-weight:800}
-.profile-card h3{font-size:15px}
-.profile-card p{font-size:10px;color:var(--muted);margin-top:6px}
-.profile-details{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.detail{padding:16px;border:1px solid var(--border);border-radius:9px}
-.detail small{font-size:9px;color:var(--muted);display:block;margin-bottom:7px}
-.detail strong{font-size:11px;word-break:break-word}
-.view{display:none;animation:rise .35s ease}
-.view.active{display:block}
-.footer{text-align:center;padding:25px 10px;color:#9aa8b7;font-size:9px}
-.loading{min-height:100vh;display:grid;place-items:center;background:var(--bg)}
-.loading-inner{text-align:center;color:var(--navy)}
-.spinner{width:38px;height:38px;border:3px solid #dce8f3;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 15px}
-.loading-inner p{font-size:11px;color:var(--muted)}
-.toast{position:fixed;bottom:25px;right:25px;background:var(--navy);color:white;padding:14px 18px;border-radius:9px;font-size:11px;box-shadow:var(--shadow);display:none;z-index:100}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.catalogue-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:800px){
- .sidebar{transform:translateX(-100%);box-shadow:10px 0 30px #0002}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;width:100%}
- .menu-btn{display:block}
- .topbar{padding:0 18px;height:68px}
- .content{padding:22px 17px 40px}
- .dashboard-grid{grid-template-columns:1fr}
- .welcome{padding:25px 22px}
- .welcome h1{font-size:21px}
- .welcome-icon{font-size:42px;margin-right:0}
+
+.circle.one {
+    width:420px;
+    height:420px;
+    background:rgba(22,119,200,.09);
+    top:-160px;
+    left:-120px;
 }
-@media(max-width:520px){
- .stats{grid-template-columns:1fr 1fr;gap:10px}
- .stat-card{padding:14px}
- .stat-card strong{font-size:20px}
- .catalogue-grid{grid-template-columns:1fr}
- .user-top .user-meta{display:none}
- .top-actions{gap:12px}
- .welcome-icon{display:none}
- .profile-details{grid-template-columns:1fr}
- .quick-actions{grid-template-columns:1fr 1fr}
+
+.circle.two {
+    width:350px;
+    height:350px;
+    background:rgba(16,43,70,.07);
+    right:-100px;
+    bottom:-130px;
+    animation-delay:2s;
+}
+
+@keyframes float {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-25px); }
+}
+
+.login-wrapper {
+    width:100%;
+    max-width:1050px;
+    min-height:620px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 25px 75px rgba(16,43,70,.13);
+    animation:appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* LEFT PANEL */
+
+.welcome-panel {
+    background:linear-gradient(145deg,#102B46,#164D78 65%,#1677C8);
+    color:white;
+    padding:55px 45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+}
+
+.welcome-panel:before {
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    right:-220px;
+    top:-120px;
+}
+
+.welcome-panel:after {
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:50%;
+    right:-150px;
+    bottom:-170px;
+}
+
+.brand {
+    position:relative;
+    z-index:1;
+}
+
+.brand img {
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    background:white;
+    border-radius:15px;
+    padding:7px;
+    margin-bottom:20px;
+}
+
+.brand h2 {
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-.7px;
+}
+
+.brand p {
+    font-size:12px;
+    color:#C9E3FA;
+    margin-top:7px;
+    letter-spacing:.3px;
+}
+
+.welcome-content {
+    position:relative;
+    z-index:1;
+    margin:45px 0;
+}
+
+.welcome-content h1 {
+    font-size:37px;
+    line-height:1.2;
+    font-weight:800;
+    margin-bottom:18px;
+    letter-spacing:-1.2px;
+}
+
+.welcome-content p {
+    font-size:14px;
+    line-height:1.9;
+    color:#D5E8F8;
+    max-width:370px;
+}
+
+.features {
+    position:relative;
+    z-index:1;
+    display:grid;
+    gap:15px;
+}
+
+.feature {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:13px;
+    color:#E6F3FF;
+}
+
+.feature-icon {
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:rgba(255,255,255,.13);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+}
+
+.panel-footer {
+    position:relative;
+    z-index:1;
+    font-size:11px;
+    color:#BBD6EC;
+    margin-top:35px;
+}
+
+/* RIGHT PANEL */
+
+.form-panel {
+    padding:55px 55px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+}
+
+.top-actions {
+    position:absolute;
+    top:25px;
+    right:28px;
+}
+
+.language-btn {
+    border:1px solid var(--border);
+    background:white;
+    color:var(--navy);
+    border-radius:30px;
+    padding:9px 14px;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.language-btn:hover {
+    background:var(--light-blue);
+    border-color:#BBD9F5;
+}
+
+.form-heading {
+    margin-bottom:30px;
+}
+
+.form-heading .small-label {
+    color:var(--blue);
+    text-transform:uppercase;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    margin-bottom:12px;
+}
+
+.form-heading h2 {
+    color:var(--navy);
+    font-size:30px;
+    font-weight:800;
+    letter-spacing:-1px;
+    margin-bottom:10px;
+}
+
+.form-heading p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.form-group {
+    margin-bottom:19px;
+}
+
+.form-group label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    color:#31485F;
+    margin-bottom:9px;
+}
+
+.input-wrapper {
+    position:relative;
+}
+
+.input-wrapper input {
+    width:100%;
+    height:51px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:0 15px;
+    font-family:inherit;
+    font-size:13px;
+    color:var(--text);
+    outline:none;
+    background:#FBFDFF;
+    transition:.25s;
+}
+
+.input-wrapper input:focus {
+    border-color:var(--blue);
+    background:white;
+    box-shadow:0 0 0 4px rgba(22,119,200,.09);
+}
+
+.input-wrapper input::placeholder {
+    color:#A7B3C1;
+}
+
+.password-input {
+    padding-right:75px !important;
+}
+
+.password-toggle {
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:transparent;
+    color:var(--blue);
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.form-options {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:-2px;
+    margin-bottom:25px;
+}
+
+.remember {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:11px;
+    color:var(--muted);
+    cursor:pointer;
+}
+
+.remember input {
+    accent-color:var(--blue);
+}
+
+.forgot-link {
+    color:var(--blue);
+    text-decoration:none;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.forgot-link:hover {
+    text-decoration:underline;
+}
+
+.login-btn {
+    width:100%;
+    height:52px;
+    border:0;
+    border-radius:10px;
+    background:linear-gradient(110deg,#1266AD,#1688DD);
+    color:white;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(22,119,200,.2);
+    transition:.3s;
+}
+
+.login-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(22,119,200,.3);
+}
+
+.login-btn:disabled {
+    opacity:.7;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.message {
+    display:none;
+    padding:12px 14px;
+    border-radius:9px;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+.message.error {
+    display:block;
+    color:#A52A36;
+    background:#FFF0F1;
+    border:1px solid #FFD6DA;
+}
+
+.message.success {
+    display:block;
+    color:#11734F;
+    background:#EAF9F2;
+    border:1px solid #C9EFDD;
+}
+
+.register-text {
+    text-align:center;
+    margin-top:25px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.register-text a {
+    color:var(--blue);
+    font-weight:800;
+    text-decoration:none;
+    margin-left:3px;
+}
+
+.register-text a:hover {
+    text-decoration:underline;
+}
+
+.bottom-note {
+    text-align:center;
+    margin-top:35px;
+    font-size:10px;
+    color:#9AA8B7;
+}
+
+@media(max-width:800px) {
+    body {
+        padding:15px;
+    }
+
+    .login-wrapper {
+        max-width:480px;
+        min-height:auto;
+        grid-template-columns:1fr;
+    }
+
+    .welcome-panel {
+        padding:30px;
+        min-height:260px;
+    }
+
+    .brand img {
+        width:55px;
+        height:55px;
+        margin-bottom:12px;
+    }
+
+    .brand h2 {
+        font-size:20px;
+    }
+
+    .welcome-content {
+        margin:25px 0 0;
+    }
+
+    .welcome-content h1 {
+        font-size:26px;
+    }
+
+    .welcome-content p {
+        font-size:12px;
+    }
+
+    .features {
+        display:none;
+    }
+
+    .panel-footer {
+        margin-top:25px;
+    }
+
+    .form-panel {
+        padding:65px 30px 35px;
+    }
+
+    .top-actions {
+        top:20px;
+        right:25px;
+    }
+}
+
+@media(max-width:380px) {
+    .form-panel {
+        padding-left:22px;
+        padding-right:22px;
+    }
+
+    .form-heading h2 {
+        font-size:26px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div id="loadingScreen" class="loading">
-  <div class="loading-inner">
-    <div class="spinner"></div>
-    <p>Loading your learning space...</p>
-  </div>
+<div class="background">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
 </div>
 
-<div class="app" id="app" style="display:none">
+<div class="login-wrapper">
 
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <img src="images/logo.png" alt="Movtech Logo" onerror="this.style.display='none'">
-    <div>
-      <h2>Movtech Academy</h2>
-      <p>INNOVATIVE SOLUTIONS, EXCEPTIONAL RESULTS.</p>
-    </div>
-  </div>
+    <!-- WELCOME PANEL -->
 
-  <div class="nav-label" data-en="LEARNING SPACE" data-ny="MALO OPHUNZIRIRA">LEARNING SPACE</div>
+    <section class="welcome-panel">
 
-  <button class="nav-link active" data-view="dashboard" onclick="showView('dashboard',this)">
-    <i class="fa-solid fa-house"></i><span data-en="Dashboard" data-ny="Dashboard">Dashboard</span>
-  </button>
-  <button class="nav-link" data-view="mycourses" onclick="showView('mycourses',this)">
-    <i class="fa-solid fa-book-open"></i><span data-en="My Courses" data-ny="Maphunziro Anga">My Courses</span>
-  </button>
-  <button class="nav-link" data-view="catalogue" onclick="showView('catalogue',this)">
-    <i class="fa-solid fa-graduation-cap"></i><span data-en="Course Catalogue" data-ny="Maphunziro Onse">Course Catalogue</span>
-  </button>
-  <button class="nav-link" data-view="progress" onclick="showView('progress',this)">
-    <i class="fa-solid fa-chart-line"></i><span data-en="Learning Progress" data-ny="Kupita Patsogolo">Learning Progress</span>
-  </button>
+        <div class="brand">
+            <img src="images/logo.png" alt="Movtech Academy Logo"
+                 onerror="this.style.display='none'">
 
-  <div class="nav-label" data-en="MY ACADEMIC RECORD" data-ny="ZOTSATIRA ZANGA">MY ACADEMIC RECORD</div>
-  <button class="nav-link" data-view="assessments" onclick="showView('assessments',this)">
-    <i class="fa-solid fa-clipboard-check"></i><span data-en="Assessments" data-ny="Mayeso">Assessments</span>
-  </button>
-  <button class="nav-link" data-view="certificates" onclick="showView('certificates',this)">
-    <i class="fa-solid fa-certificate"></i><span data-en="Certificates" data-ny="Ziphaso">Certificates</span>
-  </button>
-
-  <div class="nav-label" data-en="ACCOUNT" data-ny="AKAUNTI">ACCOUNT</div>
-  <button class="nav-link" data-view="profile" onclick="showView('profile',this)">
-    <i class="fa-solid fa-user"></i><span data-en="My Profile" data-ny="Mbiri Yanga">My Profile</span>
-  </button>
-
-  <div class="sidebar-bottom">
-    <button class="nav-link" onclick="logout()">
-      <i class="fa-solid fa-right-from-bracket"></i><span data-en="Sign Out" data-ny="Tulukani">Sign Out</span>
-    </button>
-  </div>
-</aside>
-
-<main class="main">
-  <header class="topbar">
-    <div class="top-left">
-      <button class="menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
-      <div class="page-title" id="pageTitle">Dashboard</div>
-    </div>
-
-    <div class="top-actions">
-      <button class="language-btn" id="languageBtn" onclick="toggleLanguage()">CHICHEWA</button>
-      <div class="user-top">
-        <div class="avatar" id="topAvatar">S</div>
-        <div class="user-meta">
-          <strong id="topName">Student</strong>
-          <small data-en="Student Account" data-ny="Akaunti ya Wophunzira">Student Account</small>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <div class="content">
-
-    <section class="view active" id="view-dashboard">
-      <div class="welcome">
-        <div class="welcome-text">
-          <div class="eyebrow" data-en="MOVTECH ONLINE ACADEMY" data-ny="MOVTECH ONLINE ACADEMY">MOVTECH ONLINE ACADEMY</div>
-          <h1><span data-en="Welcome back," data-ny="Takulandiraninso,">Welcome back,</span> <span id="welcomeName">Student</span>!</h1>
-          <p data-en="Your learning journey continues here. Explore courses, build skills and achieve your goals."
-             data-ny="Ulendo wanu wa maphunziro ukupitirira pano. Sankhani maphunziro, kulitsani luso lanu ndipo kwaniritsani zolinga zanu.">
-            Your learning journey continues here. Explore courses, build skills and achieve your goals.
-          </p>
-        </div>
-        <div class="welcome-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-top"><small data-en="Enrolled Courses" data-ny="Maphunziro Olembetsedwa">Enrolled Courses</small><div class="stat-icon"><i class="fa-solid fa-book"></i></div></div>
-          <strong id="statCourses">0</strong><div class="stat-caption" data-en="Your active courses" data-ny="Maphunziro anu">Your active courses</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-top"><small data-en="Completed Courses" data-ny="Maphunziro Omalizidwa">Completed Courses</small><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div>
-          <strong id="statCompleted">0</strong><div class="stat-caption" data-en="Successfully completed" data-ny="Omalizidwa bwino">Successfully completed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-top"><small data-en="Learning Progress" data-ny="Kupita Patsogolo">Learning Progress</small><div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div></div>
-          <strong id="statProgress">0%</strong><div class="stat-caption" data-en="Overall progress" data-ny="Kupita patsogolo konse">Overall progress</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-top"><small data-en="Certificates" data-ny="Ziphaso">Certificates</small><div class="stat-icon"><i class="fa-solid fa-award"></i></div></div>
-          <strong id="statCertificates">0</strong><div class="stat-caption" data-en="Certificates earned" data-ny="Ziphaso zomwe mwapeza">Certificates earned</div>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <div><h2 data-en="Your Learning Space" data-ny="Malo Anu Ophunzirira">Your Learning Space</h2><p data-en="Continue building your knowledge and skills." data-ny="Pitirizani kukulitsa chidziwitso ndi luso lanu.">Continue building your knowledge and skills.</p></div>
-      </div>
-
-      <div class="dashboard-grid">
-        <div class="panel">
-          <h3 data-en="Continue Learning" data-ny="Pitirizani Kuphunzira">Continue Learning</h3>
-          <p class="panel-subtitle" data-en="Pick up where you left off." data-ny="Pitirizani pomwe munasiyira.">Pick up where you left off.</p>
-          <div class="empty-state">
-            <i class="fa-solid fa-book-open"></i>
-            <h3 data-en="Your learning journey starts here" data-ny="Ulendo wanu wa maphunziro uyambira pano">Your learning journey starts here</h3>
-            <p data-en="Explore the course catalogue and enrol in a course to start learning." data-ny="Onani maphunziro omwe alipo ndipo lembetsani kuti muyambe kuphunzira.">Explore the course catalogue and enrol in a course to start learning.</p>
-            <button class="primary-btn" onclick="showView('catalogue')" data-en="Explore Courses" data-ny="Onani Maphunziro">Explore Courses</button>
-          </div>
+            <h2>Movtech Online Academy</h2>
+            <p>Innovative Solutions, Exceptional Results.</p>
         </div>
 
-        <div class="panel">
-          <h3 data-en="Quick Access" data-ny="Njira Zachidule">Quick Access</h3>
-          <p class="panel-subtitle" data-en="Navigate your learning space." data-ny="Pitani kumalo osiyanasiyana ophunzirira.">Navigate your learning space.</p>
-          <div class="quick-actions">
-            <button class="quick-action" onclick="showView('catalogue')"><i class="fa-solid fa-layer-group"></i><strong data-en="Browse Courses" data-ny="Onani Maphunziro">Browse Courses</strong><small data-en="Discover courses" data-ny="Pezani maphunziro">Discover courses</small></button>
-            <button class="quick-action" onclick="showView('mycourses')"><i class="fa-solid fa-book-open"></i><strong data-en="My Courses" data-ny="Maphunziro Anga">My Courses</strong><small data-en="View enrolled courses" data-ny="Onani maphunziro anu">View enrolled courses</small></button>
-            <button class="quick-action" onclick="showView('progress')"><i class="fa-solid fa-chart-line"></i><strong data-en="My Progress" data-ny="Kupita Patsogolo">My Progress</strong><small data-en="Track your progress" data-ny="Onani kupita patsogolo">Track your progress</small></button>
-            <button class="quick-action" onclick="showView('profile')"><i class="fa-solid fa-user"></i><strong data-en="My Profile" data-ny="Mbiri Yanga">My Profile</strong><small data-en="Account information" data-ny="Zambiri za akaunti">Account information</small></button>
-          </div>
-        </div>
-      </div>
+        <div class="welcome-content">
+            <h1 data-en="Welcome Back!" data-ny="Takulandilaninso!">
+                Welcome Back!
+            </h1>
 
-      <div class="section-heading"><div><h2 data-en="Explore Learning Opportunities" data-ny="Onani Mwayi wa Maphunziro">Explore Learning Opportunities</h2><p data-en="Start with a subject that interests you." data-ny="Yambani ndi phunziro lomwe mumalikonda.">Start with a subject that interests you.</p></div></div>
-      <div class="catalogue-grid" id="featuredCourses"></div>
+            <p
+                data-en="Continue your learning journey with Movtech Online Academy. Access your courses, develop new skills and track your progress."
+                data-ny="Pitirizani ndi maphunziro anu pa Movtech Online Academy. Pezani maphunziro anu, phunzirani maluso atsopano ndikuwona momwe mukupitira patsogolo.">
+                Continue your learning journey with Movtech Online Academy.
+                Access your courses, develop new skills and track your progress.
+            </p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">📚</span>
+                <span data-en="Access your learning materials"
+                      data-ny="Pezani zipangizo zanu zophunzirira">
+                    Access your learning materials
+                </span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">📈</span>
+                <span data-en="Monitor your learning progress"
+                      data-ny="Onani momwe maphunziro anu akuyendera">
+                    Monitor your learning progress
+                </span>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">🎓</span>
+                <span data-en="Build skills for your future"
+                      data-ny="Pezani maluso a tsogolo lanu">
+                    Build skills for your future
+                </span>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            © 2026 Movtech Online Academy. All rights reserved.
+        </div>
+
     </section>
 
-    <section class="view" id="view-catalogue">
-      <div class="section-heading"><div><h2 data-en="Course Catalogue" data-ny="Maphunziro Onse">Course Catalogue</h2><p data-en="Explore available subjects and start learning." data-ny="Onani maphunziro omwe alipo ndipo yambani kuphunzira.">Explore available subjects and start learning.</p></div></div>
-      <div class="catalogue-grid" id="allCourses"></div>
-    </section>
+    <!-- LOGIN FORM -->
 
-    <section class="view" id="view-mycourses">
-      <div class="section-heading"><div><h2 data-en="My Courses" data-ny="Maphunziro Anga">My Courses</h2><p data-en="Your enrolled learning programmes." data-ny="Maphunziro omwe mwalembetsa.">Your enrolled learning programmes.</p></div></div>
-      <div class="panel">
-        <div class="empty-state">
-          <i class="fa-solid fa-book-open"></i>
-          <h3 data-en="No enrolled courses yet" data-ny="Simunalembetse maphunziro">No enrolled courses yet</h3>
-          <p data-en="Your enrolled courses will appear here once course enrolment is activated." data-ny="Maphunziro omwe mwalembetsa adzaoneka pano.">Your enrolled courses will appear here once course enrolment is activated.</p>
-          <button class="primary-btn" onclick="showView('catalogue')" data-en="Browse Catalogue" data-ny="Onani Maphunziro">Browse Catalogue</button>
+    <section class="form-panel">
+
+        <div class="top-actions">
+            <button class="language-btn" id="languageBtn" type="button">
+                Chichewa
+            </button>
         </div>
-      </div>
-    </section>
 
-    <section class="view" id="view-progress">
-      <div class="section-heading"><div><h2 data-en="Learning Progress" data-ny="Kupita Patsogolo">Learning Progress</h2><p data-en="Monitor your academic progress." data-ny="Onani momwe mukupitira patsogolo.">Monitor your academic progress.</p></div></div>
-      <div class="panel">
-        <div class="empty-state"><i class="fa-solid fa-chart-line"></i><h3 data-en="Your progress will appear here" data-ny="Kupita patsogolo kwanu kudzawoneka pano">Your progress will appear here</h3><p data-en="Progress tracking will become available when you enrol in courses and complete lessons." data-ny="Kutsatira kupita patsogolo kudzayamba mukalembetsa maphunziro ndi kumaliza maphunziro ang'onoang'ono.">Progress tracking will become available when you enrol in courses and complete lessons.</p></div>
-      </div>
-    </section>
+        <div class="form-heading">
+            <div class="small-label"
+                 data-en="STUDENT PORTAL"
+                 data-ny="MALO A OPHUNZIRA">
+                STUDENT PORTAL
+            </div>
 
-    <section class="view" id="view-assessments">
-      <div class="section-heading"><div><h2 data-en="Assessments" data-ny="Mayeso">Assessments</h2><p data-en="Quizzes, tests and course assessments." data-ny="Mafunso ndi mayeso a maphunziro.">Quizzes, tests and course assessments.</p></div></div>
-      <div class="panel"><div class="empty-state"><i class="fa-solid fa-clipboard-check"></i><h3 data-en="No assessments available" data-ny="Palibe mayeso omwe alipo">No assessments available</h3><p data-en="Assessments will appear here when they are published for your courses." data-ny="Mayeso adzaoneka pano akakonzedwa pa maphunziro anu.">Assessments will appear here when they are published for your courses.</p></div></div>
-    </section>
+            <h2 data-en="Sign In"
+                data-ny="Lowani mu Akaunti">
+                Sign In
+            </h2>
 
-    <section class="view" id="view-certificates">
-      <div class="section-heading"><div><h2 data-en="My Certificates" data-ny="Ziphaso Zanga">My Certificates</h2><p data-en="View your earned certificates." data-ny="Onani ziphaso zomwe mwapeza.">View your earned certificates.</p></div></div>
-      <div class="panel"><div class="empty-state"><i class="fa-solid fa-award"></i><h3 data-en="No certificates yet" data-ny="Mulibe ziphaso panopa">No certificates yet</h3><p data-en="Certificates will appear here after you successfully complete eligible courses." data-ny="Ziphaso zidzaoneka pano mukamaliza maphunziro oyenerera.">Certificates will appear here after you successfully complete eligible courses.</p></div></div>
-    </section>
-
-    <section class="view" id="view-profile">
-      <div class="section-heading"><div><h2 data-en="My Profile" data-ny="Mbiri Yanga">My Profile</h2><p data-en="Your personal student account information." data-ny="Zambiri za akaunti yanu ya ophunzira.">Your personal student account information.</p></div></div>
-      <div class="profile-card">
-        <div class="profile-avatar" id="profileAvatar">S</div>
-        <div><h3 id="profileName">Student</h3><p data-en="Movtech Online Academy Student" data-ny="Wophunzira wa Movtech Online Academy">Movtech Online Academy Student</p></div>
-      </div>
-      <div class="panel">
-        <h3 data-en="Personal Information" data-ny="Zambiri Zaumwini">Personal Information</h3>
-        <p class="panel-subtitle" data-en="Your registered account details." data-ny="Zambiri zomwe munalembetsa.">Your registered account details.</p>
-        <div class="profile-details" style="margin-top:20px">
-          <div class="detail"><small data-en="Full Name" data-ny="Dzina Lonse">Full Name</small><strong id="detailName">—</strong></div>
-          <div class="detail"><small data-en="Email Address" data-ny="Imelo">Email Address</small><strong id="detailEmail">—</strong></div>
-          <div class="detail"><small data-en="Phone Number" data-ny="Nambala ya Foni">Phone Number</small><strong id="detailPhone">—</strong></div>
-          <div class="detail"><small data-en="Account Type" data-ny="Mtundu wa Akaunti">Account Type</small><strong>Student</strong></div>
+            <p
+                data-en="Enter your account details to continue learning."
+                data-ny="Lowetsani zambiri za akaunti yanu kuti mupitirize kuphunzira.">
+                Enter your account details to continue learning.
+            </p>
         </div>
-      </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email"
+                       data-en="Email Address"
+                       data-ny="Imelo">
+                    Email Address
+                </label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        autocomplete="username"
+                        required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password"
+                       data-en="Password"
+                       data-ny="Mawu Achinsinsi">
+                    Password
+                </label>
+
+                <div class="input-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        class="password-input"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        data-en="Show"
+                        data-ny="Onetsani">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-options">
+
+                <label class="remember">
+                    <input type="checkbox" id="rememberEmail">
+                    <span data-en="Remember email"
+                          data-ny="Kumbukirani imelo">
+                        Remember email
+                    </span>
+                </label>
+
+                <a href="#" class="forgot-link" id="forgotPassword"
+                   data-en="Forgot password?"
+                   data-ny="Mwayiwala mawu achinsinsi?">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn"
+                    data-en="Sign In to Your Account"
+                    data-ny="Lowani mu Akaunti Yanu">
+                Sign In to Your Account
+            </button>
+
+        </form>
+
+        <div class="register-text">
+            <span data-en="Don't have an account?"
+                  data-ny="Mulibe akaunti?">
+                Don't have an account?
+            </span>
+
+            <a href="register.html"
+               data-en="Register here"
+               data-ny="Lembetsani apa">
+                Register here
+            </a>
+        </div>
+
+        <div class="bottom-note">
+            Secure Student Access · Movtech Online Academy
+        </div>
+
     </section>
 
-    <div class="footer">© <span id="year"></span> Movtech Brands. All rights reserved.</div>
-  </div>
-</main>
 </div>
 
-<div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* SUPABASE CONFIGURATION */
+
 const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null;
-let studentProfile = null;
-let language = "en";
+const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvOv7QFcbg__AypBy3a";
 
-const courses = [
-  {name:"Accounting",icon:"fa-calculator",description:"Develop practical accounting and financial management skills."},
-  {name:"Community Development",icon:"fa-people-group",description:"Explore community mobilisation and development practice."},
-  {name:"Computing and Information Systems",icon:"fa-laptop-code",description:"Build digital, computing and information technology skills."},
-  {name:"Human Resource Management",icon:"fa-users",description:"Learn recruitment, people management and workplace practice."},
-  {name:"Marketing",icon:"fa-bullhorn",description:"Develop marketing, communication and business promotion skills."},
-  {name:"Monitoring and Evaluation",icon:"fa-chart-column",description:"Build skills in project monitoring, evaluation and data analysis."},
-  {name:"Public Health",icon:"fa-heart-pulse",description:"Explore public health concepts and community health practice."}
-];
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-function initials(name){
-  return (name||"Student").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+
+/* LANGUAGE SWITCHING */
+
+let currentLanguage = "en";
+
+const languageBtn = document.getElementById("languageBtn");
+
+function translatePage() {
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+
+        const translation = element.getAttribute(
+            `data-${currentLanguage}`
+        );
+
+        if (translation) {
+            element.textContent = translation;
+        }
+
+    });
+
+    languageBtn.textContent =
+        currentLanguage === "en" ? "Chichewa" : "English";
+
+    document.getElementById("email").placeholder =
+        currentLanguage === "en"
+        ? "Enter your email address"
+        : "Lowetsani imelo yanu";
+
+    document.getElementById("password").placeholder =
+        currentLanguage === "en"
+        ? "Enter your password"
+        : "Lowetsani mawu anu achinsinsi";
+
+    document.getElementById("togglePassword").textContent =
+        document.getElementById("password").type === "password"
+        ? (currentLanguage === "en" ? "Show" : "Onetsani")
+        : (currentLanguage === "en" ? "Hide" : "Bisani");
 }
 
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+languageBtn.addEventListener("click", () => {
 
-async function initialise(){
-  try{
-    const {data:{session},error}=await db.auth.getSession();
-    if(error) throw error;
-    if(!session){
-      window.location.replace("login.html");
-      return;
-    }
+    currentLanguage = currentLanguage === "en" ? "ny" : "en";
 
-    currentUser=session.user;
+    translatePage();
 
-    // Get the registered student profile.
-    const {data,error:profileError}=await db
-      .from("students")
-      .select("full_name,email,phone,created_at")
-      .eq("id",currentUser.id)
-      .maybeSingle();
-
-    if(profileError) throw profileError;
-
-    studentProfile=data || {
-      full_name:currentUser.user_metadata?.full_name || "Student",
-      email:currentUser.email,
-      phone:currentUser.user_metadata?.phone || ""
-    };
-
-    renderStudent();
-    renderCourses();
-
-    document.getElementById("loadingScreen").style.display="none";
-    document.getElementById("app").style.display="flex";
-  }catch(error){
-    console.error("Dashboard error:",error);
-    document.getElementById("loadingScreen").innerHTML=`
-      <div class="loading-inner">
-        <i class="fa-solid fa-triangle-exclamation" style="font-size:30px;color:#b42318"></i>
-        <h3 style="margin:14px 0">Unable to load dashboard</h3>
-        <p>${escapeHTML(error.message||"Please refresh and try again.")}</p>
-        <button class="primary-btn" onclick="location.reload()">Try Again</button>
-        <p style="margin-top:15px"><a href="login.html">Return to login</a></p>
-      </div>`;
-  }
-}
-
-function renderStudent(){
-  const name=studentProfile.full_name || "Student";
-  const firstName=name.trim().split(/\s+/)[0];
-  const letters=initials(name);
-
-  document.getElementById("topName").textContent=name;
-  document.getElementById("welcomeName").textContent=firstName;
-  document.getElementById("topAvatar").textContent=letters;
-  document.getElementById("profileAvatar").textContent=letters;
-  document.getElementById("profileName").textContent=name;
-  document.getElementById("detailName").textContent=name;
-  document.getElementById("detailEmail").textContent=studentProfile.email||currentUser.email||"—";
-  document.getElementById("detailPhone").textContent=studentProfile.phone||"Not provided";
-  document.getElementById("year").textContent=new Date().getFullYear();
-}
-
-function renderCourses(){
-  const html=courses.map(course=>`
-    <article class="catalogue-card">
-      <div class="catalogue-icon"><i class="fa-solid ${course.icon}"></i></div>
-      <h3>${escapeHTML(course.name)}</h3>
-      <p>${escapeHTML(course.description)}</p>
-      <span class="badge">Beginner • Free</span>
-      <br>
-      <button onclick="courseNotice('${escapeHTML(course.name).replace(/'/g,"\\'")}')">
-        Explore Course <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </article>`).join("");
-
-  document.getElementById("allCourses").innerHTML=html;
-  document.getElementById("featuredCourses").innerHTML=courses.slice(0,3).map(course=>`
-    <article class="catalogue-card">
-      <div class="catalogue-icon"><i class="fa-solid ${course.icon}"></i></div>
-      <h3>${escapeHTML(course.name)}</h3>
-      <p>${escapeHTML(course.description)}</p>
-      <span class="badge">Beginner • Free</span>
-      <br><button onclick="courseNotice('${escapeHTML(course.name).replace(/'/g,"\\'")}')">Explore Course</button>
-    </article>`).join("");
-}
-
-function courseNotice(name){
-  showToast(language==="en"
-    ? name+" course content is being prepared."
-    : "Maphunziro a "+name+" akukonzedwa.");
-}
-
-function showView(view,button){
-  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
-  const target=document.getElementById("view-"+view);
-  if(target) target.classList.add("active");
-
-  document.querySelectorAll(".nav-link[data-view]").forEach(x=>x.classList.remove("active"));
-  const nav=button || document.querySelector('.nav-link[data-view="'+view+'"]');
-  if(nav) nav.classList.add("active");
-
-  const titles={
-    dashboard:["Dashboard","Dashboard"],
-    mycourses:["My Courses","Maphunziro Anga"],
-    catalogue:["Course Catalogue","Maphunziro Onse"],
-    progress:["Learning Progress","Kupita Patsogolo"],
-    assessments:["Assessments","Mayeso"],
-    certificates:["Certificates","Ziphaso"],
-    profile:["My Profile","Mbiri Yanga"]
-  };
-
-  document.getElementById("pageTitle").textContent=titles[view]?.[language==="en"?0:1]||"Dashboard";
-  document.getElementById("sidebar").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function toggleSidebar(){
-  document.getElementById("sidebar").classList.toggle("open");
-}
-
-function toggleLanguage(){
-  language=language==="en"?"ny":"en";
-  document.querySelectorAll("[data-en]").forEach(el=>{
-    const value=el.getAttribute("data-"+language);
-    if(value!==null) el.textContent=value;
-  });
-  document.getElementById("languageBtn").textContent=language==="en"?"CHICHEWA":"ENGLISH";
-
-  const active=document.querySelector(".nav-link.active[data-view]");
-  if(active) showView(active.dataset.view,active);
-}
-
-function showToast(message){
-  const toast=document.getElementById("toast");
-  toast.textContent=message;
-  toast.style.display="block";
-  setTimeout(()=>toast.style.display="none",3200);
-}
-
-async function logout(){
-  if(!confirm(language==="en"?"Are you sure you want to sign out?":"Mukufuna kutuluka mu akaunti yanu?")) return;
-  const {error}=await db.auth.signOut();
-  if(error){
-    showToast(error.message);
-    return;
-  }
-  window.location.replace("login.html");
-}
-
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-    window.location.replace("login.html");
-  }
 });
 
-initialise();
+
+/* SHOW / HIDE PASSWORD */
+
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+
+    const showing = passwordInput.type === "password";
+
+    passwordInput.type = showing ? "text" : "password";
+
+    togglePassword.textContent = showing
+        ? (currentLanguage === "en" ? "Hide" : "Bisani")
+        : (currentLanguage === "en" ? "Show" : "Onetsani");
+
+});
+
+
+/* MESSAGE DISPLAY */
+
+const messageBox = document.getElementById("message");
+
+function showMessage(message, type = "error") {
+
+    messageBox.textContent = message;
+
+    messageBox.className = "message " + type;
+
+}
+
+function clearMessage() {
+
+    messageBox.textContent = "";
+
+    messageBox.className = "message";
+
+}
+
+
+/* REMEMBER EMAIL */
+
+const emailInput = document.getElementById("email");
+const rememberCheckbox = document.getElementById("rememberEmail");
+
+try {
+
+    const savedEmail = localStorage.getItem("movtech_saved_email");
+
+    if (savedEmail) {
+
+        emailInput.value = savedEmail;
+
+        rememberCheckbox.checked = true;
+
+    }
+
+} catch (error) {
+    console.warn("Email preference storage is unavailable.");
+}
+
+
+/* LOGIN */
+
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+
+loginForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    clearMessage();
+
+    const email = emailInput.value.trim().toLowerCase();
+
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+
+        showMessage(
+            currentLanguage === "en"
+                ? "Please enter your email and password."
+                : "Chonde lowetsani imelo ndi mawu achinsinsi."
+        );
+
+        return;
+
+    }
+
+    loginBtn.disabled = true;
+
+    loginBtn.textContent =
+        currentLanguage === "en"
+            ? "Signing in..."
+            : "Mukulowa...";
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data.session || !data.user) {
+            throw new Error("Login session could not be created.");
+        }
+
+        /* SAVE OR CLEAR REMEMBERED EMAIL */
+
+        try {
+
+            if (rememberCheckbox.checked) {
+
+                localStorage.setItem(
+                    "movtech_saved_email",
+                    email
+                );
+
+            } else {
+
+                localStorage.removeItem("movtech_saved_email");
+
+            }
+
+        } catch (error) {
+            console.warn("Email preference could not be saved.");
+        }
+
+        showMessage(
+            currentLanguage === "en"
+                ? "Login successful! Opening your dashboard..."
+                : "Mwalowa bwino! Mukutsegula dashboard yanu...",
+            "success"
+        );
+
+        setTimeout(() => {
+
+            window.location.replace("dashboard.html");
+
+        }, 800);
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        let errorMessage;
+
+        if (
+            error.message &&
+            error.message.toLowerCase().includes("invalid login credentials")
+        ) {
+
+            errorMessage = currentLanguage === "en"
+                ? "Incorrect email or password. Please check your details and try again."
+                : "Imelo kapena mawu achinsinsi si olondola. Chonde onani ndikuyesanso.";
+
+        } else if (
+            error.message &&
+            error.message.toLowerCase().includes("email not confirmed")
+        ) {
+
+            errorMessage = currentLanguage === "en"
+                ? "This account still requires email confirmation. Please contact support."
+                : "Akauntiyi ikufunabe kutsimikizira imelo. Chonde funsani thandizo.";
+
+        } else {
+
+            errorMessage = currentLanguage === "en"
+                ? "Unable to sign in right now. Please check your internet connection and try again."
+                : "Talephera kukulowetsani. Chonde onani intaneti yanu ndikuyesanso.";
+
+        }
+
+        showMessage(errorMessage);
+
+        loginBtn.disabled = false;
+
+        loginBtn.textContent =
+            currentLanguage === "en"
+                ? "Sign In to Your Account"
+                : "Lowani mu Akaunti Yanu";
+
+    }
+
+});
+
+
+/* FORGOT PASSWORD */
+
+document.getElementById("forgotPassword").addEventListener(
+    "click",
+    async (event) => {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        const email = emailInput.value.trim().toLowerCase();
+
+        if (!email) {
+
+            showMessage(
+                currentLanguage === "en"
+                    ? "Please enter your email address first."
+                    : "Chonde lowetsani imelo yanu kaye."
+            );
+
+            emailInput.focus();
+
+            return;
+
+        }
+
+        const originalText = document.getElementById("forgotPassword").textContent;
+
+        document.getElementById("forgotPassword").textContent =
+            currentLanguage === "en" ? "Sending..." : "Ikutumiza...";
+
+        try {
+
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(
+                email,
+                {
+                    redirectTo: window.location.origin + "/reset-password.html"
+                }
+            );
+
+            if (error) {
+                throw error;
+            }
+
+            showMessage(
+                currentLanguage === "en"
+                    ? "If an account exists for this email, a password reset link will be sent. Please check your inbox."
+                    : "Ngati akaunti ilipo pa imelo iyi, ulalo wokonzera mawu achinsinsi utumizidwa. Chonde onani imelo yanu.",
+                "success"
+            );
+
+        } catch (error) {
+
+            console.error("Password reset error:", error);
+
+            showMessage(
+                currentLanguage === "en"
+                    ? "We could not send the reset email. Please try again."
+                    : "Talephera kutumiza imelo yokonzera mawu achinsinsi. Chonde yesaninso."
+            );
+
+        } finally {
+
+            document.getElementById("forgotPassword").textContent = originalText;
+
+        }
+
+    }
+);
+
 </script>
+
 </body>
 </html>
