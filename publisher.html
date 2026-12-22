@@ -1,0 +1,989 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102B46">
+<title>Microsoft Publisher | Movtech Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#102B46;--blue:#0877C9;--blueDark:#0563A8;
+ --pale:#EAF5FC;--bg:#F5F8FB;--white:#fff;
+ --text:#203448;--muted:#718096;--border:#E3EAF0;
+ --green:#16865B;--shadow:0 12px 35px rgba(16,43,70,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand-name{font-family:Manrope,sans-serif;font-weight:800;color:var(--navy);font-size:17px}
+.brand-tag{font-size:11px;color:var(--muted);margin-top:-3px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:white;color:var(--navy);padding:10px 16px;border-radius:11px;font-weight:700;font-size:13px}
+.back-btn:hover{background:var(--pale);border-color:#B8DDF5}
+.container{max-width:1000px;margin:32px auto;padding:0 20px 60px}
+.hero{background:linear-gradient(120deg,#102B46,#075C99);color:white;border-radius:22px;padding:32px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-65px;top:-100px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#B9E2FF}
+.hero h1{font-family:Manrope,sans-serif;font-size:clamp(25px,4vw,36px);line-height:1.2;margin:9px 0}
+.hero p{color:#D9EAF7;max-width:650px;font-size:14px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+.meta-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:700}
+.section-heading{font-family:Manrope,sans-serif;font-size:20px;color:var(--navy);margin:30px 0 13px}
+.progress-card,.lesson-card,.content-card,.level-card,.assessment-card{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:0 5px 20px rgba(16,43,70,.035)}
+.progress-card{padding:19px 21px;margin-top:20px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.progress-top strong{font-size:14px;color:var(--navy)}
+.progress-top span{font-size:12px;color:var(--muted);font-weight:700}
+.progress-track{height:9px;background:#EAF0F5;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0877C9,#35A4E9);border-radius:20px;transition:width .3s}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.level-card{padding:17px}
+.level-card.active{border:2px solid var(--blue);background:#F5FBFF}
+.level-card.locked{opacity:.65}
+.level-card h3{font-size:14px;color:var(--navy)}
+.level-card p{font-size:11px;color:var(--muted);margin-top:5px}
+.level-status{font-size:10px;font-weight:800;color:var(--blue);margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+.lesson-list{display:grid;gap:10px}
+.lesson-item{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:15px;border-radius:14px;border:1px solid var(--border);background:white;transition:.2s;color:var(--text)}
+.lesson-item:not(:disabled):hover{border-color:#9BCFF0;transform:translateY(-1px);box-shadow:var(--shadow)}
+.lesson-item:disabled{opacity:.55;cursor:not-allowed}
+.lesson-number{width:39px;height:39px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:var(--pale);color:var(--blue);font-weight:800;font-size:13px}
+.lesson-item.done .lesson-number{background:#E5F6EE;color:var(--green)}
+.lesson-info{flex:1;min-width:0}
+.lesson-info strong{display:block;font-size:13px;color:var(--navy)}
+.lesson-info small{font-size:11px;color:var(--muted)}
+.lesson-state{font-size:11px;font-weight:800;color:var(--blue);white-space:nowrap}
+.lesson-item.done .lesson-state{color:var(--green)}
+.lesson-view{display:none}
+.lesson-header{margin:25px 0 19px}
+.lesson-header .kicker{color:var(--blue);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.lesson-header h2{font-family:Manrope,sans-serif;font-size:clamp(23px,4vw,31px);color:var(--navy);line-height:1.25;margin:7px 0}
+.lesson-header p{color:var(--muted);font-size:13px}
+.content-card{padding:23px;margin-bottom:17px}
+.content-card h3{font-family:Manrope,sans-serif;color:var(--navy);font-size:18px;margin-bottom:10px}
+.content-card p{font-size:14px;color:#46596B;margin:9px 0}
+.content-card ul,.content-card ol{padding-left:21px;margin:10px 0}
+.content-card li{font-size:13px;color:#46596B;margin:6px 0}
+.example{background:#F2F8FC;border-left:4px solid var(--blue);padding:13px 15px;border-radius:8px;margin:13px 0;font-size:13px;color:#36536C}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:390px}
+th,td{border:1px solid #DCE7EF;padding:10px;text-align:left}
+th{background:#EAF5FC;color:var(--navy)}
+td{background:white}
+.audio-player{margin-top:20px;padding:15px 16px;background:#fff;border:1px solid #E1EAF1;border-radius:14px;box-shadow:0 4px 14px rgba(16,43,70,.045)}
+.audio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.audio-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--navy)}
+.sound-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--blue);font-size:17px}
+.audio-status{font-size:10px;color:var(--muted);font-weight:700}
+.audio-controls{display:flex;align-items:center;gap:10px}
+.audio-main{width:41px;height:41px;border:0;border-radius:50%;background:var(--blue);color:white;font-size:15px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px rgba(8,119,201,.2)}
+.audio-main:hover{background:var(--blueDark);transform:scale(1.04)}
+.audio-small{height:35px;width:35px;border:1px solid var(--border);border-radius:10px;background:#F8FAFC;color:var(--navy);font-size:12px;display:grid;place-items:center}
+.audio-progress-wrap{flex:1;min-width:50px}
+.audio-progress{height:6px;background:#E8EEF3;border-radius:10px;overflow:hidden}
+.audio-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0877C9,#54B6F1);border-radius:10px;transition:width .15s linear}
+.audio-time{display:flex;justify-content:space-between;font-size:10px;color:#8493A1;margin-top:6px}
+.audio-speed{background:#F8FAFC;border:1px solid var(--border);color:var(--navy);border-radius:9px;padding:8px 6px;font-size:11px;outline:none}
+.audio-note{font-size:10px;color:#8A98A5;margin-top:10px}
+.video-box{background:white;border:1px solid var(--border);border-radius:17px;padding:18px;margin:17px 0;box-shadow:0 5px 20px rgba(16,43,70,.035)}
+.video-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.video-symbol{width:34px;height:34px;border-radius:10px;background:#FFF0F0;color:#D52C2C;display:grid;place-items:center}
+.video-heading strong{font-family:Manrope,sans-serif;color:var(--navy);font-size:14px}
+.video-heading small{display:block;color:var(--muted);font-size:10px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#101D2A;border-radius:12px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-search{display:inline-flex;margin-top:12px;color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}
+.video-search:hover{text-decoration:underline}
+.activity-box{background:#FFF9EC;border:1px solid #F3E2BB;border-radius:13px;padding:17px;margin-top:15px}
+.activity-box strong{color:#805A14;font-size:13px}
+.activity-box p{font-size:13px;color:#745D32;margin-top:5px}
+.lesson-actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;font-size:13px}
+.primary-btn{background:var(--blue);color:white}
+.primary-btn:hover{background:var(--blueDark)}
+.secondary-btn{background:#EAF1F6;color:var(--navy)}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed}
+.assessment-card{padding:23px;margin-top:22px}
+.question{padding:17px 0;border-bottom:1px solid var(--border)}
+.question:last-child{border:0}
+.question strong{display:block;color:var(--navy);font-size:14px;margin-bottom:10px}
+.answer-option{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#526476;padding:7px 0;cursor:pointer}
+.answer-option input{margin-top:4px;accent-color:var(--blue)}
+.result-box{padding:16px;border-radius:12px;margin-top:15px;font-size:14px}
+.result-pass{background:#E8F7EF;color:#17623F}
+.result-fail{background:#FFF1E9;color:#9A4B20}
+.notice{padding:14px 16px;background:#F0F7FC;border:1px solid #D6EAF7;border-radius:12px;font-size:12px;color:#45627A;margin-top:18px}
+.retirement-notice{padding:14px 16px;background:#FFF8E9;border:1px solid #F0DDAF;border-radius:12px;font-size:12px;color:#765B22;margin-top:18px}
+.retirement-notice a{color:#075C99;font-weight:800}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8A9AAA;font-size:11px;padding:20px}
+
+/* Post-assessment payment window */
+.payment-overlay{position:fixed;inset:0;background:rgba(8,24,40,.68);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.payment-overlay.show{display:flex}
+.payment-modal{background:#fff;width:100%;max-width:455px;border-radius:22px;padding:29px;box-shadow:0 25px 80px rgba(0,0,0,.25);position:relative;animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.payment-icon{width:57px;height:57px;border-radius:17px;background:#E8F7EF;color:#16865B;display:grid;place-items:center;font-size:27px;margin-bottom:17px}
+.payment-modal h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:23px;line-height:1.3}
+.payment-modal>p{font-size:13px;color:#617386;margin-top:9px}
+.payment-price{background:#F2F8FC;border:1px solid #DDECF6;border-radius:14px;padding:17px;margin:20px 0}
+.payment-price small{display:block;color:#718096;font-size:11px;font-weight:700}
+.payment-price strong{display:block;color:var(--navy);font-family:Manrope,sans-serif;font-size:29px;margin-top:3px}
+.payment-price span{font-size:11px;color:#617386}
+.payment-benefits{list-style:none;margin:15px 0 20px}
+.payment-benefits li{font-size:13px;color:#46596B;margin:9px 0;display:flex;gap:9px}
+.payment-benefits li span{color:#16865B;font-weight:900}
+.payment-primary{width:100%;border:0;background:var(--blue);color:#fff;padding:14px;border-radius:11px;font-weight:800;font-size:13px}
+.payment-primary:hover{background:var(--blueDark)}
+.payment-later{width:100%;border:0;background:#F0F4F7;color:var(--navy);padding:12px;border-radius:11px;font-weight:700;font-size:12px;margin-top:9px}
+.payment-footnote{font-size:10px!important;color:#8795A2!important;text-align:center;margin-top:13px!important}
+.payment-message{display:none;background:#FFF7E8;border:1px solid #F1DCA8;color:#775719;border-radius:10px;padding:12px;font-size:12px;margin-top:12px}
+@media(max-width:650px){
+ .container{margin:20px auto;padding:0 13px 40px}
+ .hero{padding:25px 21px;border-radius:17px}
+ .level-grid{grid-template-columns:1fr}
+ .level-card{padding:13px}
+ .content-card{padding:17px}
+ .lesson-item{padding:12px;gap:10px}
+ .lesson-state{font-size:10px}
+ .audio-controls{gap:7px}
+ .audio-speed{max-width:67px}
+ .topbar-inner{padding:11px 13px}
+ .brand img{width:37px;height:37px}
+ .payment-modal{padding:23px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="brand">
+   <img src="images/logo.png" alt="Movtech Academy">
+   <div>
+    <div class="brand-name">Movtech Academy</div>
+    <div class="brand-tag">Learn. Practise. Grow.</div>
+   </div>
+  </div>
+  <button class="back-btn" onclick="goBack()">← Back</button>
+ </div>
+</header>
+
+<main class="container">
+<section id="courseView">
+ <div class="hero">
+  <div class="eyebrow">Movtech Academy • Digital Skills</div>
+  <h1>Microsoft Publisher</h1>
+  <p>Learn the fundamentals of desktop publishing and create professional flyers, brochures, newsletters, business cards and other print-ready materials.</p>
+  <div class="hero-meta">
+   <span class="meta-pill">Beginner Level</span>
+   <span class="meta-pill">8 Lessons</span>
+   <span class="meta-pill">Free Course Level</span>
+  </div>
+ </div>
+
+ <div class="progress-card">
+  <div class="progress-top">
+   <strong>Beginner course progress</strong>
+   <span id="progressText">0 of 8 completed</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+ </div>
+
+ <h2 class="section-heading">Course levels</h2>
+ <div class="level-grid">
+  <div class="level-card active">
+   <h3>01. Beginner</h3>
+   <p>Learn the foundations of desktop publishing and page design.</p>
+   <div class="level-status">● Available</div>
+  </div>
+  <div class="level-card locked">
+   <h3>02. Intermediate</h3>
+   <p>Develop advanced layouts and professional publication skills.</p>
+   <div class="level-status">🔒 MWK 15,000 access</div>
+  </div>
+  <div class="level-card locked">
+   <h3>03. Expert</h3>
+   <p>Master advanced publication production and professional workflows.</p>
+   <div class="level-status">🔒 Included with paid access</div>
+  </div>
+ </div>
+
+ <h2 class="section-heading">Beginner lessons</h2>
+ <div class="lesson-list" id="lessonList"></div>
+
+ <div class="assessment-card">
+  <h3 style="color:var(--navy);font-family:Manrope;font-size:17px">Beginner assessment</h3>
+  <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Complete all eight lessons to access the 10-question assessment. You need at least 6 correct answers (60%) to pass.</p>
+  <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
+  <div class="notice">Passing the assessment completes the Beginner level. You will then be offered the one-time MWK 15,000 course payment to unlock both Intermediate and Expert levels.</div>
+ </div>
+</section>
+
+<section class="lesson-view" id="lessonView">
+ <div class="lesson-header">
+  <div class="kicker" id="lessonKicker">BEGINNER • LESSON 01</div>
+  <h2 id="lessonTitle"></h2>
+  <p id="lessonDescription"></p>
+ </div>
+ <div id="lessonContent"></div>
+ <div class="lesson-actions">
+  <button class="secondary-btn" onclick="showCourse()">← All lessons</button>
+  <button class="primary-btn" id="completeButton" onclick="completeLesson()">Complete lesson & continue →</button>
+ </div>
+</section>
+
+<section class="lesson-view" id="assessmentView">
+ <div class="lesson-header">
+  <div class="kicker">BEGINNER • FINAL ASSESSMENT</div>
+  <h2>Test your Publisher knowledge</h2>
+  <p>Answer all 10 questions. You need at least 6 correct answers to pass.</p>
+ </div>
+ <div class="assessment-card" id="questionsContainer"></div>
+ <button class="primary-btn" style="margin-top:18px" onclick="submitAssessment()">Submit assessment</button>
+ <div id="assessmentResult"></div>
+ <button class="secondary-btn" style="margin-top:15px" onclick="showCourse()">← Back to course</button>
+</section>
+</main>
+
+<!-- This window appears automatically after a successful assessment. -->
+<div class="payment-overlay" id="paymentOverlay" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+ <div class="payment-modal">
+  <div class="payment-icon">✓</div>
+  <h2 id="paymentTitle">Congratulations! You've passed.</h2>
+  <p>You have successfully completed the Microsoft Publisher Beginner assessment. You can now continue to unlock the next two course levels.</p>
+
+  <div class="payment-price">
+   <small>ONE-TIME COURSE ACCESS PAYMENT</small>
+   <strong>MWK 15,000</strong>
+   <span>One payment unlocks both Intermediate and Expert levels.</span>
+  </div>
+
+  <ul class="payment-benefits">
+   <li><span>✓</span> Unlock all Intermediate lessons.</li>
+   <li><span>✓</span> Unlock all Expert lessons.</li>
+   <li><span>✓</span> Access the next levels of this course.</li>
+   <li><span>✓</span> Pay once for both higher levels.</li>
+  </ul>
+
+  <button class="payment-primary" onclick="continueToPayment()">Continue to payment →</button>
+  <button class="payment-later" onclick="closePayment()">Maybe later</button>
+  <div class="payment-message" id="paymentMessage"></div>
+  <p class="payment-footnote">Paid access is activated only after successful payment verification.</p>
+ </div>
+</div>
+
+<div class="footer">© <span id="year"></span> Movtech Academy • Learn. Practise. Grow.</div>
+
+<script>
+const STORAGE_KEY="movtech_publisher_beginner_progress_v1";
+
+/*
+  PAYMENT SETUP:
+  Keep this empty until the secure payment checkout is connected.
+  Later, replace it with the checkout URL supplied by your backend.
+  Do not use a frontend-only success action to unlock paid lessons.
+*/
+const PAYMENT_CHECKOUT_URL="";
+
+const lessons=[
+{
+ title:"Introduction to Microsoft Publisher",
+ description:"Understand desktop publishing, the purpose of Publisher and the types of materials you can create.",
+ video:true,
+ search:"Microsoft Publisher beginner introduction desktop publishing tutorial",
+ sections:[
+  {title:"1. What is Microsoft Publisher?",paragraphs:[
+   "Microsoft Publisher is a desktop publishing application that was designed to help users create printed and digital publications. Unlike a traditional word processor, Publisher focuses strongly on page layout and the arrangement of text, pictures and design elements.",
+   "It provides tools for positioning objects precisely on a page. You can create a publication using a ready-made template or start with a blank page and design everything yourself.",
+   "Publisher was commonly used by individuals, schools, small businesses and organisations that needed to prepare attractive publications without using complex professional design software."
+  ],bullets:["Design flyers and promotional materials.","Create brochures and newsletters.","Prepare business cards and invitation cards.","Design certificates, programmes and calendars.","Produce letterheads, labels and other printed materials."]},
+  {title:"2. Understanding desktop publishing",paragraphs:[
+   "Desktop publishing is the process of combining text, images, shapes, colours and page layouts to produce professional-looking documents.",
+   "The main goal is to control how information appears on a page. You decide where headings, paragraphs, pictures, logos and other elements should be placed.",
+   "For example, a school may need a graduation programme, while a small business may need a promotional flyer. Desktop publishing helps arrange these elements into a clear and attractive design."
+  ],bullets:["Page layout: arranging content on a page.","Typography: selecting and formatting fonts.","Visual design: using images, colours and shapes.","Publication: the final document prepared for sharing or printing."]},
+  {title:"3. Publisher and Microsoft Word",paragraphs:[
+   "Microsoft Word is primarily a word-processing application. It is commonly used for letters, reports, assignments and documents where text is the main focus.",
+   "Publisher was designed for more flexible page layout. It gives users more direct control over the position and size of text boxes, pictures and other objects.",
+   "Both applications can be used to create some similar materials. The choice depends on the type of document, the available software and the level of layout control required."
+  ],bullets:["Word is especially useful for text-heavy documents.","Publisher was designed for layout-focused publications.","PowerPoint can also be used to design posters and flyers.","Choose the application that best supports the final output."]},
+  {title:"4. Examples of Publisher publications",paragraphs:[
+   "Publisher was particularly useful for creating materials that need a carefully arranged page design.",
+   "A flyer may advertise a business service. A brochure may explain an organisation's programmes. A newsletter may share updates with members or customers.",
+   "A business card normally contains a person's name, job title, organisation, telephone number and email address. A publication should always be designed around its purpose and audience."
+  ],bullets:["Flyers: advertise an event, service or product.","Brochures: explain an organisation or service.","Newsletters: communicate regular updates.","Business cards: share professional contact details.","Invitations: provide details about an event.","Programmes: present the order of an event."]},
+  {title:"5. The importance of good publication design",paragraphs:[
+   "A good publication communicates information clearly and makes a positive impression. It should be easy to read, visually balanced and appropriate for its audience.",
+   "A professional design does not need many colours or decorative effects. A simple layout with clear headings, readable text and relevant pictures can be very effective."
+  ],bullets:["Identify the purpose before designing.","Understand the intended audience.","Use readable fonts and suitable font sizes.","Choose a consistent colour combination.","Use relevant, good-quality images.","Check spelling and contact information."]}
+ ],
+ activity:"Identify three publications you see around you, such as a flyer, brochure or business card. Write down their purpose, intended audience and the information they communicate."
+},
+{
+ title:"Understanding the Publisher Interface",
+ description:"Identify the main areas of the Publisher workspace and understand the tools used to create publications.",
+ search:"Microsoft Publisher interface ribbon navigation page navigation pane tutorial",
+ sections:[
+  {title:"1. The Publisher workspace",paragraphs:[
+   "When you open Publisher, the application displays a workspace containing tools for creating and editing publications. The exact appearance may differ slightly between versions.",
+   "The main workspace normally includes a Ribbon at the top, a central page area and navigation tools for moving between pages.",
+   "You use the central page area to position text boxes, pictures, shapes and other publication objects."
+  ],bullets:["Title bar: displays the publication name.","Ribbon: contains commands and design tools.","Page workspace: displays the current publication page.","Page Navigation pane: helps you move between pages.","Status bar: provides page and view information."]},
+  {title:"2. Understanding the Ribbon",paragraphs:[
+   "The Ribbon is the main command area in Publisher. It organises tools into tabs so that related commands are easier to find.",
+   "The Home tab contains common formatting tools. Insert allows you to add objects, while Page Design provides options for the overall appearance of a publication."
+  ],bullets:["File: create, open, save and print publications.","Home: format text and work with common commands.","Insert: add pictures, shapes, text boxes and other objects.","Page Design: adjust page design, colours and backgrounds.","Mailings: work with mail merge and recipient information.","Review: access proofing and review tools.","View: adjust how the publication is displayed."]},
+  {title:"3. The publication page",paragraphs:[
+   "The publication page is the main working area. It represents the page that will eventually be printed or exported.",
+   "Objects such as text boxes and pictures can be placed on the page. You can select an object and use its handles to resize or reposition it.",
+   "A selected object may display additional formatting options. These options help you change its appearance and arrangement."
+  ],bullets:["Click an object to select it.","Drag an object to move it.","Use corner handles to resize objects proportionally.","Use formatting options to change appearance.","Keep important content within the page boundaries."]},
+  {title:"4. Page Navigation and multiple pages",paragraphs:[
+   "Some publications contain more than one page. The Page Navigation pane helps you move between these pages.",
+   "You can select a page to edit it, add new pages and organise the publication. For example, a brochure or newsletter may contain several pages that need to follow a consistent design."
+  ],bullets:["Select a page thumbnail to open that page.","Use the page controls to add pages.","Review the page order before printing.","Check that related pages use consistent formatting."]},
+  {title:"5. Practical interface exercise",paragraphs:[
+   "Open Publisher if you have access to an installed copy. Start a blank publication and explore the main workspace.",
+   "Identify the Ribbon, page area, page navigation pane and status bar. Insert a text box and a simple shape to see how objects are selected and positioned."
+  ],bullets:["Open Publisher.","Create a blank publication.","Identify the main interface areas.","Insert a text box.","Insert a shape.","Move and resize the objects."]}
+ ],
+ activity:"Open Publisher and identify at least five interface components. Create a blank publication, insert a text box and a shape, and practise moving and resizing them."
+},
+{
+ title:"Creating Publications and Page Setup",
+ description:"Create a publication, choose a suitable template and configure page size, orientation and margins.",
+ search:"Microsoft Publisher create publication templates page setup page size orientation margins tutorial",
+ sections:[
+  {title:"1. Creating a new publication",paragraphs:[
+   "A new publication can be created from a template or from a blank page. Templates provide a prepared design that you can customise.",
+   "A blank publication gives you more freedom to arrange the page from the beginning. It is useful when you already have a clear design plan.",
+   "Before creating a publication, decide what you want to produce. A flyer, business card and newsletter require different page sizes and layouts."
+  ],bullets:["Open Publisher.","Choose a suitable publication category or template.","Select a design that matches your purpose.","Choose a blank publication when you want to design from scratch."]},
+  {title:"2. Choosing a publication template",paragraphs:[
+   "A template is a ready-made design that provides a starting point for your work. It may include text areas, pictures, colour combinations and other design elements.",
+   "You can replace the sample text and images with your own information. You can also adjust colours, fonts and object positions to suit your organisation.",
+   "A template saves time, but it should still be reviewed carefully. Make sure that the design is suitable for your audience and the information you need to communicate."
+  ],bullets:["Choose a template based on the publication type.","Review the sample layout before using it.","Replace placeholder text with accurate information.","Replace sample images with relevant visuals.","Keep the design consistent with your brand."]},
+  {title:"3. Page size and orientation",paragraphs:[
+   "Page size determines the physical dimensions of your publication. It is important to choose the correct size before completing the design.",
+   "Orientation describes the direction of the page. Portrait is taller than it is wide, while landscape is wider than it is tall.",
+   "A business card uses a much smaller page size than a poster or newsletter. The publication format should match the intended output."
+  ],bullets:["Portrait: vertical page orientation.","Landscape: horizontal page orientation.","A4: commonly used for reports and flyers.","Custom size: useful for specialised publication dimensions.","Business card size: suitable for compact contact cards."]},
+  {title:"4. Margins and page boundaries",paragraphs:[
+   "Margins are the spaces between the content and the edges of a page. They help prevent text and other objects from appearing too close to the edge.",
+   "A publication should leave enough space around important content. For printed materials, consider the printer's non-printable area and any required trimming.",
+   "Some designs use full-page backgrounds or images that extend beyond the final trimmed edge. This is known as bleed and requires suitable print preparation."
+  ],bullets:["Keep important text away from page edges.","Use consistent margins across related pages.","Check the page size before designing.","Consider printer limitations.","Allow for bleed when a professional print job requires it."]},
+  {title:"5. Saving your publication",paragraphs:[
+   "Save your work regularly so that you do not lose changes. Publisher's native file format commonly uses the .pub extension.",
+   "Use a descriptive file name and save the publication in a folder where you can find it later.",
+   "When preparing a publication for sharing or printing, export it to PDF where appropriate. A PDF helps preserve the page appearance on other devices."
+  ],bullets:["Use File and Save As to save a new publication.","Choose a clear file name.","Keep an editable source copy where possible.","Export a PDF for sharing or printing.","Open the exported PDF and check its appearance."]}
+ ],
+ activity:"Create a new publication using a suitable template or blank page. Choose a page size and orientation, review the margins and save your work."
+},
+{
+ title:"Working with Text and Typography",
+ description:"Add text boxes, format headings and paragraphs, and organise information for clear communication.",
+ search:"Microsoft Publisher add text box format text typography columns tutorial",
+ sections:[
+  {title:"1. Adding text to a publication",paragraphs:[
+   "Text is an important part of most publications. Publisher allows you to place text inside text boxes so that you can position and size the content independently.",
+   "A text box can be used for a heading, paragraph, contact details, caption or short promotional message.",
+   "Text boxes can be moved and resized to fit the publication layout. Make sure that the box is large enough to display all the information."
+  ],bullets:["Use Insert and Text Box to add a text area.","Click inside the box to enter text.","Drag the box to reposition it.","Use the handles to adjust its size.","Check that no important text is hidden or cut off."]},
+  {title:"2. Understanding typography",paragraphs:[
+   "Typography refers to the way text is selected, arranged and presented. It includes font choice, size, weight, spacing and alignment.",
+   "Good typography makes a publication easier to read. A design usually needs only a small number of font styles.",
+   "Use a clear font for paragraphs and a suitable display style for headings. Avoid decorative fonts for long sections of text."
+  ],bullets:["Font type: the visual design of characters.","Font size: how large or small the text appears.","Bold: adds emphasis to text.","Italic: provides a slanted text style.","Alignment: controls the position of text within its area."]},
+  {title:"3. Creating a clear information hierarchy",paragraphs:[
+   "Information hierarchy helps readers understand what is most important. A publication title should normally stand out more than supporting details.",
+   "Headings divide information into sections. Subheadings provide additional organisation, while body text explains the details.",
+   "Use size, weight, spacing and colour consistently to guide the reader through the page."
+  ],bullets:["Main title: communicates the main subject.","Subheading: introduces a section or supporting idea.","Body text: explains the information.","Caption: describes an image or visual element.","Call to action: tells the reader what to do next."]},
+  {title:"4. Paragraphs, spacing and alignment",paragraphs:[
+   "Paragraph formatting affects the way information is arranged inside a text box. Alignment, line spacing and paragraph spacing can improve readability.",
+   "Left alignment is commonly used for paragraphs because it creates a consistent starting point for each line. Centred text is often suitable for short titles or invitations.",
+   "Avoid placing too much text in a small area. If the content does not fit, shorten the wording or adjust the layout."
+  ],bullets:["Use consistent alignment.","Separate sections with suitable spacing.","Avoid long blocks of text.","Use bullets for short lists where appropriate.","Check for overflow in every text box."]},
+  {title:"5. Practical text design exercise",paragraphs:[
+   "Create a simple promotional flyer for a service or event. Add a main heading, a short description, three supporting points and contact details.",
+   "Use a clear title, readable body text and consistent alignment. Make sure the most important information is easy to identify."
+  ],bullets:["Add a main title.","Insert a short description.","Create a list of three key points.","Add contact information.","Review font sizes and spacing."]}
+ ],
+ activity:"Create a simple one-page promotional flyer using text boxes. Include a title, description, three key points and contact details. Apply consistent typography."
+},
+{
+ title:"Working with Pictures, Shapes and Design Objects",
+ description:"Insert images, shapes and visual objects and arrange them to support the message of your publication.",
+ search:"Microsoft Publisher insert pictures crop shapes arrange objects group align tutorial",
+ sections:[
+  {title:"1. The role of visuals in publications",paragraphs:[
+   "Visual elements make a publication more interesting and can help explain information quickly. They include photographs, illustrations, icons, shapes and logos.",
+   "A picture should support the subject of the publication. For example, a flyer advertising a farming workshop may use a relevant agricultural image.",
+   "Avoid adding pictures only to fill empty space. Each visual should have a clear purpose."
+  ],bullets:["Use relevant photographs.","Add a logo to support organisational identity.","Use shapes to highlight important information.","Choose images with suitable quality.","Avoid overcrowding the page."]},
+  {title:"2. Inserting pictures",paragraphs:[
+   "Publisher allows you to insert pictures from files on your device. Depending on the version, additional picture sources may also be available.",
+   "After inserting an image, you can resize, crop and reposition it. When resizing, use the corner handles where possible to maintain the original proportions.",
+   "Choose images that are clear and appropriate for the publication's intended use."
+  ],bullets:["Open the Insert tab.","Choose Pictures or the available image option.","Select the image file.","Insert the image into the publication.","Resize and position it carefully.","Crop the image if necessary."]},
+  {title:"3. Using shapes and lines",paragraphs:[
+   "Shapes can be used to create visual structure. Rectangles, circles, lines and arrows can separate content, highlight information or guide the reader's attention.",
+   "For example, a coloured rectangle can be placed behind a heading to make it stand out. A line can separate contact details from the main message.",
+   "Use shapes carefully so that they do not make the publication look crowded."
+  ],bullets:["Rectangles: create panels and information areas.","Circles: highlight numbers or short messages.","Lines: separate sections.","Arrows: show direction or connections.","Callout shapes: emphasise important details."]},
+  {title:"4. Arranging and grouping objects",paragraphs:[
+   "A publication often contains several objects that need to be arranged carefully. Objects may overlap, so their order matters.",
+   "Bring Forward and Send Backward commands control which objects appear in front of or behind others.",
+   "Grouping allows several selected objects to be treated as one unit. This is useful when a heading and its background shape need to move together."
+  ],bullets:["Use alignment tools to line up objects.","Bring Forward to move an object in front.","Send Backward to move an object behind.","Group related objects when appropriate.","Maintain consistent spacing."]},
+  {title:"5. Practical visual design exercise",paragraphs:[
+   "Continue working on your flyer. Insert one relevant picture and add at least two shapes to improve the layout.",
+   "Arrange the picture and text so that they do not overlap. Use alignment and spacing to create a balanced design."
+  ],bullets:["Insert one suitable picture.","Add a background shape or highlight.","Use a line or another shape to separate content.","Arrange the objects correctly.","Review the overall balance of the page."]}
+ ],
+ activity:"Improve your flyer by adding a relevant picture, a logo or placeholder logo, and two shapes. Practise cropping, resizing, aligning and arranging objects."
+},
+{
+ title:"Colours, Branding and Professional Layout",
+ description:"Use colour, consistency, spacing and alignment to create publications that look professional.",
+ search:"Microsoft Publisher professional publication design colours branding alignment layout tutorial",
+ sections:[
+  {title:"1. Understanding colour in design",paragraphs:[
+   "Colour helps establish the mood and identity of a publication. It can also guide the reader's attention towards important information.",
+   "A strong design usually uses a limited colour palette. Too many unrelated colours can make the page look confusing.",
+   "Choose colours that provide enough contrast between text and background. Readability should always come before decoration."
+  ],bullets:["Primary colour: the main colour used in the design.","Secondary colour: supports the primary colour.","Accent colour: highlights selected information.","Background colour: provides the surface behind content.","Text colour: should remain easy to read."]},
+  {title:"2. Understanding branding",paragraphs:[
+   "Branding is the consistent visual identity used by a business or organisation. It can include a logo, colours, fonts and other design elements.",
+   "A publication should reflect the organisation it represents. For example, a company flyer should use the correct logo, contact details and approved colours.",
+   "Consistency helps people recognise the organisation across different materials."
+  ],bullets:["Use the correct organisation logo.","Apply consistent brand colours.","Use a small number of font styles.","Keep contact details accurate.","Use a consistent visual approach across publications."]},
+  {title:"3. Layout and visual balance",paragraphs:[
+   "Layout is the arrangement of content on a page. A balanced layout distributes text and visual elements in a way that feels organised.",
+   "A page does not need to be filled from edge to edge. Empty space, sometimes called white space, helps separate sections and improves readability.",
+   "Important information should be easy to find. Place the main message where the reader is likely to notice it."
+  ],bullets:["Create a clear focal point.","Use consistent margins.","Keep related information together.","Avoid overcrowding the page.","Use empty space to separate content.","Align objects to create order."]},
+  {title:"4. Designing for your audience",paragraphs:[
+   "A publication should be designed with its intended audience in mind. A flyer for young learners may use a different visual approach from a formal business brochure.",
+   "Think about what the reader needs to know and what action you want them to take. Use language, images and layout that support that purpose.",
+   "For printed publications, also consider the viewing distance. A poster needs larger text than a small brochure."
+  ],bullets:["Identify the intended audience.","Choose suitable language and images.","Make the main message easy to notice.","Use readable text sizes.","Include a clear call to action where needed."]},
+  {title:"5. Reviewing a professional design",paragraphs:[
+   "Before completing a publication, review its appearance from the reader's point of view. Check whether the main message is clear and whether all information is easy to locate.",
+   "Look for inconsistent fonts, colours, spacing and alignment. Correct any errors before exporting or printing."
+  ],bullets:["Check the title and headings.","Review colours and contrast.","Check the alignment of objects.","Look for crowded or empty areas.","Confirm the logo and contact details.","Check spelling and grammar."]}
+ ],
+ activity:"Apply a consistent colour palette and visual style to your flyer. Review the layout, spacing, alignment, logo placement and readability."
+},
+{
+ title:"Multi-page Publications and Print Preparation",
+ description:"Understand multi-page layouts, brochures, newsletters, printing options and how to export publications.",
+ search:"Microsoft Publisher brochure newsletter multiple pages print preview export PDF tutorial",
+ sections:[
+  {title:"1. Understanding multi-page publications",paragraphs:[
+   "Some publications contain more than one page. Examples include newsletters, brochures, event programmes and information booklets.",
+   "Each page should follow the same general design language. Consistent headings, colours, fonts and margins help the publication feel like one complete document.",
+   "Plan the page order before designing. Think about what the reader should see first and how the information should flow."
+  ],bullets:["Plan the number of pages.","Organise content into logical sections.","Maintain consistent headings and styles.","Check page order and navigation.","Review the publication as one complete document."]},
+  {title:"2. Introduction to brochures",paragraphs:[
+   "A brochure is a publication used to present information about an organisation, product, service or programme.",
+   "A brochure may contain several panels or pages. A common folded brochure uses a front cover, inside information sections and a back panel containing contact details.",
+   "The content should be brief and organised. Use headings, short paragraphs and relevant images to guide the reader."
+  ],bullets:["Front cover: introduces the subject.","Inside panels: explain services or key information.","Images: support the message.","Contact section: provides ways to reach the organisation.","Back panel: may contain address or additional details."]},
+  {title:"3. Introduction to newsletters",paragraphs:[
+   "A newsletter is a publication used to share updates with a specific audience. Organisations may use newsletters to communicate news, events, achievements and announcements.",
+   "A newsletter often contains a title, date, articles, pictures and contact information. Longer newsletters may use columns to organise the text.",
+   "Use clear headings to separate stories and make the publication easier to scan."
+  ],bullets:["Publication title and date.","Short articles with clear headings.","Relevant photographs and captions.","Consistent columns and spacing.","Contact or subscription information where appropriate."]},
+  {title:"4. Print preview and printing",paragraphs:[
+   "Before printing, review the publication using the available print preview options. Check that all pages appear correctly and that no content is missing.",
+   "Confirm the paper size, orientation and page range. For multi-page documents, check that the pages are arranged in the correct order.",
+   "If the publication is intended for professional printing, confirm the printer's requirements before sending the final file."
+  ],bullets:["Check every page before printing.","Confirm paper size and orientation.","Review margins and page boundaries.","Check page order and print settings.","Use a test print when possible."]},
+  {title:"5. Exporting and preserving your work",paragraphs:[
+   "Publisher's native format commonly uses the .pub extension. This format was intended for editing in Publisher.",
+   "PDF is useful when you want to share or print a publication while preserving its appearance. After exporting, open the PDF and check that the layout, images and text appear correctly.",
+   "Because Publisher has been retired, it is especially important to preserve existing work in suitable formats. Microsoft recommends PDF for viewing and printing, while Word may be used to edit converted content, although complex layouts can change during conversion."
+  ],bullets:["Keep an editable source file if you have access to Publisher.","Export a PDF for viewing and printing.","Check the exported PDF before sharing.","Store important files in a safe location.","Consider Word or PowerPoint when recreating materials for future editing."]}
+ ],
+ activity:"Create a two-page newsletter or brochure layout. Organise the pages, apply consistent formatting, review the print layout and export a PDF if Publisher is available."
+},
+{
+ title:"Practical Project: Creating a Professional Publication",
+ description:"Use your beginner skills to plan and create a complete publication for a realistic business or organisation.",
+ search:"Microsoft Publisher create professional business flyer brochure beginner project tutorial",
+ sections:[
+  {title:"1. Understanding the final project",paragraphs:[
+   "In this final lesson, you will apply your Publisher skills to create a professional one-page promotional flyer or a simple two-page information publication.",
+   "Choose a realistic topic such as a business service, school event, community programme, training workshop or product promotion.",
+   "Your publication should communicate a clear message and provide the information that the intended audience needs."
+  ],bullets:["Choose a publication topic.","Identify the intended audience.","Decide the main message.","Gather accurate text and contact details.","Select relevant images or visual materials."]},
+  {title:"2. Plan the publication structure",paragraphs:[
+   "Planning helps you organise information before designing the page. Decide which content is most important and where it should appear.",
+   "A promotional flyer should normally include a strong heading, a short description, key benefits or details, relevant visuals and contact information.",
+   "Use the table below as a suggested structure for your project."
+  ],table:[["Section","Suggested content"],["Main heading","Name of the event, service or product"],["Introduction","A short explanation of the offer"],["Key information","Three important details or benefits"],["Visual area","A relevant picture, logo or illustration"],["Call to action","What the reader should do next"],["Contact details","Telephone, email or location"]]},
+  {title:"3. Create and format the publication",paragraphs:[
+   "Start a new publication using a suitable page size or template. Add text boxes for the heading, description, supporting information and contact details.",
+   "Use a clear information hierarchy. The main heading should be easy to notice, while supporting text should remain readable.",
+   "Check that text boxes are large enough and that no words are hidden or cut off."
+  ],bullets:["Choose the page size.","Create the main heading.","Add a short description.","Insert supporting information.","Add accurate contact details.","Format text consistently."]},
+  {title:"4. Add visuals and apply branding",paragraphs:[
+   "Insert a relevant picture, logo or illustration. Use shapes to highlight important information or create visual separation between sections.",
+   "Choose a limited colour palette and apply it consistently. Make sure that the text remains readable against the background.",
+   "Align the objects and leave enough space around the content. Avoid making the page too crowded."
+  ],bullets:["Insert relevant pictures.","Add a logo or organisation name.","Use shapes to highlight key information.","Apply consistent colours.","Align objects and text boxes.","Review spacing and visual balance."]},
+  {title:"5. Review, export and present your work",paragraphs:[
+   "Review the publication carefully before considering it complete. Check the spelling, contact details, image quality, alignment and overall appearance.",
+   "If Publisher is available, save the editable source file and export a PDF for sharing or printing. Open the PDF and confirm that the publication looks correct.",
+   "Remember that PDF is useful for preserving the appearance of the publication, while future editing may require recreating the design in a supported application."
+  ],bullets:["Review all text and contact details.","Check images and object placement.","Confirm page size and margins.","Save your source file where possible.","Export and inspect the PDF.","Prepare the final publication for sharing or printing."]},
+  {title:"6. What you have achieved",paragraphs:[
+   "You have now covered the essential beginner concepts of Microsoft Publisher and desktop publishing.",
+   "You understand how publications are created, how text and images are arranged, how colours and layouts support communication, and how a publication can be prepared for sharing or printing.",
+   "These skills also provide a useful foundation for creating similar materials in supported applications such as Microsoft Word and PowerPoint."
+  ],bullets:["Understand desktop publishing.","Navigate the Publisher workspace.","Create publications using templates or blank pages.","Format text and visual objects.","Apply colour, branding and layout principles.","Prepare publications for printing or PDF sharing."]}
+ ],
+ activity:"Create a professional flyer for a business, school event or community programme. Include a heading, description, key information, relevant visuals and contact details. Review the design and export it as a PDF if Publisher is available."
+}
+];
+
+const questions=[
+ {q:"What was Microsoft Publisher primarily designed for?",o:["Managing databases","Desktop publishing and page layout","Writing computer programs","Editing spreadsheets"],a:1},
+ {q:"Which file extension is commonly associated with Publisher's native files?",o:[".xlsx",".pptx",".pub",".mp3"],a:2},
+ {q:"What is a template?",o:["A ready-made design that can be customised","A type of printer","A spreadsheet formula","An internet browser"],a:0},
+ {q:"Which Publisher feature allows you to place text independently on a page?",o:["Text box","Slide show","Worksheet","Formula bar"],a:0},
+ {q:"What does portrait orientation mean?",o:["The page is wider than it is tall","The page is taller than it is wide","The page has no margins","The page is printed in colour"],a:1},
+ {q:"What is typography concerned with?",o:["Arranging and presenting text","Connecting to the internet","Saving a spreadsheet","Recording audio"],a:0},
+ {q:"What is the purpose of grouping objects?",o:["To delete all objects","To treat selected objects as one unit","To change the page size","To print the publication"],a:1},
+ {q:"Which format is useful for sharing a publication while preserving its appearance?",o:["TXT","CSV","PDF","MP3"],a:2},
+ {q:"What is a newsletter commonly used for?",o:["Sharing regular updates and information","Calculating financial formulas","Editing videos","Creating databases"],a:0},
+ {q:"Which is an important principle of professional publication design?",o:["Use as many colours as possible","Place all text in one large paragraph","Keep information clear, readable and organised","Use unrelated fonts throughout"],a:2}
+];
+
+let progress=loadProgress();
+let currentLesson=0;
+let activePlayer=null;
+let activeUtterance=null;
+let paused=false;
+let progressTimer=null;
+let utteranceStart=0;
+let pausedElapsed=0;
+let currentDuration=0;
+let selectedVoice=null;
+
+function loadProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved&&Array.isArray(saved.completed)){
+   return {
+    completed:saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length),
+    assessmentPassed:!!saved.assessmentPassed,
+    paymentPromptDismissed:!!saved.paymentPromptDismissed
+   };
+  }
+ }catch(e){}
+ return {completed:[],assessmentPassed:false,paymentPromptDismissed:false};
+}
+function saveProgress(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+}
+function isUnlocked(index){
+ return index===0||progress.completed.includes(index-1);
+}
+function renderCourse(){
+ const list=document.getElementById("lessonList");
+ list.innerHTML="";
+ lessons.forEach((lesson,index)=>{
+  const done=progress.completed.includes(index);
+  const unlocked=isUnlocked(index);
+  const button=document.createElement("button");
+  button.className="lesson-item"+(done?" done":"");
+  button.disabled=!unlocked;
+  button.innerHTML=`
+   <span class="lesson-number">${done?"✓":String(index+1).padStart(2,"0")}</span>
+   <span class="lesson-info"><strong>${lesson.title}</strong><small>${lesson.sections.length} learning sections • Beginner</small></span>
+   <span class="lesson-state">${done?"Completed":unlocked?"Start lesson":"🔒 Locked"}</span>`;
+  button.onclick=()=>openLesson(index);
+  list.appendChild(button);
+ });
+ const count=progress.completed.length;
+ document.getElementById("progressText").textContent=`${count} of ${lessons.length} completed`;
+ document.getElementById("progressFill").style.width=(count/lessons.length*100)+"%";
+ const btn=document.getElementById("assessmentButton");
+ btn.disabled=count!==lessons.length;
+ btn.textContent=progress.assessmentPassed?"Assessment passed ✓":count===lessons.length?"Start assessment":"Assessment locked";
+}
+
+/* Select one English voice for all sections where available. */
+function chooseVoice(){
+ if(!("speechSynthesis" in window))return;
+ const voices=window.speechSynthesis.getVoices();
+ const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+ selectedVoice=english.find(v=>/Google.*English|Microsoft.*English/i.test(v.name))
+  ||english.find(v=>/English/i.test(v.name))
+  ||english[0]||null;
+}
+if("speechSynthesis" in window){
+ chooseVoice();
+ window.speechSynthesis.onvoiceschanged=chooseVoice;
+}
+
+function stopAllAudio(){
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ clearInterval(progressTimer);
+ activePlayer=null;
+ activeUtterance=null;
+ paused=false;
+ pausedElapsed=0;
+ document.querySelectorAll(".audio-player").forEach(resetPlayer);
+}
+function resetPlayer(player){
+ const play=player.querySelector(".audio-main");
+ const status=player.querySelector(".audio-status");
+ const fill=player.querySelector(".audio-progress-fill");
+ const elapsed=player.querySelector(".elapsed");
+ if(play)play.textContent="▶";
+ if(status)status.textContent="Ready to play";
+ if(fill)fill.style.width="0%";
+ if(elapsed)elapsed.textContent="0:00";
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+function audioPlayerHTML(){
+ return `
+ <div class="audio-player">
+  <div class="audio-top">
+   <div class="audio-label"><span class="sound-icon">♫</span> Listen to this section</div>
+   <span class="audio-status">Ready to play</span>
+  </div>
+  <div class="audio-controls">
+   <button class="audio-main" onclick="toggleAudio(this)" aria-label="Play or pause">▶</button>
+   <button class="audio-small" onclick="stopAudio(this)" title="Stop" aria-label="Stop">■</button>
+   <div class="audio-progress-wrap">
+    <div class="audio-progress"><div class="audio-progress-fill"></div></div>
+    <div class="audio-time"><span class="elapsed">0:00</span><span class="duration">--:--</span></div>
+   </div>
+   <select class="audio-speed" aria-label="Playback speed" onchange="changeSpeed(this)">
+    <option value="0.75">0.75×</option>
+    <option value="1" selected>1×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+    <option value="2">2×</option>
+   </select>
+  </div>
+  <div class="audio-note">Audio narration • Choose your preferred reading speed</div>
+ </div>`;
+}
+function getSectionText(player){
+ const copy=player.closest(".content-card").querySelector(".lesson-copy");
+ return copy?copy.innerText.trim():"";
+}
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+ const s=Math.max(0,Math.floor(seconds));
+ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+function estimateDuration(text,rate){
+ return Math.max(1,(text.trim().split(/\s+/).length/2.5)/rate);
+}
+function updateAudioProgress(){
+ if(!activePlayer||paused)return;
+ const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
+ const percent=Math.min(99,(elapsed/currentDuration)*100);
+ activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
+ activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
+}
+function startReading(player){
+ if(!("speechSynthesis" in window)){
+  alert("Text-to-speech is not supported by this browser. Please use Chrome, Edge or Safari.");
+  return;
+ }
+ const text=getSectionText(player);
+ if(!text)return;
+ const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.rate=rate;
+ utterance.pitch=1;
+ if(selectedVoice)utterance.voice=selectedVoice;
+
+ activePlayer=player;
+ activeUtterance=utterance;
+ paused=false;
+ pausedElapsed=0;
+ currentDuration=estimateDuration(text,rate);
+ player.querySelector(".duration").textContent=formatTime(currentDuration);
+ player.querySelector(".audio-main").textContent="Ⅱ";
+ player.querySelector(".audio-status").textContent="Preparing audio…";
+
+ utterance.onstart=()=>{
+  if(activeUtterance!==utterance)return;
+  player.querySelector(".audio-status").textContent="Reading";
+  utteranceStart=Date.now();
+  clearInterval(progressTimer);
+  progressTimer=setInterval(updateAudioProgress,200);
+ };
+ utterance.onboundary=event=>{
+  if(activeUtterance!==utterance||paused)return;
+  if(event.charIndex!==undefined){
+   const pct=Math.min(99,event.charIndex/Math.max(1,text.length)*100);
+   player.querySelector(".audio-progress-fill").style.width=pct+"%";
+  }
+ };
+ utterance.onend=()=>{
+  if(activeUtterance!==utterance)return;
+  clearInterval(progressTimer);
+  player.querySelector(".audio-main").textContent="▶";
+  player.querySelector(".audio-status").textContent="Finished";
+  player.querySelector(".audio-progress-fill").style.width="100%";
+  player.querySelector(".elapsed").textContent=player.querySelector(".duration").textContent;
+  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+ };
+ utterance.onerror=event=>{
+  if(activeUtterance!==utterance)return;
+  clearInterval(progressTimer);
+  if(event.error!=="canceled"&&event.error!=="interrupted"){
+   player.querySelector(".audio-status").textContent="Audio unavailable";
+  }
+  player.querySelector(".audio-main").textContent="▶";
+  activePlayer=null;activeUtterance=null;paused=false;
+ };
+ window.speechSynthesis.speak(utterance);
+}
+function toggleAudio(button){
+ const player=button.closest(".audio-player");
+ if(activePlayer===player&&paused){
+  window.speechSynthesis.resume();
+  paused=false;
+  utteranceStart=Date.now();
+  button.textContent="Ⅱ";
+  player.querySelector(".audio-status").textContent="Reading";
+  clearInterval(progressTimer);
+  progressTimer=setInterval(updateAudioProgress,200);
+  return;
+ }
+ if(activePlayer===player&&!paused){
+  window.speechSynthesis.pause();
+  pausedElapsed+=(Date.now()-utteranceStart)/1000;
+  paused=true;
+  clearInterval(progressTimer);
+  button.textContent="▶";
+  player.querySelector(".audio-status").textContent="Paused";
+  return;
+ }
+ stopAllAudio();
+ startReading(player);
+}
+function stopAudio(button){
+ const player=button.closest(".audio-player");
+ if(activePlayer===player){
+  window.speechSynthesis.cancel();
+  clearInterval(progressTimer);
+  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+ }
+ resetPlayer(player);
+ player.querySelector(".audio-status").textContent="Stopped";
+}
+function changeSpeed(select){
+ const player=select.closest(".audio-player");
+ if(activePlayer===player){
+  window.speechSynthesis.cancel();
+  clearInterval(progressTimer);
+  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+  resetPlayer(player);
+  startReading(player);
+ }
+}
+
+function openLesson(index){
+ if(!isUnlocked(index))return;
+ stopAllAudio();
+ currentLesson=index;
+ const lesson=lessons[index];
+ document.getElementById("courseView").style.display="none";
+ document.getElementById("assessmentView").style.display="none";
+ document.getElementById("lessonView").style.display="block";
+ document.getElementById("lessonKicker").textContent=`BEGINNER • LESSON ${String(index+1).padStart(2,"0")}`;
+ document.getElementById("lessonTitle").textContent=lesson.title;
+ document.getElementById("lessonDescription").textContent=lesson.description;
+
+ const content=document.getElementById("lessonContent");
+ content.innerHTML="";
+ lesson.sections.forEach(section=>{
+  const card=document.createElement("article");
+  card.className="content-card";
+  let html=`<div class="lesson-copy"><h3>${escapeHTML(section.title)}</h3>`;
+  (section.paragraphs||[]).forEach(p=>html+=`<p>${escapeHTML(p)}</p>`);
+  if(section.bullets)html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
+  if(section.table){
+   html+='<div class="table-wrap"><table>';
+   section.table.forEach((row,rowIndex)=>{
+    html+="<tr>"+row.map(cell=>rowIndex===0?`<th>${escapeHTML(cell)}</th>`:`<td>${escapeHTML(cell)}</td>`).join("")+"</tr>";
+   });
+   html+="</table></div>";
+  }
+  html+="</div>"+audioPlayerHTML();
+  card.innerHTML=html;
+  content.appendChild(card);
+ });
+
+ const search=lesson.search||"Microsoft Publisher beginner tutorial";
+ const searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(search);
+
+ if(lesson.video){
+  content.insertAdjacentHTML("beforeend",`
+   <div class="video-box">
+    <div class="video-heading">
+     <span class="video-symbol">▶</span>
+     <div><strong>Recommended video lesson</strong><small>Microsoft Publisher • Beginner introduction</small></div>
+    </div>
+    <p style="font-size:13px;color:#607386">Watch a related beginner tutorial to reinforce the concepts covered in this lesson.</p>
+    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">Find Publisher beginner videos on YouTube ↗</a>
+   </div>`);
+ }else{
+  content.insertAdjacentHTML("beforeend",`
+   <div class="video-box">
+    <div class="video-heading">
+     <span class="video-symbol">▶</span>
+     <div><strong>Related video tutorials</strong><small>Find demonstrations for this lesson on YouTube</small></div>
+    </div>
+    <p style="font-size:13px;color:#607386">Explore practical video demonstrations related to ${escapeHTML(lesson.title)}.</p>
+    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">Find related videos on YouTube ↗</a>
+   </div>`);
+ }
+
+ content.insertAdjacentHTML("beforeend",`
+  <div class="activity-box"><strong>✍ Practical activity</strong><p>${escapeHTML(lesson.activity)}</p></div>
+ `);
+
+ const completeButton=document.getElementById("completeButton");
+ completeButton.textContent=progress.completed.includes(index)
+  ?(index===lessons.length-1?"Lesson completed ✓":"Continue to next lesson →")
+  :"Complete lesson & continue →";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function completeLesson(){
+ if(!progress.completed.includes(currentLesson)){
+  progress.completed.push(currentLesson);
+  progress.completed.sort((a,b)=>a-b);
+  saveProgress();
+ }
+ stopAllAudio();
+ renderCourse();
+ if(currentLesson<lessons.length-1){
+  openLesson(currentLesson+1);
+ }else{
+  showCourse();
+  alert("Congratulations! You have completed all eight Beginner lessons. Your assessment is now available.");
+ }
+}
+function showCourse(){
+ stopAllAudio();
+ document.getElementById("lessonView").style.display="none";
+ document.getElementById("assessmentView").style.display="none";
+ document.getElementById("courseView").style.display="block";
+ renderCourse();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openAssessment(){
+ if(progress.completed.length!==lessons.length)return;
+ stopAllAudio();
+ document.getElementById("courseView").style.display="none";
+ document.getElementById("lessonView").style.display="none";
+ document.getElementById("assessmentView").style.display="block";
+ const container=document.getElementById("questionsContainer");
+ container.innerHTML=questions.map((q,i)=>`
+  <div class="question">
+   <strong>${i+1}. ${q.q}</strong>
+   ${q.o.map((option,j)=>`
+    <label class="answer-option">
+     <input type="radio" name="q${i}" value="${j}">
+     <span>${escapeHTML(option)}</span>
+    </label>`).join("")}
+  </div>`).join("");
+ document.getElementById("assessmentResult").innerHTML="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function submitAssessment(){
+ let score=0,unanswered=0;
+ questions.forEach((q,i)=>{
+  const answer=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!answer)unanswered++;
+  else if(Number(answer.value)===q.a)score++;
+ });
+ if(unanswered){
+  alert("Please answer all 10 questions before submitting.");
+  return;
+ }
+ const passed=score>=6;
+ const result=document.getElementById("assessmentResult");
+
+ if(passed){
+  progress.assessmentPassed=true;
+  progress.paymentPromptDismissed=false;
+  saveProgress();
+  result.innerHTML=`<div class="result-box result-pass"><strong>Congratulations! You passed.</strong><br>Your score: ${score}/10 (${score*10}%). You have completed the Beginner assessment. Your next step is to unlock Intermediate and Expert access.</div>`;
+  renderCourse();
+
+  /* Automatically show the payment window after a successful assessment. */
+  setTimeout(showPayment,500);
+ }else{
+  result.innerHTML=`<div class="result-box result-fail"><strong>Keep practising.</strong><br>Your score: ${score}/10 (${score*10}%). You need at least 6 correct answers to pass. Review the lessons and try again.</div>`;
+ }
+}
+function showPayment(){
+ if(!progress.assessmentPassed)return;
+ document.getElementById("paymentMessage").style.display="none";
+ document.getElementById("paymentOverlay").classList.add("show");
+}
+function closePayment(){
+ document.getElementById("paymentOverlay").classList.remove("show");
+ progress.paymentPromptDismissed=true;
+ saveProgress();
+}
+function continueToPayment(){
+ const message=document.getElementById("paymentMessage");
+
+ if(PAYMENT_CHECKOUT_URL){
+  window.location.href=PAYMENT_CHECKOUT_URL;
+  return;
+ }
+
+ message.textContent="The payment checkout has not been connected yet. Your assessment result has been saved. Once the secure payment gateway is connected, you will be able to complete the MWK 15,000 payment here.";
+ message.style.display="block";
+}
+function goBack(){
+ if(document.getElementById("lessonView").style.display==="block"||
+    document.getElementById("assessmentView").style.display==="block"){
+  showCourse();
+ }else{
+  if(history.length>1)history.back();
+  else window.location.href="index.html";
+ }
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCourse();
+
+/* If a learner passed previously but closed the payment window,
+   offer the payment window again when reopening the course. */
+if(progress.assessmentPassed&&!progress.paymentPromptDismissed){
+ setTimeout(showPayment,700);
+}
+</script>
+</body>
+</html>

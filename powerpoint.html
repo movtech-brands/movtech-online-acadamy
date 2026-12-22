@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102B46">
+<title>Microsoft PowerPoint | Movtech Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#102B46;--blue:#0877C9;--blueDark:#0563A8;
+ --pale:#EAF5FC;--bg:#F5F8FB;--white:#fff;
+ --text:#203448;--muted:#718096;--border:#E3EAF0;
+ --green:#16865B;--shadow:0 12px 35px rgba(16,43,70,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+button,select{font:inherit}button{cursor:pointer}
+.topbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.topbar-inner{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand-name{font-family:Manrope,sans-serif;font-weight:800;color:var(--navy);font-size:17px}
+.brand-tag{font-size:11px;color:var(--muted);margin-top:-3px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:white;color:var(--navy);padding:10px 16px;border-radius:11px;font-weight:700;font-size:13px}
+.back-btn:hover{background:var(--pale);border-color:#B8DDF5}
+.container{max-width:1000px;margin:32px auto;padding:0 20px 60px}
+.hero{background:linear-gradient(120deg,#102B46,#075C99);color:white;border-radius:22px;padding:32px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-65px;top:-100px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#B9E2FF}
+.hero h1{font-family:Manrope,sans-serif;font-size:clamp(25px,4vw,36px);line-height:1.2;margin:9px 0}
+.hero p{color:#D9EAF7;max-width:650px;font-size:14px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+.meta-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:700}
+.section-heading{font-family:Manrope,sans-serif;font-size:20px;color:var(--navy);margin:30px 0 13px}
+.progress-card,.lesson-card,.content-card,.level-card,.assessment-card{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:0 5px 20px rgba(16,43,70,.035)}
+.progress-card{padding:19px 21px;margin-top:20px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.progress-top strong{font-size:14px;color:var(--navy)}
+.progress-top span{font-size:12px;color:var(--muted);font-weight:700}
+.progress-track{height:9px;background:#EAF0F5;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0877C9,#35A4E9);border-radius:20px;transition:width .3s}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.level-card{padding:17px}
+.level-card.active{border:2px solid var(--blue);background:#F5FBFF}
+.level-card.locked{opacity:.65}
+.level-card h3{font-size:14px;color:var(--navy)}
+.level-card p{font-size:11px;color:var(--muted);margin-top:5px}
+.level-status{font-size:10px;font-weight:800;color:var(--blue);margin-top:12px;text-transform:uppercase;letter-spacing:.5px}
+.lesson-list{display:grid;gap:10px}
+.lesson-item{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:15px;border-radius:14px;border:1px solid var(--border);background:white;transition:.2s;color:var(--text)}
+.lesson-item:not(:disabled):hover{border-color:#9BCFF0;transform:translateY(-1px);box-shadow:var(--shadow)}
+.lesson-item:disabled{opacity:.55;cursor:not-allowed}
+.lesson-number{width:39px;height:39px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;background:var(--pale);color:var(--blue);font-weight:800;font-size:13px}
+.lesson-item.done .lesson-number{background:#E5F6EE;color:var(--green)}
+.lesson-info{flex:1;min-width:0}
+.lesson-info strong{display:block;font-size:13px;color:var(--navy)}
+.lesson-info small{font-size:11px;color:var(--muted)}
+.lesson-state{font-size:11px;font-weight:800;color:var(--blue);white-space:nowrap}
+.lesson-item.done .lesson-state{color:var(--green)}
+.lesson-view{display:none}
+.lesson-header{margin:25px 0 19px}
+.lesson-header .kicker{color:var(--blue);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.lesson-header h2{font-family:Manrope,sans-serif;font-size:clamp(23px,4vw,31px);color:var(--navy);line-height:1.25;margin:7px 0}
+.lesson-header p{color:var(--muted);font-size:13px}
+.content-card{padding:23px;margin-bottom:17px}
+.content-card h3{font-family:Manrope,sans-serif;color:var(--navy);font-size:18px;margin-bottom:10px}
+.content-card p{font-size:14px;color:#46596B;margin:9px 0}
+.content-card ul,.content-card ol{padding-left:21px;margin:10px 0}
+.content-card li{font-size:13px;color:#46596B;margin:6px 0}
+.example{background:#F2F8FC;border-left:4px solid var(--blue);padding:13px 15px;border-radius:8px;margin:13px 0;font-size:13px;color:#36536C}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:390px}
+th,td{border:1px solid #DCE7EF;padding:10px;text-align:left}
+th{background:#EAF5FC;color:var(--navy)}
+td{background:white}
+.audio-player{margin-top:20px;padding:15px 16px;background:#fff;border:1px solid #E1EAF1;border-radius:14px;box-shadow:0 4px 14px rgba(16,43,70,.045)}
+.audio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.audio-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--navy)}
+.sound-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--pale);color:var(--blue);font-size:17px}
+.audio-status{font-size:10px;color:var(--muted);font-weight:700}
+.audio-controls{display:flex;align-items:center;gap:10px}
+.audio-main{width:41px;height:41px;border:0;border-radius:50%;background:var(--blue);color:white;font-size:15px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 4px 10px rgba(8,119,201,.2)}
+.audio-main:hover{background:var(--blueDark);transform:scale(1.04)}
+.audio-small{height:35px;width:35px;border:1px solid var(--border);border-radius:10px;background:#F8FAFC;color:var(--navy);font-size:12px;display:grid;place-items:center}
+.audio-progress-wrap{flex:1;min-width:50px}
+.audio-progress{height:6px;background:#E8EEF3;border-radius:10px;overflow:hidden}
+.audio-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0877C9,#54B6F1);border-radius:10px;transition:width .15s linear}
+.audio-time{display:flex;justify-content:space-between;font-size:10px;color:#8493A1;margin-top:6px}
+.audio-speed{background:#F8FAFC;border:1px solid var(--border);color:var(--navy);border-radius:9px;padding:8px 6px;font-size:11px;outline:none}
+.audio-note{font-size:10px;color:#8A98A5;margin-top:10px}
+.video-box{background:white;border:1px solid var(--border);border-radius:17px;padding:18px;margin:17px 0;box-shadow:0 5px 20px rgba(16,43,70,.035)}
+.video-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.video-symbol{width:34px;height:34px;border-radius:10px;background:#FFF0F0;color:#D52C2C;display:grid;place-items:center}
+.video-heading strong{font-family:Manrope,sans-serif;color:var(--navy);font-size:14px}
+.video-heading small{display:block;color:var(--muted);font-size:10px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#101D2A;border-radius:12px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-search{display:inline-flex;margin-top:12px;color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}
+.video-search:hover{text-decoration:underline}
+.activity-box{background:#FFF9EC;border:1px solid #F3E2BB;border-radius:13px;padding:17px;margin-top:15px}
+.activity-box strong{color:#805A14;font-size:13px}
+.activity-box p{font-size:13px;color:#745D32;margin-top:5px}
+.lesson-actions{display:flex;justify-content:space-between;gap:12px;margin-top:25px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;font-size:13px}
+.primary-btn{background:var(--blue);color:white}
+.primary-btn:hover{background:var(--blueDark)}
+.secondary-btn{background:#EAF1F6;color:var(--navy)}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed}
+.assessment-card{padding:23px;margin-top:22px}
+.question{padding:17px 0;border-bottom:1px solid var(--border)}
+.question:last-child{border:0}
+.question strong{display:block;color:var(--navy);font-size:14px;margin-bottom:10px}
+.answer-option{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#526476;padding:7px 0;cursor:pointer}
+.answer-option input{margin-top:4px;accent-color:var(--blue)}
+.result-box{padding:16px;border-radius:12px;margin-top:15px;font-size:14px}
+.result-pass{background:#E8F7EF;color:#17623F}
+.result-fail{background:#FFF1E9;color:#9A4B20}
+.notice{padding:14px 16px;background:#F0F7FC;border:1px solid #D6EAF7;border-radius:12px;font-size:12px;color:#45627A;margin-top:18px}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8A9AAA;font-size:11px;padding:20px}
+
+/* Post-assessment payment window */
+.payment-overlay{position:fixed;inset:0;background:rgba(8,24,40,.68);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.payment-overlay.show{display:flex}
+.payment-modal{background:#fff;width:100%;max-width:455px;border-radius:22px;padding:29px;box-shadow:0 25px 80px rgba(0,0,0,.25);position:relative;animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.payment-icon{width:57px;height:57px;border-radius:17px;background:#E8F7EF;color:#16865B;display:grid;place-items:center;font-size:27px;margin-bottom:17px}
+.payment-modal h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:23px;line-height:1.3}
+.payment-modal>p{font-size:13px;color:#617386;margin-top:9px}
+.payment-price{background:#F2F8FC;border:1px solid #DDECF6;border-radius:14px;padding:17px;margin:20px 0}
+.payment-price small{display:block;color:#718096;font-size:11px;font-weight:700}
+.payment-price strong{display:block;color:var(--navy);font-family:Manrope,sans-serif;font-size:29px;margin-top:3px}
+.payment-price span{font-size:11px;color:#617386}
+.payment-benefits{list-style:none;margin:15px 0 20px}
+.payment-benefits li{font-size:13px;color:#46596B;margin:9px 0;display:flex;gap:9px}
+.payment-benefits li span{color:#16865B;font-weight:900}
+.payment-primary{width:100%;border:0;background:var(--blue);color:#fff;padding:14px;border-radius:11px;font-weight:800;font-size:13px}
+.payment-primary:hover{background:var(--blueDark)}
+.payment-later{width:100%;border:0;background:#F0F4F7;color:var(--navy);padding:12px;border-radius:11px;font-weight:700;font-size:12px;margin-top:9px}
+.payment-footnote{font-size:10px!important;color:#8795A2!important;text-align:center;margin-top:13px!important}
+.payment-message{display:none;background:#FFF7E8;border:1px solid #F1DCA8;color:#775719;border-radius:10px;padding:12px;font-size:12px;margin-top:12px}
+@media(max-width:650px){
+ .container{margin:20px auto;padding:0 13px 40px}
+ .hero{padding:25px 21px;border-radius:17px}
+ .level-grid{grid-template-columns:1fr}
+ .level-card{padding:13px}
+ .content-card{padding:17px}
+ .lesson-item{padding:12px;gap:10px}
+ .lesson-state{font-size:10px}
+ .audio-controls{gap:7px}
+ .audio-speed{max-width:67px}
+ .topbar-inner{padding:11px 13px}
+ .brand img{width:37px;height:37px}
+ .payment-modal{padding:23px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="brand">
+   <img src="images/logo.png" alt="Movtech Academy">
+   <div>
+    <div class="brand-name">Movtech Academy</div>
+    <div class="brand-tag">Learn. Practise. Grow.</div>
+   </div>
+  </div>
+  <button class="back-btn" onclick="goBack()">← Back</button>
+ </div>
+</header>
+
+<main class="container">
+<section id="courseView">
+ <div class="hero">
+  <div class="eyebrow">Movtech Academy • Digital Skills</div>
+  <h1>Microsoft PowerPoint</h1>
+  <p>Learn to create professional presentations, communicate ideas visually, organise slides and deliver engaging presentations for school, work and business.</p>
+  <div class="hero-meta">
+   <span class="meta-pill">Beginner Level</span>
+   <span class="meta-pill">8 Lessons</span>
+   <span class="meta-pill">Free Course Level</span>
+  </div>
+ </div>
+
+ <div class="progress-card">
+  <div class="progress-top">
+   <strong>Beginner course progress</strong>
+   <span id="progressText">0 of 8 completed</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+ </div>
+
+ <h2 class="section-heading">Course levels</h2>
+ <div class="level-grid">
+  <div class="level-card active">
+   <h3>01. Beginner</h3>
+   <p>Build a strong foundation in Microsoft PowerPoint.</p>
+   <div class="level-status">● Available</div>
+  </div>
+  <div class="level-card locked">
+   <h3>02. Intermediate</h3>
+   <p>Develop more advanced presentation and design skills.</p>
+   <div class="level-status">🔒 MWK 15,000 access</div>
+  </div>
+  <div class="level-card locked">
+   <h3>03. Expert</h3>
+   <p>Master professional presentation techniques and advanced tools.</p>
+   <div class="level-status">🔒 Included with paid access</div>
+  </div>
+ </div>
+
+ <h2 class="section-heading">Beginner lessons</h2>
+ <div class="lesson-list" id="lessonList"></div>
+
+ <div class="assessment-card">
+  <h3 style="color:var(--navy);font-family:Manrope;font-size:17px">Beginner assessment</h3>
+  <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Complete all eight lessons to access the 10-question assessment. You need at least 6 correct answers (60%) to pass.</p>
+  <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
+  <div class="notice">Passing the assessment completes the Beginner level. You will then be offered the one-time MWK 15,000 course payment to unlock both Intermediate and Expert levels.</div>
+ </div>
+</section>
+
+<section class="lesson-view" id="lessonView">
+ <div class="lesson-header">
+  <div class="kicker" id="lessonKicker">BEGINNER • LESSON 01</div>
+  <h2 id="lessonTitle"></h2>
+  <p id="lessonDescription"></p>
+ </div>
+ <div id="lessonContent"></div>
+ <div class="lesson-actions">
+  <button class="secondary-btn" onclick="showCourse()">← All lessons</button>
+  <button class="primary-btn" id="completeButton" onclick="completeLesson()">Complete lesson & continue →</button>
+ </div>
+</section>
+
+<section class="lesson-view" id="assessmentView">
+ <div class="lesson-header">
+  <div class="kicker">BEGINNER • FINAL ASSESSMENT</div>
+  <h2>Test your PowerPoint knowledge</h2>
+  <p>Answer all 10 questions. You need at least 6 correct answers to pass.</p>
+ </div>
+ <div class="assessment-card" id="questionsContainer"></div>
+ <button class="primary-btn" style="margin-top:18px" onclick="submitAssessment()">Submit assessment</button>
+ <div id="assessmentResult"></div>
+ <button class="secondary-btn" style="margin-top:15px" onclick="showCourse()">← Back to course</button>
+</section>
+</main>
+
+<!-- This window appears automatically after a successful assessment. -->
+<div class="payment-overlay" id="paymentOverlay" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+ <div class="payment-modal">
+  <div class="payment-icon">✓</div>
+  <h2 id="paymentTitle">Congratulations! You've passed.</h2>
+  <p>You have successfully completed the Microsoft PowerPoint Beginner assessment. You can now continue to unlock the next two course levels.</p>
+
+  <div class="payment-price">
+   <small>ONE-TIME COURSE ACCESS PAYMENT</small>
+   <strong>MWK 15,000</strong>
+   <span>One payment unlocks both Intermediate and Expert levels.</span>
+  </div>
+
+  <ul class="payment-benefits">
+   <li><span>✓</span> Unlock all Intermediate lessons.</li>
+   <li><span>✓</span> Unlock all Expert lessons.</li>
+   <li><span>✓</span> Access the next levels of this course.</li>
+   <li><span>✓</span> Pay once for both higher levels.</li>
+  </ul>
+
+  <button class="payment-primary" onclick="continueToPayment()">Continue to payment →</button>
+  <button class="payment-later" onclick="closePayment()">Maybe later</button>
+  <div class="payment-message" id="paymentMessage"></div>
+  <p class="payment-footnote">Paid access is activated only after successful payment verification.</p>
+ </div>
+</div>
+
+<div class="footer">© <span id="year"></span> Movtech Academy • Learn. Practise. Grow.</div>
+
+<script>
+const STORAGE_KEY="movtech_powerpoint_beginner_progress_v1";
+
+/*
+  PAYMENT SETUP:
+  Keep this empty until the secure payment checkout is connected.
+  Later, replace it with the checkout URL supplied by your backend.
+  Do not use a frontend-only success action to unlock paid lessons.
+*/
+const PAYMENT_CHECKOUT_URL="";
+
+const lessons=[
+{
+ title:"Introduction to Microsoft PowerPoint",
+ description:"Understand what PowerPoint is, how presentations are used and the key principles of effective communication.",
+ video:true,
+ sections:[
+  {title:"1. What is Microsoft PowerPoint?",paragraphs:[
+   "Microsoft PowerPoint is a presentation application developed by Microsoft. It allows users to communicate information through a collection of organised slides.",
+   "A presentation can contain text, pictures, charts, tables, diagrams, audio, video and animations. These elements help an audience understand information more easily.",
+   "PowerPoint is commonly used in schools, universities, businesses, government institutions, training sessions and conferences."
+  ],bullets:["Create presentations for meetings and training.","Present school and college assignments.","Explain business plans and project proposals.","Share research findings and reports.","Prepare visual lessons and learning materials."]},
+  {title:"2. Where is PowerPoint used?",paragraphs:[
+   "PowerPoint is useful whenever information needs to be explained to an audience. It helps speakers organise their ideas and guide people through a topic.",
+   "For example, a project officer may use PowerPoint to present project achievements, activities, challenges and recommendations. A student may use it to present research findings."
+  ],bullets:["Education: classroom lessons and academic presentations.","Business: proposals, marketing and business reports.","Organisations: project updates and performance reports.","Training: workshops, demonstrations and learning sessions.","Public speaking: conferences and community meetings."]},
+  {title:"3. Understanding a presentation and slides",paragraphs:[
+   "A presentation is a complete file containing a collection of slides. Each slide is like one page in a presentation.",
+   "Slides normally contain a title and supporting information. They may also include images, charts, diagrams or other visual elements.",
+   "A good presentation follows a logical order. It normally starts with an introduction, develops the main points and ends with a conclusion."
+  ],bullets:["A presentation is the complete file.","A slide is an individual page within the presentation.","Slide content should support the speaker's message.","A consistent design helps the audience follow the presentation."]},
+  {title:"4. What makes a good presentation?",paragraphs:[
+   "A good presentation is clear, organised and easy to follow. It should communicate important information without overwhelming the audience.",
+   "Avoid placing long paragraphs on every slide. Use short points, meaningful headings and relevant images. Explain additional details verbally instead of putting everything on the screen."
+  ],bullets:["Use clear and descriptive slide titles.","Keep text short and readable.","Use relevant images and diagrams.","Choose colours that provide good contrast.","Maintain a consistent design.","Check spelling and accuracy before presenting."]},
+  {title:"5. Your first presentation idea",paragraphs:[
+   "Imagine that you have been asked to introduce yourself to a group. You could create a short presentation containing your name, background, education, skills and goals.",
+   "This simple task helps you understand how information can be divided into slides. Each slide should communicate one main idea."
+  ],bullets:["Slide 1: Introduction and your name.","Slide 2: Background and education.","Slide 3: Skills and experience.","Slide 4: Goals and interests.","Slide 5: Thank you and questions."]}
+ ],
+ activity:"Plan a five-slide presentation introducing yourself. Write down the title and main message for each slide."
+},
+{
+ title:"Understanding the PowerPoint Interface",
+ description:"Identify the main parts of PowerPoint and learn how to navigate the presentation workspace.",
+ search:"Microsoft PowerPoint interface ribbon slides pane notes pane status bar tutorial",
+ sections:[
+  {title:"1. The PowerPoint workspace",paragraphs:[
+   "When you open PowerPoint, you are presented with a workspace containing tools for creating and editing slides.",
+   "The interface may vary slightly depending on your version, but the main areas are generally similar."
+  ],bullets:["Title bar: displays the presentation name.","Ribbon: contains tools organised into tabs.","Slides pane: displays slide thumbnails.","Slide workspace: the main area for editing a slide.","Notes pane: allows you to add speaker notes.","Status bar: displays information and view controls."]},
+  {title:"2. The Ribbon and its tabs",paragraphs:[
+   "The Ribbon is the main command area at the top of PowerPoint. It groups related commands into tabs.",
+   "Each tab provides tools for a particular task. The Home tab contains common editing commands, while Insert allows you to add objects to your slides."
+  ],bullets:["File: create, open, save and print presentations.","Home: create slides, format text and arrange objects.","Insert: add pictures, shapes, tables, charts and media.","Design: choose themes and slide backgrounds.","Transitions: control how slides change during a presentation.","Animations: animate objects on slides.","Slide Show: present and configure the slide show.","Review: spelling, comments and review tools.","View: change how you work with the presentation."]},
+  {title:"3. The Slides pane and workspace",paragraphs:[
+   "The Slides pane normally appears on the left side of the PowerPoint window. It displays small previews of your slides.",
+   "You can select a slide from this pane to edit it. You can also rearrange slides by dragging their thumbnails into a different order.",
+   "The main workspace displays the selected slide. This is where you add text, pictures and other content."
+  ],bullets:["Select a thumbnail to open a slide.","Drag thumbnails to change slide order.","Right-click a thumbnail to access slide options.","Click the main slide area to edit its contents."]},
+  {title:"4. Speaker notes and presentation views",paragraphs:[
+   "Speaker notes allow you to write reminders or additional information for yourself. They are useful when preparing to deliver a presentation.",
+   "PowerPoint provides different views for different tasks. Normal view is commonly used for editing, while Slide Show view displays the presentation to an audience."
+  ],bullets:["Normal view: create and edit slides.","Slide Sorter: view and rearrange many slides.","Reading view: preview the presentation in a window.","Slide Show: present slides full-screen."]},
+  {title:"5. Practical interface exercise",paragraphs:[
+   "Open PowerPoint and create a blank presentation. Identify the Ribbon, Slides pane, slide workspace, Notes pane and status bar.",
+   "Add a new slide and switch between Normal view and Slide Sorter view. Notice how the workspace changes."
+  ],bullets:["Open a blank presentation.","Identify the Home and Insert tabs.","Find the Slides pane.","Add a new slide.","Open Slide Sorter view.","Return to Normal view."]}
+ ],
+ activity:"Open PowerPoint and identify at least five interface components. Add two slides and practise switching between Normal and Slide Sorter views."
+},
+{
+ title:"Creating and Managing Presentations",
+ description:"Create, save, open and organise PowerPoint presentations and slides.",
+ search:"Microsoft PowerPoint create save presentation add duplicate delete reorder slides tutorial",
+ sections:[
+  {title:"1. Creating a new presentation",paragraphs:[
+   "To create a new presentation, open PowerPoint and select Blank Presentation. This gives you a clean starting point.",
+   "You can also use a template. Templates provide ready-made slide designs that you can adapt to your topic."
+  ],bullets:["Open PowerPoint.","Select Blank Presentation.","Choose a template if you prefer a prepared design.","Begin adding your presentation content."]},
+  {title:"2. Adding and choosing slide layouts",paragraphs:[
+   "A slide layout controls the arrangement of placeholders for titles, text and other content.",
+   "The Home tab normally contains a New Slide command and a Layout option. Different layouts are useful for different types of information."
+  ],bullets:["Title Slide: introduces the presentation.","Title and Content: provides a heading and content area.","Section Header: introduces a new section.","Two Content: places two content areas side by side.","Blank: provides a clean slide without placeholders."]},
+  {title:"3. Saving a presentation",paragraphs:[
+   "Saving your presentation protects your work. Use File and Save As when saving a new presentation for the first time.",
+   "Choose a folder, enter a descriptive file name and save the file in PowerPoint Presentation format. The common file extension is .pptx."
+  ],bullets:["Use a clear file name such as Project_Overview.","Save the presentation in an accessible folder.","Use Ctrl + S to save changes.","Save regularly while working."]},
+  {title:"4. Managing slides",paragraphs:[
+   "You can add, duplicate, delete and rearrange slides as your presentation develops.",
+   "Duplicating a slide is useful when you want to reuse an existing layout. Deleting removes a slide you no longer need. Dragging thumbnails allows you to change the order."
+  ],bullets:["Add a slide using New Slide.","Duplicate a slide from its right-click menu.","Delete a slide using the Delete option.","Drag slide thumbnails to rearrange them."]},
+  {title:"5. Practical presentation exercise",paragraphs:[
+   "Create a presentation called My_First_Presentation.pptx. Add five slides using different layouts where appropriate.",
+   "Give each slide a meaningful title. Practise duplicating one slide, moving another slide and deleting an unnecessary slide."
+  ],bullets:["Create a blank presentation.","Add five slides.","Choose suitable layouts.","Rearrange the slides.","Save your presentation."]}
+ ],
+ activity:"Create and save a five-slide presentation named My_First_Presentation.pptx. Practise adding, duplicating, moving and deleting slides."
+},
+{
+ title:"Working with Text and Formatting",
+ description:"Add text to slides and use fonts, colours, alignment and text formatting to improve readability.",
+ search:"Microsoft PowerPoint add format text font size alignment bullets tutorial",
+ sections:[
+  {title:"1. Adding text to slides",paragraphs:[
+   "Text is one of the main ways of communicating information in a presentation. You can type into existing placeholders or insert a text box.",
+   "Use titles to communicate the main message of a slide. Supporting text should explain the message using short and meaningful points."
+  ],bullets:["Click a title placeholder to enter a heading.","Click a content placeholder to add supporting text.","Use Insert and Text Box to position text elsewhere.","Keep each slide focused on one main idea."]},
+  {title:"2. Formatting fonts and sizes",paragraphs:[
+   "The Home tab provides tools for changing font type, size, colour and style.",
+   "Titles should normally be larger than supporting text. Choose fonts that are easy to read and use them consistently throughout the presentation."
+  ],bullets:["Use bold formatting to emphasise important words.","Choose readable font sizes.","Avoid using too many different fonts.","Use a consistent style across slides."]},
+  {title:"3. Paragraph alignment and bullets",paragraphs:[
+   "PowerPoint allows you to align text and organise information using bullets and numbering.",
+   "Bullets are useful when presenting a list of related points. Numbering is useful when the order of steps is important."
+  ],bullets:["Use bullets for lists of related ideas.","Use numbering for steps or sequences.","Align text consistently.","Avoid overcrowding a slide with too many points."]},
+  {title:"4. Text colour and readability",paragraphs:[
+   "Text colour affects how easily the audience can read your presentation. Always use sufficient contrast between text and its background.",
+   "For example, dark text on a light background is usually easy to read. Light text can also work well on a dark background when the contrast is strong."
+  ],bullets:["Use strong text-background contrast.","Avoid very bright text colours for long passages.","Use colour to highlight important information.","Keep the design consistent."]},
+  {title:"5. Practical text-formatting exercise",paragraphs:[
+   "Open your first presentation. Add a title and supporting points to each slide.",
+   "Format the titles using a consistent font and size. Use bullets where appropriate and check that the text is readable in Slide Show view."
+  ],bullets:["Add titles to all five slides.","Use a consistent title style.","Format supporting text.","Apply bullets to a list.","Preview your slides."]}
+ ],
+ activity:"Format your five-slide presentation. Apply consistent headings, readable font sizes, appropriate colours and organised bullet points."
+},
+{
+ title:"Working with Pictures, Shapes and SmartArt",
+ description:"Use visual elements to make presentations more attractive and easier to understand.",
+ search:"Microsoft PowerPoint insert pictures shapes icons SmartArt tutorial",
+ sections:[
+  {title:"1. Why use visual elements?",paragraphs:[
+   "Visual elements help explain ideas that may be difficult to communicate using text alone. They can make a presentation more engaging and easier to understand.",
+   "Pictures, shapes, icons and diagrams should support the message of the slide rather than simply decorate it."
+  ],bullets:["Use pictures to illustrate examples.","Use shapes to highlight important information.","Use diagrams to explain processes.","Use icons to represent common ideas."]},
+  {title:"2. Inserting pictures",paragraphs:[
+   "You can add pictures through the Insert tab. Depending on your version of PowerPoint, you may be able to select pictures from your device or use available online image options.",
+   "After inserting a picture, use the selection handles to resize it. Drag from a corner to maintain its proportions."
+  ],bullets:["Select Insert.","Choose Pictures.","Select the image source.","Choose the image file.","Insert and resize the picture."]},
+  {title:"3. Using shapes and icons",paragraphs:[
+   "Shapes include rectangles, circles, arrows, lines and other graphic objects. They can be used to create simple diagrams, labels and visual highlights.",
+   "Icons provide simple visual symbols. Use them consistently and choose symbols that clearly represent the information."
+  ],bullets:["Insert a rectangle to highlight a key point.","Use arrows to show direction.","Use circles to emphasise a number.","Use icons to support short headings."]},
+  {title:"4. Introduction to SmartArt",paragraphs:[
+   "SmartArt allows you to create visual diagrams from information. It is useful for processes, lists, hierarchies and relationships.",
+   "For example, a process diagram can show the steps involved in completing a project. A hierarchy can show organisational reporting relationships."
+  ],bullets:["Lists: organise related information.","Processes: explain steps in a sequence.","Cycles: show repeating activities.","Hierarchies: display levels of responsibility.","Relationships: show connections between ideas."]},
+  {title:"5. Practical visual design exercise",paragraphs:[
+   "Choose one slide from your presentation and add a relevant picture. Add a shape to highlight an important point.",
+   "Create another slide containing a simple three-step process using shapes or SmartArt. Make sure that the visuals are clear and correctly arranged."
+  ],bullets:["Insert one relevant picture.","Add a suitable shape.","Create a simple three-step process.","Resize and align your visual elements."]}
+ ],
+ activity:"Add pictures and shapes to your presentation. Create one slide that explains a three-step process using shapes or SmartArt."
+},
+{
+ title:"Designing Slides with Themes and Layouts",
+ description:"Use themes, colours, backgrounds and alignment to create a consistent and professional presentation.",
+ search:"Microsoft PowerPoint themes design ideas background slide master alignment tutorial",
+ sections:[
+  {title:"1. Understanding PowerPoint themes",paragraphs:[
+   "A theme is a coordinated set of design choices, including colours, fonts and visual effects. Themes help maintain a consistent appearance across slides.",
+   "The Design tab provides themes that you can apply to a presentation. Choose a theme that suits your audience and subject."
+  ],bullets:["Select the Design tab.","Explore the available themes.","Choose a suitable theme.","Check how it affects your slides."]},
+  {title:"2. Choosing colours",paragraphs:[
+   "Colours help establish visual identity and guide attention. A good presentation normally uses a limited colour palette.",
+   "Choose colours that work well together and provide good contrast. Avoid using too many unrelated colours."
+  ],bullets:["Use a small set of consistent colours.","Use strong contrast for text.","Use accent colours to highlight key information.","Consider your organisation's brand colours where appropriate."]},
+  {title:"3. Slide backgrounds",paragraphs:[
+   "A slide background provides the surface behind the content. PowerPoint allows you to use solid colours, gradients, pictures and other background options.",
+   "Choose backgrounds that do not make the text difficult to read. A background should support the content, not compete with it."
+  ],bullets:["Use simple backgrounds for text-heavy slides.","Avoid distracting background images.","Maintain consistency across the presentation.","Check readability after changing a background."]},
+  {title:"4. Alignment and spacing",paragraphs:[
+   "Alignment makes a presentation look organised. Objects that line up with one another create a more professional appearance.",
+   "Use consistent spacing between headings, paragraphs, images and other objects. Avoid placing elements too close to the edges of a slide."
+  ],bullets:["Align objects using PowerPoint alignment tools.","Use consistent margins.","Keep related objects close together.","Leave enough empty space around content."]},
+  {title:"5. Practical design exercise",paragraphs:[
+   "Apply a theme to your presentation. Choose a consistent colour combination and check the appearance of each slide.",
+   "Align the titles and supporting content. Make sure that images and text do not overlap and that the slides have enough space."
+  ],bullets:["Apply a suitable theme.","Review the colour combination.","Align slide content.","Check text readability.","Preview the full presentation."]}
+ ],
+ activity:"Apply a consistent theme to your presentation. Review colours, backgrounds, alignment and spacing on every slide."
+},
+{
+ title:"Transitions, Animations and Slide Show",
+ description:"Learn how to add simple transitions and animations and how to present slides to an audience.",
+ search:"Microsoft PowerPoint transitions animations slide show presenter view tutorial",
+ sections:[
+  {title:"1. Understanding slide transitions",paragraphs:[
+   "A transition is the visual effect that occurs when moving from one slide to another during a presentation.",
+   "PowerPoint provides different transition effects. Simple transitions are usually more professional than using many different effects."
+  ],bullets:["Select a slide.","Open the Transitions tab.","Choose a transition effect.","Preview the transition.","Adjust its duration if needed."]},
+  {title:"2. Understanding animations",paragraphs:[
+   "Animations control how objects appear, move or disappear on a slide. You can animate text, pictures, shapes and other objects.",
+   "Animations can help reveal information gradually. However, too many animations can distract the audience."
+  ],bullets:["Entrance: an object appears.","Emphasis: an object receives attention.","Exit: an object disappears.","Motion paths: an object moves along a path."]},
+  {title:"3. Using animations effectively",paragraphs:[
+   "Animations should have a clear purpose. For example, you can reveal bullet points one at a time while explaining them.",
+   "Use a consistent animation style and avoid effects that make the presentation difficult to follow."
+  ],bullets:["Animate only important objects.","Use simple effects.","Check the order of animations.","Avoid unnecessary movement.","Preview before presenting."]},
+  {title:"4. Starting a slide show",paragraphs:[
+   "Slide Show view displays your presentation to an audience. You can start from the beginning or from the currently selected slide.",
+   "The F5 key commonly starts a slide show from the beginning. Shift + F5 commonly starts from the current slide."
+  ],bullets:["F5: start from the beginning.","Shift + F5: start from the current slide.","Arrow keys: move between slides.","Esc: end the slide show."]},
+  {title:"5. Preparing to present",paragraphs:[
+   "Before presenting, check your slides and practise speaking through the content. Make sure the presentation opens correctly and that any videos or other media work.",
+   "Speak clearly, maintain a suitable pace and avoid reading every word directly from the slides."
+  ],bullets:["Check the slide order.","Test transitions and animations.","Practise your presentation.","Check your equipment.","Prepare for audience questions."]}
+ ],
+ activity:"Add one simple transition and one useful animation to your presentation. Practise starting and ending the slide show."
+},
+{
+ title:"Practical Project: Creating a Professional Presentation",
+ description:"Apply your beginner skills to create a complete presentation for a realistic workplace or academic situation.",
+ search:"Microsoft PowerPoint professional presentation project beginner tutorial",
+ sections:[
+  {title:"1. Understanding the final project",paragraphs:[
+   "In this final lesson, you will create a presentation that introduces a project, business idea or topic of your choice.",
+   "You will apply the skills learned in previous lessons, including slide creation, text formatting, pictures, themes, alignment and slide show presentation."
+  ],bullets:["Choose a clear topic.","Identify your audience.","Decide what you want the audience to learn.","Organise your main points before designing slides."]},
+  {title:"2. Plan the presentation structure",paragraphs:[
+   "A well-organised presentation follows a logical structure. Start by introducing the topic, then explain the main information and finish with a conclusion.",
+   "For this project, prepare approximately seven slides. You may add or remove slides depending on the information you need to communicate."
+  ],table:[["Slide","Suggested content"],["1","Title and presentation topic"],["2","Introduction and background"],["3","Problem or opportunity"],["4","Main activities or key information"],["5","Expected results or benefits"],["6","Conclusion and recommendations"],["7","Thank you and questions"]]},
+  {title:"3. Add and format your content",paragraphs:[
+   "Create your slides using suitable layouts. Give each slide a clear title and use short supporting points.",
+   "Use readable font sizes, consistent colours and appropriate alignment. Make sure the most important information is easy to identify."
+  ],bullets:["Use clear slide titles.","Keep paragraphs short.","Use bullets for supporting points.","Check spelling and grammar.","Maintain consistent formatting."]},
+  {title:"4. Add visuals and design elements",paragraphs:[
+   "Add relevant pictures, icons, shapes or diagrams where they help explain your message.",
+   "Choose a theme and use a consistent colour palette. Make sure that visual elements are correctly positioned and do not cover important text."
+  ],bullets:["Add relevant pictures.","Use shapes to highlight key information.","Include a simple diagram where useful.","Apply a consistent theme.","Check spacing and alignment."]},
+  {title:"5. Review and present your work",paragraphs:[
+   "Review every slide before presenting. Check the content, spelling, images, alignment and slide order.",
+   "Start the slide show and practise presenting the information. Speak to the audience rather than simply reading the slides."
+  ],bullets:["Preview all slides.","Test any transitions and animations.","Practise your speaking points.","Save your final presentation.","Present your work."]},
+  {title:"6. What you have achieved",paragraphs:[
+   "You have now learned the essential beginner skills for Microsoft PowerPoint. You can create presentations, manage slides, format text, insert visual elements and deliver a slide show.",
+   "These skills provide a foundation for more advanced presentation design, data visualisation, professional layouts and advanced presentation techniques."
+  ],bullets:["Create and save presentations.","Organise and manage slides.","Format text and visual elements.","Use themes and layouts.","Apply simple transitions and animations.","Present information to an audience."]}
+ ],
+ activity:"Create a seven-slide presentation on a topic of your choice. Apply a theme, insert relevant visuals, use consistent formatting and deliver the presentation in Slide Show view."
+}
+];
+
+const questions=[
+ {q:"What is Microsoft PowerPoint mainly used for?",o:["Editing spreadsheets","Creating presentations","Managing databases","Writing computer programs"],a:1},
+ {q:"What is an individual page in a PowerPoint presentation called?",o:["Cell","Worksheet","Slide","Workbook"],a:2},
+ {q:"Which tab is commonly used to add pictures and shapes?",o:["Review","Insert","View","File"],a:1},
+ {q:"Which file extension is commonly used for PowerPoint presentations?",o:[".xlsx",".docx",".pptx",".jpg"],a:2},
+ {q:"What does a PowerPoint theme provide?",o:["A coordinated presentation design","An internet connection","A spreadsheet formula","A video recording"],a:0},
+ {q:"Which keyboard shortcut commonly starts a slide show from the beginning?",o:["Ctrl + S","F5","Ctrl + P","Alt + F4"],a:1},
+ {q:"What is a slide transition?",o:["A spelling tool","An effect between slides","A text box","A picture format"],a:1},
+ {q:"What is the purpose of speaker notes?",o:["To add reminders for the presenter","To delete slides","To change the slide size","To insert a chart"],a:0},
+ {q:"Which view is useful for rearranging many slides?",o:["Slide Sorter","Reading view","Print preview","Notes page"],a:0},
+ {q:"What is an important principle of effective slide design?",o:["Put every detail on each slide","Use as many colours as possible","Keep information clear and readable","Use different fonts on every slide"],a:2}
+];
+
+let progress=loadProgress();
+let currentLesson=0;
+let activePlayer=null;
+let activeUtterance=null;
+let paused=false;
+let progressTimer=null;
+let utteranceStart=0;
+let pausedElapsed=0;
+let currentDuration=0;
+let selectedVoice=null;
+
+function loadProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(saved&&Array.isArray(saved.completed)){
+   return {
+    completed:saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length),
+    assessmentPassed:!!saved.assessmentPassed,
+    paymentPromptDismissed:!!saved.paymentPromptDismissed
+   };
+  }
+ }catch(e){}
+ return {completed:[],assessmentPassed:false,paymentPromptDismissed:false};
+}
+function saveProgress(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+}
+function isUnlocked(index){
+ return index===0||progress.completed.includes(index-1);
+}
+function renderCourse(){
+ const list=document.getElementById("lessonList");
+ list.innerHTML="";
+ lessons.forEach((lesson,index)=>{
+  const done=progress.completed.includes(index);
+  const unlocked=isUnlocked(index);
+  const button=document.createElement("button");
+  button.className="lesson-item"+(done?" done":"");
+  button.disabled=!unlocked;
+  button.innerHTML=`
+   <span class="lesson-number">${done?"✓":String(index+1).padStart(2,"0")}</span>
+   <span class="lesson-info"><strong>${lesson.title}</strong><small>${lesson.sections.length} learning sections • Beginner</small></span>
+   <span class="lesson-state">${done?"Completed":unlocked?"Start lesson":"🔒 Locked"}</span>`;
+  button.onclick=()=>openLesson(index);
+  list.appendChild(button);
+ });
+ const count=progress.completed.length;
+ document.getElementById("progressText").textContent=`${count} of ${lessons.length} completed`;
+ document.getElementById("progressFill").style.width=(count/lessons.length*100)+"%";
+ const btn=document.getElementById("assessmentButton");
+ btn.disabled=count!==lessons.length;
+ btn.textContent=progress.assessmentPassed?"Assessment passed ✓":count===lessons.length?"Start assessment":"Assessment locked";
+}
+
+/* Select one English voice for all sections where available. */
+function chooseVoice(){
+ if(!("speechSynthesis" in window))return;
+ const voices=window.speechSynthesis.getVoices();
+ const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+ selectedVoice=english.find(v=>/Google.*English|Microsoft.*English/i.test(v.name))
+  ||english.find(v=>/English/i.test(v.name))
+  ||english[0]||null;
+}
+if("speechSynthesis" in window){
+ chooseVoice();
+ window.speechSynthesis.onvoiceschanged=chooseVoice;
+}
+
+function stopAllAudio(){
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ clearInterval(progressTimer);
+ activePlayer=null;
+ activeUtterance=null;
+ paused=false;
+ pausedElapsed=0;
+ document.querySelectorAll(".audio-player").forEach(resetPlayer);
+}
+function resetPlayer(player){
+ const play=player.querySelector(".audio-main");
+ const status=player.querySelector(".audio-status");
+ const fill=player.querySelector(".audio-progress-fill");
+ const elapsed=player.querySelector(".elapsed");
+ if(play)play.textContent="▶";
+ if(status)status.textContent="Ready to play";
+ if(fill)fill.style.width="0%";
+ if(elapsed)elapsed.textContent="0:00";
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+function audioPlayerHTML(){
+ return `
+ <div class="audio-player">
+  <div class="audio-top">
+   <div class="audio-label"><span class="sound-icon">♫</span> Listen to this section</div>
+   <span class="audio-status">Ready to play</span>
+  </div>
+  <div class="audio-controls">
+   <button class="audio-main" onclick="toggleAudio(this)" aria-label="Play or pause">▶</button>
+   <button class="audio-small" onclick="stopAudio(this)" title="Stop" aria-label="Stop">■</button>
+   <div class="audio-progress-wrap">
+    <div class="audio-progress"><div class="audio-progress-fill"></div></div>
+    <div class="audio-time"><span class="elapsed">0:00</span><span class="duration">--:--</span></div>
+   </div>
+   <select class="audio-speed" aria-label="Playback speed" onchange="changeSpeed(this)">
+    <option value="0.75">0.75×</option>
+    <option value="1" selected>1×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+    <option value="2">2×</option>
+   </select>
+  </div>
+  <div class="audio-note">Audio narration • Choose your preferred reading speed</div>
+ </div>`;
+}
+function getSectionText(player){
+ const copy=player.closest(".content-card").querySelector(".lesson-copy");
+ return copy?copy.innerText.trim():"";
+}
+function formatTime(seconds){
+ if(!Number.isFinite(seconds))return "0:00";
+ const s=Math.max(0,Math.floor(seconds));
+ return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+function estimateDuration(text,rate){
+ return Math.max(1,(text.trim().split(/\s+/).length/2.5)/rate);
+}
+function updateAudioProgress(){
+ if(!activePlayer||paused)return;
+ const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
+ const percent=Math.min(99,(elapsed/currentDuration)*100);
+ activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
+ activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
+}
+function startReading(player){
+ if(!("speechSynthesis" in window)){
+  alert("Text-to-speech is not supported by this browser. Please use Chrome, Edge or Safari.");
+  return;
+ }
+ const text=getSectionText(player);
+ if(!text)return;
+ const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.rate=rate;
+ utterance.pitch=1;
+ if(selectedVoice)utterance.voice=selectedVoice;
+
+ activePlayer=player;
+ activeUtterance=utterance;
+ paused=false;
+ pausedElapsed=0;
+ currentDuration=estimateDuration(text,rate);
+ player.querySelector(".duration").textContent=formatTime(currentDuration);
+ player.querySelector(".audio-main").textContent="Ⅱ";
+ player.querySelector(".audio-status").textContent="Preparing audio…";
+
+ utterance.onstart=()=>{
+  if(activeUtterance!==utterance)return;
+  player.querySelector(".audio-status").textContent="Reading";
+  utteranceStart=Date.now();
+  clearInterval(progressTimer);
+  progressTimer=setInterval(updateAudioProgress,200);
+ };
+ utterance.onboundary=event=>{
+  if(activeUtterance!==utterance||paused)return;
+  if(event.charIndex!==undefined){
+   const pct=Math.min(99,event.charIndex/Math.max(1,text.length)*100);
+   player.querySelector(".audio-progress-fill").style.width=pct+"%";
+  }
+ };
+ utterance.onend=()=>{
+  if(activeUtterance!==utterance)return;
+  clearInterval(progressTimer);
+  player.querySelector(".audio-main").textContent="▶";
+  player.querySelector(".audio-status").textContent="Finished";
+  player.querySelector(".audio-progress-fill").style.width="100%";
+  player.querySelector(".elapsed").textContent=player.querySelector(".duration").textContent;
+  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+ };
+ utterance.onerror=event=>{
+  if(activeUtterance!==utterance)return;
+  clearInterval(progressTimer);
+  if(event.error!=="canceled"&&event.error!=="interrupted"){
+   player.querySelector(".audio-status").textContent="Audio unavailable";
+  }
+  player.querySelector(".audio-main").textContent="▶";
+  activePlayer=null;activeUtterance=null;paused=false;
+ };
+ window.speechSynthesis.speak(utterance);
+}
+function toggleAudio(button){
+ const player=button.closest(".audio-player");
+ if(activePlayer===player&&paused){
+  window.speechSynthesis.resume();
+  paused=false;
+  utteranceStart=Date.now();
+  button.textContent="Ⅱ";
+  player.querySelector(".audio-status").textContent="Reading";
+  clearInterval(progressTimer);
+  progressTimer=setInterval(updateAudioProgress,200);
+  return;
+ }
+ if(activePlayer===player&&!paused){
+  window.speechSynthesis.pause();
+  pausedElapsed+=(Date.now()-utteranceStart)/1000;
+  paused=true;
+  clearInterval(progressTimer);
+  button.textContent="▶";
+  player.querySelector(".audio-status").textContent="Paused";
+  return;
+ }
+ stopAllAudio();
+ startReading(player);
+}
+function stopAudio(button){
+ const player=button.closest(".audio-player");
+ if(activePlayer===player){
+  window.speechSynthesis.cancel();
+  clearInterval(progressTimer);
+  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+ }
+ resetPlayer(player);
+ player.querySelector(".audio-status").textContent="Stopped";
+}
+function changeSpeed(select){
+ const player=select.closest(".audio-player");
+ if(activePlayer===player){
+  window.speechSynthesis.cancel();
+  clearInterval(progressTimer);
+  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+  resetPlayer(player);
+  startReading(player);
+ }
+}
+
+function openLesson(index){
+ if(!isUnlocked(index))return;
+ stopAllAudio();
+ currentLesson=index;
+ const lesson=lessons[index];
+ document.getElementById("courseView").style.display="none";
+ document.getElementById("assessmentView").style.display="none";
+ document.getElementById("lessonView").style.display="block";
+ document.getElementById("lessonKicker").textContent=`BEGINNER • LESSON ${String(index+1).padStart(2,"0")}`;
+ document.getElementById("lessonTitle").textContent=lesson.title;
+ document.getElementById("lessonDescription").textContent=lesson.description;
+
+ const content=document.getElementById("lessonContent");
+ content.innerHTML="";
+ lesson.sections.forEach(section=>{
+  const card=document.createElement("article");
+  card.className="content-card";
+  let html=`<div class="lesson-copy"><h3>${escapeHTML(section.title)}</h3>`;
+  (section.paragraphs||[]).forEach(p=>html+=`<p>${escapeHTML(p)}</p>`);
+  if(section.bullets)html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
+  if(section.table){
+   html+='<div class="table-wrap"><table>';
+   section.table.forEach((row,rowIndex)=>{
+    html+="<tr>"+row.map(cell=>rowIndex===0?`<th>${escapeHTML(cell)}</th>`:`<td>${escapeHTML(cell)}</td>`).join("")+"</tr>";
+   });
+   html+="</table></div>";
+  }
+  html+="</div>"+audioPlayerHTML();
+  card.innerHTML=html;
+  content.appendChild(card);
+ });
+
+ const search=lesson.search||"Microsoft PowerPoint beginner tutorial";
+ const searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(search);
+
+ if(lesson.video){
+  content.insertAdjacentHTML("beforeend",`
+   <div class="video-box">
+    <div class="video-heading">
+     <span class="video-symbol">▶</span>
+     <div><strong>Recommended video lesson</strong><small>Microsoft PowerPoint • Beginner introduction</small></div>
+    </div>
+    <p style="font-size:13px;color:#607386">Watch a related beginner tutorial to reinforce the concepts covered in this lesson.</p>
+    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">Find PowerPoint beginner videos on YouTube ↗</a>
+   </div>`);
+ }else{
+  content.insertAdjacentHTML("beforeend",`
+   <div class="video-box">
+    <div class="video-heading">
+     <span class="video-symbol">▶</span>
+     <div><strong>Related video tutorials</strong><small>Find demonstrations for this lesson on YouTube</small></div>
+    </div>
+    <p style="font-size:13px;color:#607386">Explore practical video demonstrations related to ${escapeHTML(lesson.title)}.</p>
+    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">Find related videos on YouTube ↗</a>
+   </div>`);
+ }
+
+ content.insertAdjacentHTML("beforeend",`
+  <div class="activity-box"><strong>✍ Practical activity</strong><p>${escapeHTML(lesson.activity)}</p></div>
+ `);
+
+ const completeButton=document.getElementById("completeButton");
+ completeButton.textContent=progress.completed.includes(index)
+  ?(index===lessons.length-1?"Lesson completed ✓":"Continue to next lesson →")
+  :"Complete lesson & continue →";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function completeLesson(){
+ if(!progress.completed.includes(currentLesson)){
+  progress.completed.push(currentLesson);
+  progress.completed.sort((a,b)=>a-b);
+  saveProgress();
+ }
+ stopAllAudio();
+ renderCourse();
+ if(currentLesson<lessons.length-1){
+  openLesson(currentLesson+1);
+ }else{
+  showCourse();
+  alert("Congratulations! You have completed all eight Beginner lessons. Your assessment is now available.");
+ }
+}
+function showCourse(){
+ stopAllAudio();
+ document.getElementById("lessonView").style.display="none";
+ document.getElementById("assessmentView").style.display="none";
+ document.getElementById("courseView").style.display="block";
+ renderCourse();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function openAssessment(){
+ if(progress.completed.length!==lessons.length)return;
+ stopAllAudio();
+ document.getElementById("courseView").style.display="none";
+ document.getElementById("lessonView").style.display="none";
+ document.getElementById("assessmentView").style.display="block";
+ const container=document.getElementById("questionsContainer");
+ container.innerHTML=questions.map((q,i)=>`
+  <div class="question">
+   <strong>${i+1}. ${q.q}</strong>
+   ${q.o.map((option,j)=>`
+    <label class="answer-option">
+     <input type="radio" name="q${i}" value="${j}">
+     <span>${escapeHTML(option)}</span>
+    </label>`).join("")}
+  </div>`).join("");
+ document.getElementById("assessmentResult").innerHTML="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function submitAssessment(){
+ let score=0,unanswered=0;
+ questions.forEach((q,i)=>{
+  const answer=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!answer)unanswered++;
+  else if(Number(answer.value)===q.a)score++;
+ });
+ if(unanswered){
+  alert("Please answer all 10 questions before submitting.");
+  return;
+ }
+ const passed=score>=6;
+ const result=document.getElementById("assessmentResult");
+
+ if(passed){
+  progress.assessmentPassed=true;
+  progress.paymentPromptDismissed=false;
+  saveProgress();
+  result.innerHTML=`<div class="result-box result-pass"><strong>Congratulations! You passed.</strong><br>Your score: ${score}/10 (${score*10}%). You have completed the Beginner assessment. Your next step is to unlock Intermediate and Expert access.</div>`;
+  renderCourse();
+
+  /* Automatically show the payment window after a successful assessment. */
+  setTimeout(showPayment,500);
+ }else{
+  result.innerHTML=`<div class="result-box result-fail"><strong>Keep practising.</strong><br>Your score: ${score}/10 (${score*10}%). You need at least 6 correct answers to pass. Review the lessons and try again.</div>`;
+ }
+}
+function showPayment(){
+ if(!progress.assessmentPassed)return;
+ document.getElementById("paymentMessage").style.display="none";
+ document.getElementById("paymentOverlay").classList.add("show");
+}
+function closePayment(){
+ document.getElementById("paymentOverlay").classList.remove("show");
+ progress.paymentPromptDismissed=true;
+ saveProgress();
+}
+function continueToPayment(){
+ const message=document.getElementById("paymentMessage");
+
+ if(PAYMENT_CHECKOUT_URL){
+  window.location.href=PAYMENT_CHECKOUT_URL;
+  return;
+ }
+
+ message.textContent="The payment checkout has not been connected yet. Your assessment result has been saved. Once the secure payment gateway is connected, you will be able to complete the MWK 15,000 payment here.";
+ message.style.display="block";
+}
+function goBack(){
+ if(document.getElementById("lessonView").style.display==="block"||
+    document.getElementById("assessmentView").style.display==="block"){
+  showCourse();
+ }else{
+  if(history.length>1)history.back();
+  else window.location.href="index.html";
+ }
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderCourse();
+
+/* If a learner passed previously but closed the payment window,
+   offer the payment window again when reopening the course. */
+if(progress.assessmentPassed&&!progress.paymentPromptDismissed){
+ setTimeout(showPayment,700);
+}
+</script>
+</body>
+</html>
