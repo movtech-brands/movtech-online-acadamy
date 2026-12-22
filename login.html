@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>Student Login | Movtech Online Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1769aa;
+      --light-blue: #eaf4ff;
+      --text: #172b46;
+      --muted: #718096;
+      --border: #e3eaf2;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 18px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 15%, #dceeff 0, transparent 30%),
+        radial-gradient(circle at 90% 85%, #d7eaff 0, transparent 32%),
+        #f5f8fc;
+      overflow-x: hidden;
+    }
+
+    .background-circle {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(23, 105, 170, 0.06);
+      animation: float 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .circle-one {
+      width: 260px;
+      height: 260px;
+      top: -90px;
+      right: -70px;
+    }
+
+    .circle-two {
+      width: 180px;
+      height: 180px;
+      bottom: -50px;
+      left: -40px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      min-height: 600px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(11, 31, 58, 0.12);
+      animation: appear 0.7s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-panel {
+      background: linear-gradient(145deg, #0b1f3a, #124b7c 70%, #1769aa);
+      color: white;
+      padding: 55px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-panel::before,
+    .welcome-panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      width: 350px;
+      height: 350px;
+      right: -170px;
+      bottom: -120px;
+    }
+
+    .welcome-panel::after {
+      width: 250px;
+      height: 250px;
+      right: -120px;
+      bottom: -70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      background: white;
+      border-radius: 12px;
+      padding: 5px;
+    }
+
+    .brand h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand p {
+      font-size: 10px;
+      margin-top: 5px;
+      color: #d4e8ff;
+      letter-spacing: 0.5px;
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+      margin: 65px 0;
+    }
+
+    .welcome-content .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.13);
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 11px;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+    }
+
+    .welcome-content h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .welcome-content p {
+      color: #d5e6f7;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 360px;
+    }
+
+    .welcome-footer {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      color: #c2d9ed;
+    }
+
+    .form-panel {
+      padding: 55px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .language-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 35px;
+    }
+
+    .language-btn {
+      border: 1px solid var(--border);
+      background: white;
+      padding: 8px 13px;
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .language-btn:hover {
+      background: var(--light-blue);
+      border-color: var(--blue);
+    }
+
+    .form-heading {
+      margin-bottom: 30px;
+    }
+
+    .form-heading .small-title {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .form-heading h2 {
+      font-size: 29px;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: #33445c;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 15px 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fbfcfe;
+      color: var(--text);
+      transition: 0.25s;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--blue);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(23,105,170,0.09);
+    }
+
+    .input-wrap input::placeholder {
+      color: #a2adbb;
+    }
+
+    .password-input {
+      padding-right: 70px !important;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2px 0 25px;
+      font-size: 11px;
+      gap: 10px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+    }
+
+    .remember input {
+      accent-color: var(--blue);
+    }
+
+    .forgot {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .forgot:hover,
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 16px;
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      background: linear-gradient(110deg, #0b1f3a, #1769aa);
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(23,105,170,0.2);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(23,105,170,0.3);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+      border: 1px solid #ffd5d5;
+    }
+
+    .message.success {
+      display: block;
+      background: #edfff5;
+      color: #087443;
+      border: 1px solid #c5f0d9;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 27px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .register-link a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .secure-note {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 10px;
+      color: #9aa7b6;
+    }
+
+    @media(max-width: 760px) {
+      body {
+        padding: 15px;
+      }
+
+      .login-container {
+        max-width: 470px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .welcome-panel {
+        padding: 27px 25px;
+        min-height: 235px;
+      }
+
+      .welcome-content {
+        margin: 35px 0 15px;
+      }
+
+      .welcome-content h1 {
+        font-size: 29px;
+      }
+
+      .welcome-content p {
+        font-size: 12px;
+      }
+
+      .welcome-footer {
+        display: none;
+      }
+
+      .form-panel {
+        padding: 30px 25px 40px;
+      }
+
+      .language-row {
+        margin-bottom: 25px;
+      }
+    }
+
+    @media(max-width: 360px) {
+      .form-options {
+        align-items: flex-start;
+      }
+
+      .form-heading h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-circle circle-one"></div>
+  <div class="background-circle circle-two"></div>
+
+  <main class="login-container">
+
+    <section class="welcome-panel">
+      <div class="brand">
+        <img src="images/logo.png" alt="Movtech Logo"
+             onerror="this.style.display='none'">
+        <div>
+          <h2>Movtech Academy</h2>
+          <p>INNOVATIVE SOLUTIONS, EXCEPTIONAL RESULTS.</p>
+        </div>
+      </div>
+
+      <div class="welcome-content">
+        <span class="tag" data-en="YOUR LEARNING JOURNEY STARTS HERE"
+              data-ny="ULENDO WANU WA MAPHUNZIRO WAYAMBA PANO">
+          YOUR LEARNING JOURNEY STARTS HERE
+        </span>
+
+        <h1 data-en="Learn Today.<br>Lead Tomorrow."
+            data-ny="Phunzirani Lero.<br>Tsogolani Mawa.">
+          Learn Today.<br>Lead Tomorrow.
+        </h1>
+
+        <p data-en="Access practical courses, develop valuable skills and take the next step towards your goals with Movtech Online Academy."
+           data-ny="Pezani maphunziro othandiza, kulitsani luso lanu ndipo yandikirani zolinga zanu kudzera mu Movtech Online Academy.">
+          Access practical courses, develop valuable skills and take the next step towards your goals with Movtech Online Academy.
+        </p>
+      </div>
+
+      <div class="welcome-footer">
+        © <span id="year"></span> Movtech Brands. All rights reserved.
+      </div>
+    </section>
+
+    <section class="form-panel">
+
+      <div class="language-row">
+        <button type="button" class="language-btn" id="languageBtn"
+                onclick="toggleLanguage()">CHICHEWA</button>
+      </div>
+
+      <div class="form-heading">
+        <div class="small-title" data-en="STUDENT PORTAL"
+             data-ny="MALO A OPHUNZIRA">STUDENT PORTAL</div>
+
+        <h2 data-en="Welcome back!" data-ny="Takulandiraninso!">
+          Welcome back!
+        </h2>
+
+        <p data-en="Sign in to continue your learning journey."
+           data-ny="Lowani mu akaunti yanu kuti mupitirize maphunziro anu.">
+          Sign in to continue your learning journey.
+        </p>
+      </div>
+
+      <div id="message" class="message" role="alert"></div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="email" data-en="Email Address"
+                 data-ny="Imelo yanu">Email Address</label>
+
+          <div class="input-wrap">
+            <input type="email" id="email" placeholder="Enter your email address"
+                   data-placeholder-en="Enter your email address"
+                   data-placeholder-ny="Lembani imelo yanu"
+                   autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" data-en="Password"
+                 data-ny="Mawu achinsinsi">Password</label>
+
+          <div class="input-wrap">
+            <input type="password" id="password"
+                   class="password-input"
+                   placeholder="Enter your password"
+                   data-placeholder-en="Enter your password"
+                   data-placeholder-ny="Lembani mawu achinsinsi"
+                   autocomplete="current-password" required>
+
+            <button type="button" class="toggle-password"
+                    id="togglePassword"
+                    data-en="SHOW" data-ny="ONETSANI"
+                    onclick="togglePassword()">SHOW</button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="remember" checked>
+            <span data-en="Remember me" data-ny="Ndikumbukireni">
+              Remember me
+            </span>
+          </label>
+
+          <a href="forgot-password.html" class="forgot"
+             data-en="Forgot password?" data-ny="Mwayiwala mawu achinsinsi?">
+            Forgot password?
+          </a>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn"
+                data-en="SIGN IN TO YOUR ACCOUNT"
+                data-ny="LOWANI MU AKAUNTI YANU">
+          SIGN IN TO YOUR ACCOUNT
+        </button>
+
+      </form>
+
+      <div class="register-link">
+        <span data-en="Don't have an account?"
+              data-ny="Mulibe akaunti?">Don't have an account?</span>
+        <a href="register.html" data-en="Create account"
+           data-ny="Pangani akaunti">Create account</a>
+      </div>
+
+      <div class="secure-note">
+        <span data-en="Secure student access • Movtech Online Academy"
+              data-ny="Kulowa kotetezeka • Movtech Online Academy">
+          Secure student access • Movtech Online Academy
+        </span>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    // Supabase project configuration
+    const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
+    );
+
+    let currentLanguage = "en";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === "en" ? "ny" : "en";
+
+      document.querySelectorAll("[data-en]").forEach(element => {
+        const translation = element.getAttribute("data-" + currentLanguage);
+        if (translation !== null) {
+          element.innerHTML = translation;
+        }
+      });
+
+      document.querySelectorAll("[data-placeholder-en]").forEach(element => {
+        element.placeholder = element.getAttribute(
+          "data-placeholder-" + currentLanguage
+        );
+      });
+
+      document.getElementById("languageBtn").textContent =
+        currentLanguage === "en" ? "CHICHEWA" : "ENGLISH";
+
+      const passwordButton = document.getElementById("togglePassword");
+      passwordButton.textContent =
+        document.getElementById("password").type === "password"
+          ? (currentLanguage === "en" ? "SHOW" : "ONETSANI")
+          : (currentLanguage === "en" ? "HIDE" : "BISANI");
+    }
+
+    function togglePassword() {
+      const passwordInput = document.getElementById("password");
+      const button = document.getElementById("togglePassword");
+
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+
+      button.textContent = isPassword
+        ? (currentLanguage === "en" ? "HIDE" : "BISANI")
+        : (currentLanguage === "en" ? "SHOW" : "ONETSANI");
+    }
+
+    function showMessage(message, type) {
+      const box = document.getElementById("message");
+      box.textContent = message;
+      box.className = "message " + type;
+    }
+
+    function translateError(error) {
+      const messages = {
+        "Invalid login credentials": {
+          en: "Incorrect email or password. Please check your details and try again.",
+          ny: "Imelo kapena mawu achinsinsi si zolondola. Chonde onani ndipo yesaninso."
+        },
+        "Email not confirmed": {
+          en: "Your email address still needs confirmation. Contact the academy administrator.",
+          ny: "Imelo yanu ikufunikabe kutsimikiziridwa. Lumikizanani ndi woyang'anira."
+        },
+        "Too many requests": {
+          en: "Too many attempts. Please wait a moment and try again.",
+          ny: "Mwayesa kangapo kwambiri. Dikirani pang'ono ndipo yesaninso."
+        }
+      };
+
+      const match = messages[error.message];
+
+      if (match) return match[currentLanguage];
+
+      return currentLanguage === "en"
+        ? error.message || "Unable to sign in. Please try again."
+        : "Zalephereka kulowa mu akaunti. Chonde yesaninso.";
+    }
+
+    // Redirect already signed-in users to the dashboard.
+    async function checkExistingSession() {
+      const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+      if (!error && session) {
+        window.location.replace("dashboard.html");
+      }
+    }
+
+    checkExistingSession();
+
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const loginBtn = document.getElementById("loginBtn");
+      const remember = document.getElementById("remember").checked;
+
+      const originalText = loginBtn.textContent;
+
+      loginBtn.disabled = true;
+      loginBtn.textContent =
+        currentLanguage === "en" ? "SIGNING IN..." : "MUKULOWA...";
+
+      document.getElementById("message").className = "message";
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        if (!data.session || !data.user) {
+          throw new Error("Login session could not be created.");
+        }
+
+        // The browser keeps a persistent session when Remember me is selected.
+        // If not selected, remove the session when the browser tab is closed.
+        if (!remember) {
+          sessionStorage.setItem("movtech_session_mode", "temporary");
+        } else {
+          sessionStorage.removeItem("movtech_session_mode");
+        }
+
+        showMessage(
+          currentLanguage === "en"
+            ? "Login successful! Redirecting to your dashboard..."
+            : "Mwalowa bwino! Mukupita ku dashboard yanu...",
+          "success"
+        );
+
+        setTimeout(() => {
+          window.location.replace("dashboard.html");
+        }, 900);
+
+      } catch (error) {
+        showMessage(translateError(error), "error");
+        loginBtn.disabled = false;
+        loginBtn.textContent = originalText;
+      }
+    });
+  </script>
+
+</body>
+</html>
