@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102B46">
+<title>Student Registration | Movtech Academy</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --primary:#102B46;
+  --blue:#0879C9;
+  --light:#F2F7FC;
+  --white:#FFFFFF;
+  --text:#26384A;
+  --muted:#75869A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.container{
+  width:100%;
+  max-width:460px;
+  background:white;
+  padding:38px;
+  border-radius:18px;
+  box-shadow:0 12px 45px rgba(16,43,70,.09);
+}
+.logo{
+  width:65px;height:65px;
+  background:var(--primary);
+  color:white;
+  display:flex;align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  font-size:25px;font-weight:bold;
+  margin-bottom:23px;
+}
+h1{color:var(--primary);font-size:27px;margin-bottom:9px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.6}
+.field{margin-bottom:17px}
+label{display:block;font-size:13px;font-weight:bold;color:var(--text);margin-bottom:8px}
+input{
+  width:100%;padding:14px;
+  border:1px solid #DCE5EF;
+  border-radius:9px;font-size:14px;
+  outline:none;transition:.2s;
+}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0879C918}
+button{
+  width:100%;padding:15px;
+  background:var(--primary);color:white;
+  border:none;border-radius:9px;
+  font-size:15px;font-weight:bold;
+  cursor:pointer;margin-top:8px;
+}
+button:hover{background:var(--blue)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.message{
+  display:none;padding:13px;
+  border-radius:8px;font-size:13px;
+  line-height:1.5;margin-bottom:17px;
+}
+.error{background:#FDECEC;color:#B42318}
+.success{background:#E9F8EF;color:#167344}
+.footer{text-align:center;margin-top:23px;font-size:13px;color:var(--muted)}
+a{color:var(--blue);text-decoration:none;font-weight:bold}
+.brand{text-align:center;font-size:12px;color:var(--muted);margin-top:30px}
+@media(max-width:480px){.container{padding:26px 21px}}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">M</div>
+
+  <h1>Create Account</h1>
+  <p class="subtitle">
+    Join Movtech Academy and start learning new digital skills at your own pace.
+  </p>
+
+  <div id="message" class="message"></div>
+
+  <form id="registerForm">
+
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name" required>
+    </div>
+
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email address" required>
+    </div>
+
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Create a password" minlength="8" required>
+    </div>
+
+    <div class="field">
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Confirm your password" minlength="8" required>
+    </div>
+
+    <button type="submit" id="registerBtn">Create My Account</button>
+
+  </form>
+
+  <div class="footer">
+    Already have an account? <a href="login.html">Sign In</a>
+  </div>
+
+  <div class="brand">
+    © 2026 Movtech Academy. All rights reserved.
+  </div>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("registerBtn");
+
+function showMessage(text,type){
+  message.textContent=text;
+  message.className="message "+type;
+  message.style.display="block";
+}
+
+form.addEventListener("submit",async function(e){
+
+  e.preventDefault();
+
+  const fullName=document.getElementById("fullName").value.trim();
+  const email=document.getElementById("email").value.trim().toLowerCase();
+  const phone=document.getElementById("phone").value.trim();
+  const password=document.getElementById("password").value;
+  const confirmPassword=document.getElementById("confirmPassword").value;
+
+  if(password!==confirmPassword){
+    showMessage("Passwords do not match.","error");
+    return;
+  }
+
+  if(password.length<8){
+    showMessage("Password must contain at least 8 characters.","error");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Creating Account...";
+
+  try{
+
+    const {data,error}=await db.auth.signUp({
+      email:email,
+      password:password,
+      options:{
+        data:{
+          full_name:fullName,
+          phone:phone
+        }
+      }
+    });
+
+    if(error) throw error;
+
+    if(data.user && !data.session){
+      showMessage(
+        "Registration received! Please check your email to confirm your account before signing in.",
+        "success"
+      );
+      form.reset();
+      return;
+    }
+
+    if(data.user){
+
+      const {error:profileError}=await db
+        .from("students")
+        .upsert({
+          id:data.user.id,
+          full_name:fullName,
+          email:email,
+          phone:phone || null
+        });
+
+      if(profileError) throw profileError;
+
+      showMessage("Account created successfully! Redirecting...","success");
+
+      setTimeout(()=>{
+        window.location.href="dashboard.html";
+      },1500);
+
+    }
+
+  }catch(error){
+
+    showMessage(error.message || "Registration failed. Please try again.","error");
+
+  }finally{
+
+    button.disabled=false;
+    button.textContent="Create My Account";
+
+  }
+
+});
+</script>
+
+</body>
+</html>
