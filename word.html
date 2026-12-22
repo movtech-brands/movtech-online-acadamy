@@ -124,13 +124,14 @@ td{background:white}
 .notice{padding:14px 16px;background:#F0F7FC;border:1px solid #D6EAF7;border-radius:12px;font-size:12px;color:#45627A;margin-top:18px}
 .hidden{display:none!important}
 .footer{text-align:center;color:#8A9AAA;font-size:11px;padding:20px}
-.payment-overlay{display:none;position:fixed;inset:0;background:rgba(9,25,40,.68);z-index:100;align-items:center;justify-content:center;padding:18px}
-.payment-overlay.show{display:flex}
-.payment-modal{width:100%;max-width:460px;background:#fff;border-radius:20px;padding:27px;box-shadow:0 25px 80px rgba(0,0,0,.25);animation:popIn .25s ease}
+.payment-overlay,.assessment-overlay{display:none;position:fixed;inset:0;background:rgba(9,25,40,.68);z-index:100;align-items:center;justify-content:center;padding:18px}
+.payment-overlay.show,.assessment-overlay.show{display:flex}
+.payment-modal,.assessment-modal{width:100%;max-width:460px;background:#fff;border-radius:20px;padding:27px;box-shadow:0 25px 80px rgba(0,0,0,.25);animation:popIn .25s ease}
 @keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.payment-icon{width:52px;height:52px;border-radius:15px;background:#E5F6EE;color:#16865B;display:grid;place-items:center;font-size:25px;margin-bottom:15px}
-.payment-modal h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:23px;line-height:1.3}
-.payment-modal p{font-size:13px;color:#647789;margin:10px 0}
+.payment-icon,.assessment-icon{width:52px;height:52px;border-radius:15px;background:#E5F6EE;color:#16865B;display:grid;place-items:center;font-size:25px;margin-bottom:15px}
+.assessment-icon{background:#EAF5FC;color:var(--blue)}
+.payment-modal h2,.assessment-modal h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:23px;line-height:1.3}
+.payment-modal p,.assessment-modal p{font-size:13px;color:#647789;margin:10px 0}
 .payment-price{background:#F0F7FC;border:1px solid #D6EAF7;border-radius:13px;padding:17px;margin:17px 0}
 .payment-price span{display:block;color:#61788B;font-size:11px;font-weight:700}
 .payment-price strong{display:block;color:var(--navy);font-family:Manrope,sans-serif;font-size:28px;margin-top:3px}
@@ -147,6 +148,11 @@ td{background:white}
 .access-button{margin-top:8px;min-width:220px}
 .access-status{font-size:12px;color:var(--muted);margin-top:12px}
 .access-error{background:#FFF1E9;border:1px solid #F4D4C2;color:#9A4B20;padding:12px;border-radius:10px;font-size:12px;margin-top:12px}
+.upgrade-panel{display:none;background:linear-gradient(120deg,#F0F7FC,#fff);border:1px solid #CFE5F5;border-radius:17px;padding:20px;margin-top:20px}
+.upgrade-panel.show{display:block}
+.upgrade-panel h3{font-family:Manrope,sans-serif;color:var(--navy);font-size:17px}
+.upgrade-panel p{font-size:12px;color:#647789;margin:6px 0 13px}
+.upgrade-panel .primary-btn{width:100%;max-width:330px}
 @media(max-width:650px){
  .container{margin:20px auto;padding:0 13px 40px}
  .hero{padding:25px 21px;border-radius:17px}
@@ -159,7 +165,7 @@ td{background:white}
  .audio-speed{max-width:67px}
  .topbar-inner{padding:11px 13px}
  .brand img{width:37px;height:37px}
- .payment-modal{padding:22px}
+ .payment-modal,.assessment-modal{padding:22px}
 }
 </style>
 </head>
@@ -209,6 +215,12 @@ td{background:white}
   <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
  </div>
 
+ <div class="upgrade-panel" id="upgradePanel">
+  <h3>Ready for the next level?</h3>
+  <p>You have passed the Beginner assessment. One payment of MWK 15,000 unlocks both Intermediate and Expert levels. You can return to this option whenever you're ready.</p>
+  <button class="primary-btn" onclick="showPaymentPrompt()">Unlock Intermediate & Expert – MWK 15,000 →</button>
+ </div>
+
  <h2 class="section-heading">Course levels</h2>
  <div class="level-grid">
   <div class="level-card active">
@@ -235,7 +247,7 @@ td{background:white}
   <h3 style="color:var(--navy);font-family:Manrope;font-size:17px">Beginner assessment</h3>
   <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Complete all eight lessons to access the 10-question assessment. You need at least 6 correct answers (60%) to pass.</p>
   <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
-  <div class="notice">After passing, you will be invited to pay MWK 15,000 to unlock both Intermediate and Expert levels. Payment access must be verified securely before paid lessons are opened.</div>
+  <div class="notice">After passing, you will be invited to unlock Intermediate and Expert levels for MWK 15,000. Your upgrade option will remain available if you choose to pay later.</div>
  </div>
 </div>
 </section>
@@ -260,7 +272,7 @@ td{background:white}
   <p>Answer all 10 questions. You need at least 6 correct answers to pass.</p>
  </div>
  <div class="assessment-card" id="questionsContainer"></div>
- <button class="primary-btn" style="margin-top:18px" onclick="submitAssessment()">Submit assessment</button>
+ <button class="primary-btn" id="submitAssessmentButton" style="margin-top:18px" onclick="submitAssessment()">Submit assessment</button>
  <div id="assessmentResult"></div>
  <button class="secondary-btn" style="margin-top:15px" onclick="showCourse()">← Back to course</button>
 </section>
@@ -268,6 +280,26 @@ td{background:white}
 
 <div class="footer">© <span id="year"></span> Movtech Academy • Learn. Practise. Grow.</div>
 
+<!-- ASSESSMENT INVITATION -->
+<div class="assessment-overlay" id="assessmentInviteOverlay">
+ <div class="assessment-modal">
+  <div class="assessment-icon">✓</div>
+  <h2>You've completed all 8 lessons!</h2>
+  <p>Excellent work. You have successfully completed the Microsoft Word Beginner lessons. Your next step is the final assessment.</p>
+  <div class="payment-price">
+   <span>Your next activity</span>
+   <strong style="font-size:21px">Beginner Assessment</strong>
+   <span>10 questions • Pass mark: 60%</span>
+  </div>
+  <div class="payment-actions">
+   <button class="primary-btn" onclick="startAssessmentFromInvite()">Start Assessment →</button>
+   <button class="secondary-btn" onclick="closeAssessmentInvite()">Maybe later</button>
+  </div>
+  <p class="payment-footnote">You can start your assessment later from the course page.</p>
+ </div>
+</div>
+
+<!-- PAYMENT INVITATION -->
 <div class="payment-overlay" id="paymentOverlay">
  <div class="payment-modal">
   <div class="payment-icon">✓</div>
@@ -314,6 +346,7 @@ let pausedElapsed=0;
 let currentDuration=0;
 let selectedVoice=null;
 let savingLesson=false;
+let submittingAssessment=false;
 
 /* =====================================================
    COURSE CONTENT
@@ -593,11 +626,9 @@ function setAccessPanel(title,description,note,buttonText,disabled=true,status="
  document.getElementById("accessTitle").textContent=title;
  document.getElementById("accessDescription").textContent=description;
  document.getElementById("accessNote").textContent=note;
-
  const button=document.getElementById("enrollButton");
  button.textContent=buttonText;
  button.disabled=disabled;
-
  document.getElementById("accessStatus").textContent=status;
 }
 
@@ -612,7 +643,6 @@ async function initialiseCourse(){
 
  try{
   const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
   if(authError)throw authError;
 
   if(!user){
@@ -635,9 +665,7 @@ async function initialiseCourse(){
   isEnrolled=!!enrol;
 
   if(!isEnrolled){
-   document.getElementById("enrollButton").onclick=enrollInCourse;
    document.getElementById("courseContent").classList.add("hidden");
-
    setAccessPanel(
     "Start your Microsoft Word course",
     "Enrol in the free Beginner level to access the eight lessons and final assessment.",
@@ -645,7 +673,6 @@ async function initialiseCourse(){
     "Enrol in Free Beginner Course",
     false
    );
-
    return;
   }
 
@@ -653,17 +680,10 @@ async function initialiseCourse(){
 
   document.getElementById("enrollmentPanel").classList.add("hidden");
   document.getElementById("courseContent").classList.remove("hidden");
-
   renderCourse();
-
-  if(progress.assessmentPassed){
-   document.getElementById("paymentMessage").textContent=
-    "Your Beginner assessment is already complete. You can continue to unlock both Intermediate and Expert levels.";
-  }
 
  }catch(error){
   console.error("Course initialisation error:",error);
-
   setAccessPanel(
    "We couldn't load your course",
    "Please check your internet connection and try again.",
@@ -672,7 +692,6 @@ async function initialiseCourse(){
    false,
    error.message||"A connection error occurred."
   );
-
   document.getElementById("enrollButton").onclick=initialiseCourse;
  }
 }
@@ -684,7 +703,6 @@ async function enrollInCourse(){
  }
 
  const button=document.getElementById("enrollButton");
-
  clearAccessError();
  button.disabled=true;
  button.textContent="Enrolling…";
@@ -703,10 +721,6 @@ async function enrollInCourse(){
    .single();
 
   if(error){
-   /*
-    If the enrolment already exists, retrieve it instead
-    of creating a duplicate.
-   */
    const {data:existing,error:readError}=await supabaseClient
     .from("course_enrollments")
     .select("id,course_id,course_name,access_level,payment_status")
@@ -715,29 +729,23 @@ async function enrollInCourse(){
     .maybeSingle();
 
    if(readError||!existing)throw error;
-
    enrollment=existing;
   }else{
    enrollment=data;
   }
 
   isEnrolled=true;
-
   await loadCloudProgress();
 
   document.getElementById("enrollmentPanel").classList.add("hidden");
   document.getElementById("courseContent").classList.remove("hidden");
-
   renderCourse();
-
   window.scrollTo({top:0,behavior:"smooth"});
 
  }catch(error){
   console.error("Enrolment error:",error);
-
   button.disabled=false;
   button.textContent="Try enrolment again";
-
   showAccessError(error.message||"We could not complete your enrolment. Please try again.");
  }
 }
@@ -759,14 +767,10 @@ async function loadCloudProgress(){
 
  progress={
   completed:Array.isArray(data?.completed_lessons)
-   ?data.completed_lessons.filter(n=>
-      Number.isInteger(n)&&n>=0&&n<lessons.length
-    )
+   ?data.completed_lessons.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length)
    :[],
   assessmentPassed:!!data?.assessment_passed,
-  assessmentScore:Number.isInteger(data?.assessment_score)
-   ?data.assessment_score
-   :null
+  assessmentScore:Number.isInteger(data?.assessment_score)?data.assessment_score:null
  };
 }
 
@@ -826,14 +830,10 @@ function renderCourse(){
 
  const count=progress.completed.length;
 
- document.getElementById("progressText").textContent=
-  `${count} of ${lessons.length} completed`;
-
- document.getElementById("progressFill").style.width=
-  (count/lessons.length*100)+"%";
+ document.getElementById("progressText").textContent=`${count} of ${lessons.length} completed`;
+ document.getElementById("progressFill").style.width=(count/lessons.length*100)+"%";
 
  const btn=document.getElementById("assessmentButton");
-
  btn.disabled=count!==lessons.length;
 
  btn.textContent=progress.assessmentPassed
@@ -841,6 +841,8 @@ function renderCourse(){
   :count===lessons.length
    ?"Start assessment"
    :"Assessment locked";
+
+ document.getElementById("upgradePanel").classList.toggle("show",progress.assessmentPassed);
 }
 
 /* =====================================================
@@ -849,10 +851,8 @@ function renderCourse(){
 
 function chooseVoice(){
  if(!("speechSynthesis" in window))return;
-
  const voices=window.speechSynthesis.getVoices();
  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
-
  selectedVoice=
   english.find(v=>/Google.*English|Microsoft.*English/i.test(v.name))
   ||english.find(v=>/English/i.test(v.name))
@@ -866,17 +866,12 @@ if("speechSynthesis" in window){
 }
 
 function stopAllAudio(){
- if("speechSynthesis" in window){
-  window.speechSynthesis.cancel();
- }
-
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
  clearInterval(progressTimer);
-
  activePlayer=null;
  activeUtterance=null;
  paused=false;
  pausedElapsed=0;
-
  document.querySelectorAll(".audio-player").forEach(resetPlayer);
 }
 
@@ -885,7 +880,6 @@ function resetPlayer(player){
  const status=player.querySelector(".audio-status");
  const fill=player.querySelector(".audio-progress-fill");
  const elapsed=player.querySelector(".elapsed");
-
  if(play)play.textContent="▶";
  if(status)status.textContent="Ready to play";
  if(fill)fill.style.width="0%";
@@ -899,9 +893,7 @@ function getSectionText(player){
 
 function formatTime(seconds){
  if(!Number.isFinite(seconds))return "0:00";
-
  const s=Math.max(0,Math.floor(seconds));
-
  return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 }
 
@@ -911,10 +903,8 @@ function estimateDuration(text,rate){
 
 function updateAudioProgress(){
  if(!activePlayer||paused)return;
-
  const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
  const percent=Math.min(99,(elapsed/currentDuration)*100);
-
  activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
  activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
 }
@@ -959,17 +949,14 @@ function startReading(player){
 
  const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
  const utterance=new SpeechSynthesisUtterance(text);
-
  utterance.rate=rate;
  utterance.pitch=1;
-
  if(selectedVoice)utterance.voice=selectedVoice;
 
  activePlayer=player;
  activeUtterance=utterance;
  paused=false;
  pausedElapsed=0;
-
  currentDuration=estimateDuration(text,rate);
 
  player.querySelector(".duration").textContent=formatTime(currentDuration);
@@ -978,37 +965,27 @@ function startReading(player){
 
  utterance.onstart=()=>{
   if(activeUtterance!==utterance)return;
-
   player.querySelector(".audio-status").textContent="Reading";
-
   utteranceStart=Date.now();
-
   clearInterval(progressTimer);
   progressTimer=setInterval(updateAudioProgress,200);
  };
 
  utterance.onboundary=event=>{
   if(activeUtterance!==utterance||paused)return;
-
   if(event.charIndex!==undefined){
    const pct=Math.min(99,event.charIndex/Math.max(1,text.length)*100);
-
    player.querySelector(".audio-progress-fill").style.width=pct+"%";
   }
  };
 
  utterance.onend=()=>{
   if(activeUtterance!==utterance)return;
-
   clearInterval(progressTimer);
-
   player.querySelector(".audio-main").textContent="▶";
   player.querySelector(".audio-status").textContent="Finished";
   player.querySelector(".audio-progress-fill").style.width="100%";
-
-  player.querySelector(".elapsed").textContent=
-   player.querySelector(".duration").textContent;
-
+  player.querySelector(".elapsed").textContent=player.querySelector(".duration").textContent;
   activePlayer=null;
   activeUtterance=null;
   paused=false;
@@ -1017,15 +994,11 @@ function startReading(player){
 
  utterance.onerror=event=>{
   if(activeUtterance!==utterance)return;
-
   clearInterval(progressTimer);
-
   if(event.error!=="canceled"&&event.error!=="interrupted"){
    player.querySelector(".audio-status").textContent="Audio unavailable";
   }
-
   player.querySelector(".audio-main").textContent="▶";
-
   activePlayer=null;
   activeUtterance=null;
   paused=false;
@@ -1039,30 +1012,22 @@ function toggleAudio(button){
 
  if(activePlayer===player&&paused){
   window.speechSynthesis.resume();
-
   paused=false;
   utteranceStart=Date.now();
-
   button.textContent="Ⅱ";
   player.querySelector(".audio-status").textContent="Reading";
-
   clearInterval(progressTimer);
   progressTimer=setInterval(updateAudioProgress,200);
-
   return;
  }
 
  if(activePlayer===player&&!paused){
   window.speechSynthesis.pause();
-
   pausedElapsed+=(Date.now()-utteranceStart)/1000;
   paused=true;
-
   clearInterval(progressTimer);
-
   button.textContent="▶";
   player.querySelector(".audio-status").textContent="Paused";
-
   return;
  }
 
@@ -1072,35 +1037,27 @@ function toggleAudio(button){
 
 function stopAudio(button){
  const player=button.closest(".audio-player");
-
  if(activePlayer===player){
   window.speechSynthesis.cancel();
-
   clearInterval(progressTimer);
-
   activePlayer=null;
   activeUtterance=null;
   paused=false;
   pausedElapsed=0;
  }
-
  resetPlayer(player);
  player.querySelector(".audio-status").textContent="Stopped";
 }
 
 function changeSpeed(select){
  const player=select.closest(".audio-player");
-
  if(activePlayer===player){
   window.speechSynthesis.cancel();
-
   clearInterval(progressTimer);
-
   activePlayer=null;
   activeUtterance=null;
   paused=false;
   pausedElapsed=0;
-
   resetPlayer(player);
   startReading(player);
  }
@@ -1112,11 +1069,7 @@ function changeSpeed(select){
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[char]));
 }
 
@@ -1124,7 +1077,6 @@ function openLesson(index){
  if(!isEnrolled||!isUnlocked(index))return;
 
  stopAllAudio();
-
  currentLesson=index;
 
  const lesson=lessons[index];
@@ -1153,27 +1105,20 @@ function openLesson(index){
   });
 
   if(section.bullets){
-   html+="<ul>"+section.bullets.map(b=>
-    `<li>${escapeHTML(b)}</li>`
-   ).join("")+"</ul>";
+   html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
   }
 
   if(section.table){
    html+='<div class="table-wrap"><table>';
-
    section.table.forEach((row,rowIndex)=>{
     html+="<tr>"+row.map(cell=>
-     rowIndex===0
-      ?`<th>${escapeHTML(cell)}</th>`
-      :`<td>${escapeHTML(cell)}</td>`
+     rowIndex===0?`<th>${escapeHTML(cell)}</th>`:`<td>${escapeHTML(cell)}</td>`
     ).join("")+"</tr>";
    });
-
    html+="</table></div>";
   }
 
   html+="</div>"+audioPlayerHTML(sectionIndex);
-
   card.innerHTML=html;
   content.appendChild(card);
  });
@@ -1183,42 +1128,26 @@ function openLesson(index){
    <div class="video-box">
     <div class="video-heading">
      <span class="video-symbol">▶</span>
-     <div>
-      <strong>Recommended video lesson</strong>
-      <small>Microsoft Word beginner tutorial</small>
-     </div>
+     <div><strong>Recommended video lesson</strong><small>Microsoft Word beginner tutorial</small></div>
     </div>
     <div class="video-frame">
      <iframe src="https://www.youtube-nocookie.com/embed/?rel=0"
-      title="Microsoft Word beginner tutorial"
-      loading="lazy"
+      title="Microsoft Word beginner tutorial" loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen></iframe>
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <a class="video-search" href="https://www.youtube.com/results?search_query=Microsoft+Word+beginner+tutorial+introduction" target="_blank" rel="noopener">
-     Find beginner videos on YouTube ↗
-    </a>
+    <a class="video-search" href="https://www.youtube.com/results?search_query=Microsoft+Word+beginner+tutorial+introduction" target="_blank" rel="noopener">Find beginner videos on YouTube ↗</a>
    </div>`);
  }else if(lesson.search){
-
   const searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(lesson.search);
-
   content.insertAdjacentHTML("beforeend",`
    <div class="video-box">
     <div class="video-heading">
      <span class="video-symbol">▶</span>
-     <div>
-      <strong>Related video tutorials</strong>
-      <small>Find demonstrations for this lesson on YouTube</small>
-     </div>
+     <div><strong>Related video tutorials</strong><small>Find demonstrations for this lesson on YouTube</small></div>
     </div>
-    <p style="font-size:13px;color:#607386">
-     Explore practical video demonstrations related to ${escapeHTML(lesson.title)}.
-    </p>
-    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">
-     Find related videos on YouTube ↗
-    </a>
+    <p style="font-size:13px;color:#607386">Explore practical video demonstrations related to ${escapeHTML(lesson.title)}.</p>
+    <a class="video-search" href="${searchUrl}" target="_blank" rel="noopener">Find related videos on YouTube ↗</a>
    </div>`);
  }
 
@@ -1226,23 +1155,15 @@ function openLesson(index){
   <div class="activity-box">
    <strong>✍ Practical activity</strong>
    <p>${escapeHTML(lesson.activity)}</p>
-  </div>
- `);
+  </div>`);
 
  const completeButton=document.getElementById("completeButton");
 
  completeButton.textContent=progress.completed.includes(index)
-  ?(index===lessons.length-1
-    ?"Lesson completed ✓"
-    :"Continue to next lesson →")
+  ?(index===lessons.length-1?"Lesson completed ✓":"Continue to next lesson →")
   :"Complete lesson & continue →";
 
- /*
-  IMPORTANT FIX:
-  Always re-enable the lesson button when a lesson opens.
-  Previously, completeLesson() disabled this button before
-  saving progress, but the next lesson inherited that state.
- */
+ /* Always restore the button when opening a lesson. */
  completeButton.disabled=false;
  savingLesson=false;
 
@@ -1250,14 +1171,13 @@ function openLesson(index){
 }
 
 /* =====================================================
-   COMPLETE LESSON AND SAVE PROGRESS
+   COMPLETE LESSON AND AUTOMATIC ASSESSMENT INVITATION
 ===================================================== */
 
 async function completeLesson(){
  const button=document.getElementById("completeButton");
 
- if(savingLesson)return;
- if(!isEnrolled)return;
+ if(savingLesson||!isEnrolled)return;
 
  savingLesson=true;
  button.disabled=true;
@@ -1271,22 +1191,23 @@ async function completeLesson(){
    progress.completed.sort((a,b)=>a-b);
   }
 
+  /* Save progress before moving forward. */
   await saveProgress();
 
   stopAllAudio();
   renderCourse();
 
   if(currentLesson<lessons.length-1){
-   /*
-    openLesson() resets the button to enabled.
-   */
    openLesson(currentLesson+1);
   }else{
+   savingLesson=false;
    showCourse();
 
-   alert(
-    "Congratulations! You have completed all eight Beginner lessons. Your assessment is now available."
-   );
+   /*
+    The assessment invitation appears only after
+    the eighth lesson has been successfully saved.
+   */
+   setTimeout(showAssessmentInvite,350);
   }
 
  }catch(error){
@@ -1313,7 +1234,6 @@ async function completeLesson(){
 
 function showCourse(){
  stopAllAudio();
-
  savingLesson=false;
 
  document.getElementById("lessonView").style.display="none";
@@ -1321,8 +1241,26 @@ function showCourse(){
  document.getElementById("courseView").style.display="block";
 
  renderCourse();
-
  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =====================================================
+   ASSESSMENT INVITATION
+===================================================== */
+
+function showAssessmentInvite(){
+ if(progress.completed.length!==lessons.length||progress.assessmentPassed)return;
+ document.getElementById("assessmentInviteOverlay").classList.add("show");
+}
+
+function closeAssessmentInvite(){
+ document.getElementById("assessmentInviteOverlay").classList.remove("show");
+ showCourse();
+}
+
+function startAssessmentFromInvite(){
+ document.getElementById("assessmentInviteOverlay").classList.remove("show");
+ openAssessment();
 }
 
 /* =====================================================
@@ -1353,22 +1291,22 @@ function openAssessment(){
  `).join("");
 
  document.getElementById("assessmentResult").innerHTML="";
+ document.getElementById("submitAssessmentButton").disabled=false;
+ document.getElementById("submitAssessmentButton").textContent="Submit assessment";
 
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function submitAssessment(){
+ if(submittingAssessment)return;
+
  let score=0;
  let unanswered=0;
 
  questions.forEach((q,i)=>{
   const answer=document.querySelector(`input[name="q${i}"]:checked`);
-
-  if(!answer){
-   unanswered++;
-  }else if(Number(answer.value)===q.a){
-   score++;
-  }
+  if(!answer)unanswered++;
+  else if(Number(answer.value)===q.a)score++;
  });
 
  if(unanswered){
@@ -1376,23 +1314,24 @@ async function submitAssessment(){
   return;
  }
 
+ submittingAssessment=true;
+
  const passed=score>=6;
  const result=document.getElementById("assessmentResult");
+ const submitButton=document.getElementById("submitAssessmentButton");
 
- const submitButton=document.querySelector(
-  '#assessmentView button[onclick="submitAssessment()"]'
- );
+ submitButton.disabled=true;
+ submitButton.textContent="Saving result…";
 
- if(submitButton){
-  submitButton.disabled=true;
-  submitButton.textContent="Saving result…";
- }
-
- const previousProgress={...progress};
+ const previousProgress={
+  completed:[...progress.completed],
+  assessmentPassed:progress.assessmentPassed,
+  assessmentScore:progress.assessmentScore
+ };
 
  /*
-  Preserve an already passed assessment.
-  A later unsuccessful attempt should not remove a previous pass.
+  Never remove an earlier successful assessment result.
+  A later failed attempt cannot cancel a previous pass.
  */
  progress.assessmentPassed=previousProgress.assessmentPassed||passed;
 
@@ -1411,12 +1350,15 @@ async function submitAssessment(){
      <strong>Congratulations! You passed.</strong><br>
      Your score: ${score}/10 (${score*10}%).
      Your Beginner assessment result has been saved to your student account.
-     Your next step is to unlock Intermediate and Expert access.
+     You can now proceed to unlock Intermediate and Expert access.
     </div>`;
 
    renderCourse();
 
-   setTimeout(showPaymentPrompt,650);
+   /*
+    Automatically show the payment prompt after a pass.
+   */
+   setTimeout(showPaymentPrompt,800);
 
   }else{
    result.innerHTML=`
@@ -1431,7 +1373,6 @@ async function submitAssessment(){
 
  }catch(error){
   progress=previousProgress;
-
   console.error("Assessment save error:",error);
 
   result.innerHTML=`
@@ -1442,10 +1383,9 @@ async function submitAssessment(){
    </div>`;
 
  }finally{
-  if(submitButton){
-   submitButton.disabled=false;
-   submitButton.textContent="Submit assessment";
-  }
+  submittingAssessment=false;
+  submitButton.disabled=false;
+  submitButton.textContent="Submit assessment";
  }
 }
 
@@ -1454,11 +1394,18 @@ async function submitAssessment(){
 ===================================================== */
 
 function showPaymentPrompt(){
+ if(!progress.assessmentPassed)return;
+
  document.getElementById("paymentOverlay").classList.add("show");
 }
 
 function closePayment(){
  document.getElementById("paymentOverlay").classList.remove("show");
+
+ /*
+  The upgradePanel remains visible on the course page.
+  A student can reopen the payment prompt whenever ready.
+ */
 }
 
 function beginPayment(){
@@ -1466,18 +1413,17 @@ function beginPayment(){
   alert(
    "The PayChangu checkout connection has not been configured yet. The payment prompt is ready, but the secure payment backend must be connected before students can pay and unlock the next levels."
   );
-
   return;
  }
 
  /*
   The backend must create a PayChangu checkout session
-  and verify the payment using server-side verification
+  and verify payment through server-side verification
   or a payment webhook.
 
-  Never unlock paid levels using a frontend-only success message.
+  Do not unlock paid levels using a frontend-only
+  success message or a redirect alone.
  */
-
  window.location.href=PAYMENT_CHECKOUT_URL;
 }
 
@@ -1492,11 +1438,8 @@ function goBack(){
  ){
   showCourse();
  }else{
-  if(history.length>1){
-   history.back();
-  }else{
-   window.location.href="index.html";
-  }
+  if(history.length>1)history.back();
+  else window.location.href="index.html";
  }
 }
 
@@ -1505,7 +1448,6 @@ function goBack(){
 ===================================================== */
 
 document.getElementById("year").textContent=new Date().getFullYear();
-
 initialiseCourse();
 </script>
 </body>
