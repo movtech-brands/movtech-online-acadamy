@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102B46">
 <title>Microsoft Publisher | Movtech Academy</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -126,26 +126,152 @@ td{background:white}
 .hidden{display:none!important}
 .footer{text-align:center;color:#8A9AAA;font-size:11px;padding:20px}
 
-/* Post-assessment payment window */
-.payment-overlay{position:fixed;inset:0;background:rgba(8,24,40,.68);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+/* Persistent upgrade panel */
+.upgrade-panel{
+ background:linear-gradient(120deg,#102B46,#075C99);
+ color:#fff;
+ border-radius:18px;
+ padding:25px;
+ margin-top:18px;
+ box-shadow:0 12px 30px rgba(16,43,70,.12);
+ animation:upgradeIn .4s ease;
+}
+@keyframes upgradeIn{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.upgrade-kicker{
+ color:#B9E2FF;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+.upgrade-panel h3{
+ font-family:Manrope,sans-serif;
+ font-size:21px;
+ margin:7px 0;
+}
+.upgrade-panel p{
+ color:#D9EAF7;
+ font-size:13px;
+}
+.upgrade-price{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:17px 0;
+}
+.upgrade-price strong{
+ font-family:Manrope,sans-serif;
+ font-size:26px;
+}
+.upgrade-price span{
+ font-size:11px;
+ color:#D9EAF7;
+}
+.upgrade-panel .payment-primary{background:#fff;color:var(--navy)}
+.upgrade-panel .payment-primary:hover{background:#EAF5FC}
+.upgrade-note{
+ font-size:10px;
+ color:#D9EAF7;
+ text-align:center;
+ margin-top:11px;
+}
+
+/* Assessment and payment windows */
+.payment-overlay{
+ position:fixed;inset:0;
+ background:rgba(8,24,40,.68);
+ z-index:1000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ backdrop-filter:blur(5px);
+}
 .payment-overlay.show{display:flex}
-.payment-modal{background:#fff;width:100%;max-width:455px;border-radius:22px;padding:29px;box-shadow:0 25px 80px rgba(0,0,0,.25);position:relative;animation:modalIn .25s ease}
-@keyframes modalIn{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.payment-icon{width:57px;height:57px;border-radius:17px;background:#E8F7EF;color:#16865B;display:grid;place-items:center;font-size:27px;margin-bottom:17px}
-.payment-modal h2{font-family:Manrope,sans-serif;color:var(--navy);font-size:23px;line-height:1.3}
+.payment-modal{
+ background:#fff;
+ width:100%;
+ max-width:455px;
+ border-radius:22px;
+ padding:29px;
+ box-shadow:0 25px 80px rgba(0,0,0,.25);
+ position:relative;
+ animation:modalIn .25s ease;
+}
+@keyframes modalIn{
+ from{opacity:0;transform:translateY(15px) scale(.98)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.payment-icon{
+ width:57px;height:57px;
+ border-radius:17px;
+ background:#E8F7EF;
+ color:#16865B;
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ margin-bottom:17px;
+}
+.payment-modal h2{
+ font-family:Manrope,sans-serif;
+ color:var(--navy);
+ font-size:23px;
+ line-height:1.3;
+}
 .payment-modal>p{font-size:13px;color:#617386;margin-top:9px}
-.payment-price{background:#F2F8FC;border:1px solid #DDECF6;border-radius:14px;padding:17px;margin:20px 0}
+.payment-price{
+ background:#F2F8FC;
+ border:1px solid #DDECF6;
+ border-radius:14px;
+ padding:17px;
+ margin:20px 0;
+}
 .payment-price small{display:block;color:#718096;font-size:11px;font-weight:700}
-.payment-price strong{display:block;color:var(--navy);font-family:Manrope,sans-serif;font-size:29px;margin-top:3px}
+.payment-price strong{
+ display:block;color:var(--navy);
+ font-family:Manrope,sans-serif;
+ font-size:29px;margin-top:3px;
+}
 .payment-price span{font-size:11px;color:#617386}
 .payment-benefits{list-style:none;margin:15px 0 20px}
-.payment-benefits li{font-size:13px;color:#46596B;margin:9px 0;display:flex;gap:9px}
+.payment-benefits li{
+ font-size:13px;color:#46596B;
+ margin:9px 0;display:flex;gap:9px;
+}
 .payment-benefits li span{color:#16865B;font-weight:900}
-.payment-primary{width:100%;border:0;background:var(--blue);color:#fff;padding:14px;border-radius:11px;font-weight:800;font-size:13px}
+.payment-primary{
+ width:100%;border:0;
+ background:var(--blue);color:#fff;
+ padding:14px;border-radius:11px;
+ font-weight:800;font-size:13px;
+}
 .payment-primary:hover{background:var(--blueDark)}
-.payment-later{width:100%;border:0;background:#F0F4F7;color:var(--navy);padding:12px;border-radius:11px;font-weight:700;font-size:12px;margin-top:9px}
-.payment-footnote{font-size:10px!important;color:#8795A2!important;text-align:center;margin-top:13px!important}
-.payment-message{display:none;background:#FFF7E8;border:1px solid #F1DCA8;color:#775719;border-radius:10px;padding:12px;font-size:12px;margin-top:12px}
+.payment-later{
+ width:100%;border:0;
+ background:#F0F4F7;color:var(--navy);
+ padding:12px;border-radius:11px;
+ font-weight:700;font-size:12px;margin-top:9px;
+}
+.payment-footnote{
+ font-size:10px!important;
+ color:#8795A2!important;
+ text-align:center;
+ margin-top:13px!important;
+}
+.payment-message{
+ display:none;
+ background:#FFF7E8;
+ border:1px solid #F1DCA8;
+ color:#775719;
+ border-radius:10px;
+ padding:12px;
+ font-size:12px;
+ margin-top:12px;
+}
 @media(max-width:650px){
  .container{margin:20px auto;padding:0 13px 40px}
  .hero{padding:25px 21px;border-radius:17px}
@@ -159,6 +285,7 @@ td{background:white}
  .topbar-inner{padding:11px 13px}
  .brand img{width:37px;height:37px}
  .payment-modal{padding:23px}
+ .upgrade-panel{padding:21px}
 }
 </style>
 </head>
@@ -226,6 +353,19 @@ td{background:white}
   <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
   <div class="notice">Passing the assessment completes the Beginner level. You will then be offered the one-time MWK 15,000 course payment to unlock both Intermediate and Expert levels.</div>
  </div>
+
+ <!-- Persistent upgrade panel appears after passing -->
+ <div class="upgrade-panel hidden" id="upgradePanel">
+  <div class="upgrade-kicker">YOUR NEXT STEP</div>
+  <h3>Ready for Intermediate and Expert?</h3>
+  <p>Your Beginner assessment is complete. Unlock both higher levels with one payment.</p>
+  <div class="upgrade-price">
+   <strong>MWK 15,000</strong>
+   <span>One-time payment for both levels</span>
+  </div>
+  <button class="payment-primary" onclick="showPayment()">Unlock Intermediate &amp; Expert →</button>
+  <div class="upgrade-note">You can return here whenever you are ready.</div>
+ </div>
 </section>
 
 <section class="lesson-view" id="lessonView">
@@ -237,7 +377,7 @@ td{background:white}
  <div id="lessonContent"></div>
  <div class="lesson-actions">
   <button class="secondary-btn" onclick="showCourse()">← All lessons</button>
-  <button class="primary-btn" id="completeButton" onclick="completeLesson()">Complete lesson & continue →</button>
+  <button class="primary-btn" id="completeButton" onclick="completeLesson()">Complete lesson &amp; continue →</button>
  </div>
 </section>
 
@@ -254,7 +394,18 @@ td{background:white}
 </section>
 </main>
 
-<!-- This window appears automatically after a successful assessment. -->
+<!-- Assessment completion prompt -->
+<div class="payment-overlay" id="assessmentPromptOverlay" role="dialog" aria-modal="true" aria-labelledby="assessmentPromptTitle">
+ <div class="payment-modal">
+  <div class="payment-icon">✓</div>
+  <h2 id="assessmentPromptTitle">Beginner lessons completed!</h2>
+  <p>You have completed all eight Beginner lessons. You are now ready for your final assessment.</p>
+  <button class="payment-primary" style="margin-top:20px" onclick="startAssessmentFromPrompt()">Start assessment →</button>
+  <button class="payment-later" onclick="closeAssessmentPrompt()">Maybe later</button>
+ </div>
+</div>
+
+<!-- Payment window -->
 <div class="payment-overlay" id="paymentOverlay" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="payment-modal">
   <div class="payment-icon">✓</div>
@@ -287,10 +438,9 @@ td{background:white}
 const STORAGE_KEY="movtech_publisher_beginner_progress_v1";
 
 /*
-  PAYMENT SETUP:
-  Keep this empty until the secure payment checkout is connected.
-  Later, replace it with the checkout URL supplied by your backend.
-  Do not use a frontend-only success action to unlock paid lessons.
+ PAYMENT SETUP:
+ Keep this empty until secure checkout is connected.
+ Do not use a frontend-only success action to unlock paid lessons.
 */
 const PAYMENT_CHECKOUT_URL="";
 
@@ -589,42 +739,84 @@ function loadProgress(){
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
   if(saved&&Array.isArray(saved.completed)){
    return {
-    completed:saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length),
+    completed:[...new Set(saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length))],
     assessmentPassed:!!saved.assessmentPassed,
-    paymentPromptDismissed:!!saved.paymentPromptDismissed
+    assessmentScore:Number.isFinite(saved.assessmentScore)?saved.assessmentScore:null
    };
   }
  }catch(e){}
- return {completed:[],assessmentPassed:false,paymentPromptDismissed:false};
+ return {completed:[],assessmentPassed:false,assessmentScore:null};
 }
+
 function saveProgress(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+ }catch(e){
+  console.error("Could not save course progress:",e);
+ }
 }
+
 function isUnlocked(index){
  return index===0||progress.completed.includes(index-1);
 }
+
+function renderUpgradePanel(){
+ const panel=document.getElementById("upgradePanel");
+ if(panel){
+  panel.classList.toggle("hidden",!progress.assessmentPassed);
+ }
+}
+
 function renderCourse(){
  const list=document.getElementById("lessonList");
  list.innerHTML="";
+
  lessons.forEach((lesson,index)=>{
   const done=progress.completed.includes(index);
   const unlocked=isUnlocked(index);
   const button=document.createElement("button");
+
   button.className="lesson-item"+(done?" done":"");
   button.disabled=!unlocked;
+
   button.innerHTML=`
    <span class="lesson-number">${done?"✓":String(index+1).padStart(2,"0")}</span>
    <span class="lesson-info"><strong>${lesson.title}</strong><small>${lesson.sections.length} learning sections • Beginner</small></span>
    <span class="lesson-state">${done?"Completed":unlocked?"Start lesson":"🔒 Locked"}</span>`;
+
   button.onclick=()=>openLesson(index);
   list.appendChild(button);
  });
+
  const count=progress.completed.length;
  document.getElementById("progressText").textContent=`${count} of ${lessons.length} completed`;
  document.getElementById("progressFill").style.width=(count/lessons.length*100)+"%";
+
  const btn=document.getElementById("assessmentButton");
- btn.disabled=count!==lessons.length;
- btn.textContent=progress.assessmentPassed?"Assessment passed ✓":count===lessons.length?"Start assessment":"Assessment locked";
+ btn.disabled=count!==lessons.length||progress.assessmentPassed;
+
+ btn.textContent=progress.assessmentPassed
+  ?"Assessment passed ✓"
+  :count===lessons.length
+   ?"Start assessment"
+   :"Assessment locked";
+
+ renderUpgradePanel();
+}
+
+function showAssessmentPrompt(){
+ if(progress.completed.length===lessons.length&&!progress.assessmentPassed){
+  document.getElementById("assessmentPromptOverlay").classList.add("show");
+ }
+}
+
+function closeAssessmentPrompt(){
+ document.getElementById("assessmentPromptOverlay").classList.remove("show");
+}
+
+function startAssessmentFromPrompt(){
+ closeAssessmentPrompt();
+ openAssessment();
 }
 
 /* Select one English voice for all sections where available. */
@@ -636,6 +828,7 @@ function chooseVoice(){
   ||english.find(v=>/English/i.test(v.name))
   ||english[0]||null;
 }
+
 if("speechSynthesis" in window){
  chooseVoice();
  window.speechSynthesis.onvoiceschanged=chooseVoice;
@@ -650,6 +843,7 @@ function stopAllAudio(){
  pausedElapsed=0;
  document.querySelectorAll(".audio-player").forEach(resetPlayer);
 }
+
 function resetPlayer(player){
  const play=player.querySelector(".audio-main");
  const status=player.querySelector(".audio-status");
@@ -660,11 +854,13 @@ function resetPlayer(player){
  if(fill)fill.style.width="0%";
  if(elapsed)elapsed.textContent="0:00";
 }
+
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,char=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[char]));
 }
+
 function audioPlayerHTML(){
  return `
  <div class="audio-player">
@@ -690,18 +886,22 @@ function audioPlayerHTML(){
   <div class="audio-note">Audio narration • Choose your preferred reading speed</div>
  </div>`;
 }
+
 function getSectionText(player){
  const copy=player.closest(".content-card").querySelector(".lesson-copy");
  return copy?copy.innerText.trim():"";
 }
+
 function formatTime(seconds){
  if(!Number.isFinite(seconds))return "0:00";
  const s=Math.max(0,Math.floor(seconds));
  return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 }
+
 function estimateDuration(text,rate){
  return Math.max(1,(text.trim().split(/\s+/).length/2.5)/rate);
 }
+
 function updateAudioProgress(){
  if(!activePlayer||paused)return;
  const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
@@ -709,13 +909,16 @@ function updateAudioProgress(){
  activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
  activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
 }
+
 function startReading(player){
  if(!("speechSynthesis" in window)){
   alert("Text-to-speech is not supported by this browser. Please use Chrome, Edge or Safari.");
   return;
  }
+
  const text=getSectionText(player);
  if(!text)return;
+
  const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.rate=rate;
@@ -727,6 +930,7 @@ function startReading(player){
  paused=false;
  pausedElapsed=0;
  currentDuration=estimateDuration(text,rate);
+
  player.querySelector(".duration").textContent=formatTime(currentDuration);
  player.querySelector(".audio-main").textContent="Ⅱ";
  player.querySelector(".audio-status").textContent="Preparing audio…";
@@ -738,6 +942,7 @@ function startReading(player){
   clearInterval(progressTimer);
   progressTimer=setInterval(updateAudioProgress,200);
  };
+
  utterance.onboundary=event=>{
   if(activeUtterance!==utterance||paused)return;
   if(event.charIndex!==undefined){
@@ -745,6 +950,7 @@ function startReading(player){
    player.querySelector(".audio-progress-fill").style.width=pct+"%";
   }
  };
+
  utterance.onend=()=>{
   if(activeUtterance!==utterance)return;
   clearInterval(progressTimer);
@@ -752,8 +958,12 @@ function startReading(player){
   player.querySelector(".audio-status").textContent="Finished";
   player.querySelector(".audio-progress-fill").style.width="100%";
   player.querySelector(".elapsed").textContent=player.querySelector(".duration").textContent;
-  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+  pausedElapsed=0;
  };
+
  utterance.onerror=event=>{
   if(activeUtterance!==utterance)return;
   clearInterval(progressTimer);
@@ -761,12 +971,17 @@ function startReading(player){
    player.querySelector(".audio-status").textContent="Audio unavailable";
   }
   player.querySelector(".audio-main").textContent="▶";
-  activePlayer=null;activeUtterance=null;paused=false;
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
  };
+
  window.speechSynthesis.speak(utterance);
 }
+
 function toggleAudio(button){
  const player=button.closest(".audio-player");
+
  if(activePlayer===player&&paused){
   window.speechSynthesis.resume();
   paused=false;
@@ -777,6 +992,7 @@ function toggleAudio(button){
   progressTimer=setInterval(updateAudioProgress,200);
   return;
  }
+
  if(activePlayer===player&&!paused){
   window.speechSynthesis.pause();
   pausedElapsed+=(Date.now()-utteranceStart)/1000;
@@ -786,25 +1002,37 @@ function toggleAudio(button){
   player.querySelector(".audio-status").textContent="Paused";
   return;
  }
+
  stopAllAudio();
  startReading(player);
 }
+
 function stopAudio(button){
  const player=button.closest(".audio-player");
+
  if(activePlayer===player){
   window.speechSynthesis.cancel();
   clearInterval(progressTimer);
-  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+  pausedElapsed=0;
  }
+
  resetPlayer(player);
  player.querySelector(".audio-status").textContent="Stopped";
 }
+
 function changeSpeed(select){
  const player=select.closest(".audio-player");
+
  if(activePlayer===player){
   window.speechSynthesis.cancel();
   clearInterval(progressTimer);
-  activePlayer=null;activeUtterance=null;paused=false;pausedElapsed=0;
+  activePlayer=null;
+  activeUtterance=null;
+  paused=false;
+  pausedElapsed=0;
   resetPlayer(player);
   startReading(player);
  }
@@ -812,24 +1040,35 @@ function changeSpeed(select){
 
 function openLesson(index){
  if(!isUnlocked(index))return;
+
  stopAllAudio();
  currentLesson=index;
+
  const lesson=lessons[index];
+
  document.getElementById("courseView").style.display="none";
  document.getElementById("assessmentView").style.display="none";
  document.getElementById("lessonView").style.display="block";
+
  document.getElementById("lessonKicker").textContent=`BEGINNER • LESSON ${String(index+1).padStart(2,"0")}`;
  document.getElementById("lessonTitle").textContent=lesson.title;
  document.getElementById("lessonDescription").textContent=lesson.description;
 
  const content=document.getElementById("lessonContent");
  content.innerHTML="";
+
  lesson.sections.forEach(section=>{
   const card=document.createElement("article");
   card.className="content-card";
+
   let html=`<div class="lesson-copy"><h3>${escapeHTML(section.title)}</h3>`;
+
   (section.paragraphs||[]).forEach(p=>html+=`<p>${escapeHTML(p)}</p>`);
-  if(section.bullets)html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
+
+  if(section.bullets){
+   html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
+  }
+
   if(section.table){
    html+='<div class="table-wrap"><table>';
    section.table.forEach((row,rowIndex)=>{
@@ -837,6 +1076,7 @@ function openLesson(index){
    });
    html+="</table></div>";
   }
+
   html+="</div>"+audioPlayerHTML();
   card.innerHTML=html;
   content.appendChild(card);
@@ -875,38 +1115,50 @@ function openLesson(index){
  completeButton.textContent=progress.completed.includes(index)
   ?(index===lessons.length-1?"Lesson completed ✓":"Continue to next lesson →")
   :"Complete lesson & continue →";
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function completeLesson(){
  if(!progress.completed.includes(currentLesson)){
   progress.completed.push(currentLesson);
   progress.completed.sort((a,b)=>a-b);
   saveProgress();
  }
+
  stopAllAudio();
  renderCourse();
+
  if(currentLesson<lessons.length-1){
   openLesson(currentLesson+1);
  }else{
   showCourse();
-  alert("Congratulations! You have completed all eight Beginner lessons. Your assessment is now available.");
+  setTimeout(showAssessmentPrompt,250);
  }
 }
+
 function showCourse(){
  stopAllAudio();
+
  document.getElementById("lessonView").style.display="none";
  document.getElementById("assessmentView").style.display="none";
  document.getElementById("courseView").style.display="block";
+
  renderCourse();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function openAssessment(){
- if(progress.completed.length!==lessons.length)return;
+ if(progress.completed.length!==lessons.length||progress.assessmentPassed)return;
+
  stopAllAudio();
+
  document.getElementById("courseView").style.display="none";
  document.getElementById("lessonView").style.display="none";
  document.getElementById("assessmentView").style.display="block";
+
  const container=document.getElementById("questionsContainer");
+
  container.innerHTML=questions.map((q,i)=>`
   <div class="question">
    <strong>${i+1}. ${q.q}</strong>
@@ -916,46 +1168,68 @@ function openAssessment(){
      <span>${escapeHTML(option)}</span>
     </label>`).join("")}
   </div>`).join("");
+
  document.getElementById("assessmentResult").innerHTML="";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function submitAssessment(){
- let score=0,unanswered=0;
+ if(progress.assessmentPassed)return;
+
+ let score=0;
+ let unanswered=0;
+
  questions.forEach((q,i)=>{
   const answer=document.querySelector(`input[name="q${i}"]:checked`);
   if(!answer)unanswered++;
   else if(Number(answer.value)===q.a)score++;
  });
+
  if(unanswered){
   alert("Please answer all 10 questions before submitting.");
   return;
  }
+
  const passed=score>=6;
  const result=document.getElementById("assessmentResult");
 
  if(passed){
   progress.assessmentPassed=true;
-  progress.paymentPromptDismissed=false;
+  progress.assessmentScore=score;
   saveProgress();
-  result.innerHTML=`<div class="result-box result-pass"><strong>Congratulations! You passed.</strong><br>Your score: ${score}/10 (${score*10}%). You have completed the Beginner assessment. Your next step is to unlock Intermediate and Expert access.</div>`;
-  renderCourse();
 
-  /* Automatically show the payment window after a successful assessment. */
+  result.innerHTML=`
+   <div class="result-box result-pass">
+    <strong>Congratulations! You passed.</strong><br>
+    Your score: ${score}/10 (${score*10}%). You have completed the Beginner assessment. Your next step is to unlock Intermediate and Expert access.
+   </div>`;
+
+  renderCourse();
+  showCourse();
+
+  /* Display the payment window after the upgrade panel is rendered. */
   setTimeout(showPayment,500);
+
  }else{
-  result.innerHTML=`<div class="result-box result-fail"><strong>Keep practising.</strong><br>Your score: ${score}/10 (${score*10}%). You need at least 6 correct answers to pass. Review the lessons and try again.</div>`;
+  result.innerHTML=`
+   <div class="result-box result-fail">
+    <strong>Keep practising.</strong><br>
+    Your score: ${score}/10 (${score*10}%). You need at least 6 correct answers to pass. Review the lessons and try again.
+   </div>`;
  }
 }
+
 function showPayment(){
  if(!progress.assessmentPassed)return;
+
  document.getElementById("paymentMessage").style.display="none";
  document.getElementById("paymentOverlay").classList.add("show");
 }
+
 function closePayment(){
  document.getElementById("paymentOverlay").classList.remove("show");
- progress.paymentPromptDismissed=true;
- saveProgress();
 }
+
 function continueToPayment(){
  const message=document.getElementById("paymentMessage");
 
@@ -964,9 +1238,10 @@ function continueToPayment(){
   return;
  }
 
- message.textContent="The payment checkout has not been connected yet. Your assessment result has been saved. Once the secure payment gateway is connected, you will be able to complete the MWK 15,000 payment here.";
+ message.textContent="Online payment is not available yet. The PayChangu checkout and secure server-side payment verification are still being configured. Your Beginner assessment and progress are saved. You can return here later.";
  message.style.display="block";
 }
+
 function goBack(){
  if(document.getElementById("lessonView").style.display==="block"||
     document.getElementById("assessmentView").style.display==="block"){
@@ -976,14 +1251,11 @@ function goBack(){
   else window.location.href="index.html";
  }
 }
-document.getElementById("year").textContent=new Date().getFullYear();
-renderCourse();
 
-/* If a learner passed previously but closed the payment window,
-   offer the payment window again when reopening the course. */
-if(progress.assessmentPassed&&!progress.paymentPromptDismissed){
- setTimeout(showPayment,700);
-}
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* Restore course progress and the upgrade panel without reopening payment. */
+renderCourse();
 </script>
 </body>
 </html>
