@@ -11,8 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-        onerror="window.supabaseLibraryFailed=true"></script>
+<!-- Supabase is loaded asynchronously by JavaScript below. -->
 
 <style>
 :root {
@@ -415,23 +414,91 @@ function showLoadingError(title, message) {
 
 function withTimeout(promise, milliseconds, message) {
   let timer;
+
   const timeout = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new Error(message)), milliseconds);
   });
 
-  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+  return Promise.race([promise, timeout])
+    .finally(() => clearTimeout(timer));
 }
 
-// Safety mechanism: the loading screen can never remain indefinitely.
+// ==========================================
+// ASYNCHRONOUS SUPABASE LIBRARY LOADER
+// ==========================================
+
+async function loadSupabaseLibrary() {
+
+  // Library is already available.
+  if (window.supabase && window.supabase.createClient) {
+    return true;
+  }
+
+  return new Promise((resolve, reject) => {
+
+    const script = document.createElement("script");
+
+    script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    script.async = true;
+
+    let finished = false;
+
+    const timeout = setTimeout(() => {
+      if (finished) return;
+
+      finished = true;
+      script.remove();
+
+      reject(new Error(
+        "Supabase library loading timed out. Please check your internet connection and try again."
+      ));
+    }, 10000);
+
+    script.onload = () => {
+      if (finished) return;
+
+      finished = true;
+      clearTimeout(timeout);
+
+      if (window.supabase && window.supabase.createClient) {
+        resolve(true);
+      } else {
+        reject(new Error(
+          "Supabase was downloaded but could not initialise."
+        ));
+      }
+    };
+
+    script.onerror = () => {
+      if (finished) return;
+
+      finished = true;
+      clearTimeout(timeout);
+
+      reject(new Error(
+        "Unable to download the Supabase library. Check your internet connection or try again later."
+      ));
+    };
+
+    document.head.appendChild(script);
+  });
+}
+
+// ==========================================
+// LOADING WATCHDOG
+// ==========================================
+
+// This runs independently of the Supabase request.
 const loadingWatchdog = setTimeout(() => {
   const screen = document.getElementById("loadingScreen");
+
   if (screen && screen.style.display !== "none") {
     showLoadingError(
       "Connection Taking Too Long",
-      "The dashboard is taking longer than expected to connect. Check your internet connection, then try again or return to the login page."
+      "The dashboard is taking longer than expected to connect. Please check your internet connection and try again. If the problem continues, return to the login page."
     );
   }
-}, 12000);
+}, 25000);
 
 // ==========================================
 // COURSE CATALOGUE
@@ -485,7 +552,6 @@ const courses = [
 function courseCard(course) {
   const coming = course.status === "coming";
 
-  // Coming Soon courses are deliberately not clickable.
   if (coming) {
     return `
       <div class="course-card coming-card">
@@ -676,7 +742,6 @@ async function loadStudentProfile(user) {
       displayProfile(user, studentProfile);
     }
   } catch (error) {
-    // Profile loading must never block the dashboard.
     console.warn("Profile loading issue:", error.message);
   }
 }
@@ -686,21 +751,32 @@ async function loadStudentProfile(user) {
 // ==========================================
 
 async function initialise() {
+
   if (!navigator.onLine) {
+    clearTimeout(loadingWatchdog);
+
     showLoadingError(
       "No Internet Connection",
       "Please connect your device to the internet and try again."
     );
+
     return;
   }
 
   try {
+
+    // Wait for Supabase to load without blocking page parsing.
+    await withTimeout(
+      loadSupabaseLibrary(),
+      11000,
+      "Supabase library loading timed out."
+    );
+
     if (!window.supabase || !window.supabase.createClient) {
-      throw new Error(
-        "The Supabase library could not load. Please check your internet connection or browser settings."
-      );
+      throw new Error("Supabase library is unavailable.");
     }
 
+    // Create the Supabase client.
     if (!db) {
       db = window.supabase.createClient(
         SUPABASE_URL,
@@ -728,26 +804,29 @@ async function initialise() {
 
     // No active session: return to login.
     if (!session) {
+      clearTimeout(loadingWatchdog);
       window.location.replace("login.html");
       return;
     }
 
     currentUser = session.user;
 
-    // Display available authentication information immediately.
+    // Display authentication information immediately.
     displayProfile(currentUser, null);
 
-    // Render course catalogue and reveal dashboard immediately.
+    // Render courses and reveal the dashboard.
     renderCourses();
     hideLoading();
     clearTimeout(loadingWatchdog);
 
-    // Fetch the full student profile without delaying the dashboard.
+    // Load the full student profile in the background.
     loadStudentProfile(currentUser);
 
+    // Listen for authentication changes.
     registerAuthListener();
 
   } catch (error) {
+
     console.error("Dashboard initialisation error:", error);
 
     clearTimeout(loadingWatchdog);
@@ -770,6 +849,7 @@ function registerAuthListener() {
   authListenerRegistered = true;
 
   db.auth.onAuthStateChange((event, session) => {
+
     if (event === "SIGNED_OUT") {
       window.location.replace("login.html");
     }
@@ -777,6 +857,7 @@ function registerAuthListener() {
     if (event === "TOKEN_REFRESHED" && session?.user) {
       currentUser = session.user;
     }
+
   });
 }
 
@@ -785,12 +866,14 @@ function registerAuthListener() {
 // ==========================================
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
+
   if (!db) {
     window.location.replace("login.html");
     return;
   }
 
   try {
+
     const result = await withTimeout(
       db.auth.signOut(),
       8000,
@@ -802,8 +885,10 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     window.location.replace("login.html");
 
   } catch (error) {
+
     console.error("Logout error:", error);
     showToast("Unable to sign out. Please try again.");
+
   }
 });
 
@@ -833,6 +918,7 @@ const translations = {
 };
 
 function toggleLanguage() {
+
   currentLanguage = currentLanguage === "en" ? "ny" : "en";
 
   document.querySelectorAll("[data-en][data-ny]").forEach(el => {
@@ -868,27 +954,66 @@ window.addEventListener("online", () => {
 });
 
 // ==========================================
+// GLOBAL ERROR HANDLING
+// ==========================================
+
+window.addEventListener("error", function(event) {
+
+  console.error("Page error:", event.message);
+
+  // Only replace the loading screen if the dashboard
+  // has not yet finished initialising.
+  const screen = document.getElementById("loadingScreen");
+
+  if (screen && screen.style.display !== "none") {
+    clearTimeout(loadingWatchdog);
+
+    showLoadingError(
+      "Dashboard Error",
+      "Something prevented the dashboard from starting. Please reload the page. If the problem continues, check the browser console."
+    );
+  }
+
+});
+
+window.addEventListener("unhandledrejection", function(event) {
+
+  console.error("Unhandled promise rejection:", event.reason);
+
+});
+
+// ==========================================
 // START APPLICATION
 // ==========================================
 
 function startApplication() {
+
   if (appStarted) return;
+
   appStarted = true;
 
-  // Course cards do not depend on Supabase.
+  // Display course cards immediately.
   renderCourses();
 
   // Start authentication after the page is ready.
   initialise();
+
 }
 
-// The script is at the bottom of the page, but this
-// also protects against changes in how the page loads.
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", startApplication, {once:true});
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    startApplication,
+    {once:true}
+  );
+
 } else {
+
   startApplication();
+
 }
+
 </script>
 
 </body>
