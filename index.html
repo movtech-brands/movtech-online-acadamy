@@ -1535,5 +1535,84 @@ if (document.readyState === "loading") {
 }
 </script>
 
+<!-- FLOATING WHATSAPP LIVE CHAT -->
+<a
+  href="https://wa.me/26590479004?text=Hello%20Movtech%20Online%20Academy!%20I%20need%20some%20assistance."
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with Movtech Online Academy on WhatsApp"
+>
+  <span class="whatsapp-tooltip">Need help? Chat with us!</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16 .5A15.3 15.3 0 0 0 2.8 23.6L.7 31.3l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28a12.7 12.7 0 0 1-6.5-1.8l-.5-.3-4.7 1.2 1.2-4.6-.3-.5A12.7 12.7 0 1 1 16 28.5zm7-9.5c-.4-.2-2.2-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-1.9-1.2-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7l-1.2-2.8c-.3-.7-.7-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.3 6.8 6 .9.4 1.7.7 2.3.8 1 .3 1.9.2 2.6.1.8-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
+  </svg>
+</a>
+
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 62px;
+  height: 62px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  box-shadow: 0 5px 20px rgba(0,0,0,.25);
+  text-decoration: none;
+  transition: .3s ease;
+  animation: whatsappPulse 2s infinite;
+}
+
+.whatsapp-float svg {
+  width: 35px;
+  height: 35px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background: #1ebe5d;
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  right: 75px;
+  background: #102B46;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes whatsappPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
+  70% { box-shadow: 0 0 0 13px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+@media(max-width:600px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    bottom: 18px;
+    right: 18px;
+  }
+}
+</style>
+
 </body>
 </html>
