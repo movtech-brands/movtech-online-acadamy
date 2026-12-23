@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102B46">
-<title>Student Login | Movtech Online Academy</title>
+<title>Login | Movtech Online Academy</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,8 +77,8 @@ body {
 }
 
 @keyframes float {
-    0%,100% { transform:translateY(0); }
-    50% { transform:translateY(-25px); }
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-25px);}
 }
 
 .login-wrapper {
@@ -105,7 +105,7 @@ body {
     }
 }
 
-/* LEFT PANEL */
+/* WELCOME PANEL */
 
 .welcome-panel {
     background:linear-gradient(145deg,#102B46,#164D78 65%,#1677C8);
@@ -223,7 +223,7 @@ body {
     margin-top:35px;
 }
 
-/* RIGHT PANEL */
+/* LOGIN FORM */
 
 .form-panel {
     padding:55px 55px 40px;
@@ -526,12 +526,11 @@ body {
 
 <div class="login-wrapper">
 
-    <!-- WELCOME PANEL -->
-
     <section class="welcome-panel">
 
         <div class="brand">
-            <img src="images/logo.png" alt="Movtech Academy Logo"
+            <img src="images/logo.png"
+                 alt="Movtech Academy Logo"
                  onerror="this.style.display='none'">
 
             <h2>Movtech Online Academy</h2>
@@ -539,7 +538,8 @@ body {
         </div>
 
         <div class="welcome-content">
-            <h1 data-en="Welcome Back!" data-ny="Takulandilaninso!">
+            <h1 data-en="Welcome Back!"
+                data-ny="Takulandilaninso!">
                 Welcome Back!
             </h1>
 
@@ -552,6 +552,7 @@ body {
         </div>
 
         <div class="features">
+
             <div class="feature">
                 <span class="feature-icon">📚</span>
                 <span data-en="Access your learning materials"
@@ -575,6 +576,7 @@ body {
                     Build skills for your future
                 </span>
             </div>
+
         </div>
 
         <div class="panel-footer">
@@ -583,21 +585,23 @@ body {
 
     </section>
 
-    <!-- LOGIN FORM -->
 
     <section class="form-panel">
 
         <div class="top-actions">
-            <button class="language-btn" id="languageBtn" type="button">
+            <button class="language-btn"
+                    id="languageBtn"
+                    type="button">
                 Chichewa
             </button>
         </div>
 
         <div class="form-heading">
+
             <div class="small-label"
-                 data-en="STUDENT PORTAL"
-                 data-ny="MALO A OPHUNZIRA">
-                STUDENT PORTAL
+                 data-en="ACADEMY PORTAL"
+                 data-ny="MALO A AKAUNTI">
+                ACADEMY PORTAL
             </div>
 
             <h2 data-en="Sign In"
@@ -606,17 +610,19 @@ body {
             </h2>
 
             <p
-                data-en="Enter your account details to continue learning."
-                data-ny="Lowetsani zambiri za akaunti yanu kuti mupitirize kuphunzira.">
-                Enter your account details to continue learning.
+                data-en="Enter your account details to continue."
+                data-ny="Lowetsani zambiri za akaunti yanu kuti mupitirize.">
+                Enter your account details to continue.
             </p>
+
         </div>
 
-        <div id="message" class="message"></div>
+        <div id="message" class="message" role="alert"></div>
 
         <form id="loginForm">
 
             <div class="form-group">
+
                 <label for="email"
                        data-en="Email Address"
                        data-ny="Imelo">
@@ -631,9 +637,11 @@ body {
                         autocomplete="username"
                         required>
                 </div>
+
             </div>
 
             <div class="form-group">
+
                 <label for="password"
                        data-en="Password"
                        data-ny="Mawu Achinsinsi">
@@ -641,6 +649,7 @@ body {
                 </label>
 
                 <div class="input-wrapper">
+
                     <input
                         type="password"
                         id="password"
@@ -657,20 +666,27 @@ body {
                         data-ny="Onetsani">
                         Show
                     </button>
+
                 </div>
+
             </div>
 
             <div class="form-options">
 
                 <label class="remember">
+
                     <input type="checkbox" id="rememberEmail">
+
                     <span data-en="Remember email"
                           data-ny="Kumbukirani imelo">
                         Remember email
                     </span>
+
                 </label>
 
-                <a href="#" class="forgot-link" id="forgotPassword"
+                <a href="#"
+                   class="forgot-link"
+                   id="forgotPassword"
                    data-en="Forgot password?"
                    data-ny="Mwayiwala mawu achinsinsi?">
                     Forgot password?
@@ -678,7 +694,9 @@ body {
 
             </div>
 
-            <button type="submit" class="login-btn" id="loginBtn"
+            <button type="submit"
+                    class="login-btn"
+                    id="loginBtn"
                     data-en="Sign In to Your Account"
                     data-ny="Lowani mu Akaunti Yanu">
                 Sign In to Your Account
@@ -687,6 +705,7 @@ body {
         </form>
 
         <div class="register-text">
+
             <span data-en="Don't have an account?"
                   data-ny="Mulibe akaunti?">
                 Don't have an account?
@@ -697,29 +716,37 @@ body {
                data-ny="Lembetsani apa">
                 Register here
             </a>
+
         </div>
 
         <div class="bottom-note">
-            Secure Student Access · Movtech Online Academy
+            Secure Academy Access · Movtech Online Academy
         </div>
 
     </section>
 
 </div>
 
+
 <script>
-/* SUPABASE CONFIGURATION */
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
 
 const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
 
 const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
 
 
-/* LANGUAGE SWITCHING */
+/* =========================================
+   LANGUAGE SWITCHING
+========================================= */
 
 let currentLanguage = "en";
 
@@ -752,10 +779,6 @@ function translatePage() {
         ? "Enter your password"
         : "Lowetsani mawu anu achinsinsi";
 
-    document.getElementById("togglePassword").textContent =
-        document.getElementById("password").type === "password"
-        ? (currentLanguage === "en" ? "Show" : "Onetsani")
-        : (currentLanguage === "en" ? "Hide" : "Bisani");
 }
 
 languageBtn.addEventListener("click", () => {
@@ -767,9 +790,12 @@ languageBtn.addEventListener("click", () => {
 });
 
 
-/* SHOW / HIDE PASSWORD */
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
 
 const passwordInput = document.getElementById("password");
+
 const togglePassword = document.getElementById("togglePassword");
 
 togglePassword.addEventListener("click", () => {
@@ -785,7 +811,9 @@ togglePassword.addEventListener("click", () => {
 });
 
 
-/* MESSAGE DISPLAY */
+/* =========================================
+   MESSAGE DISPLAY
+========================================= */
 
 const messageBox = document.getElementById("message");
 
@@ -806,9 +834,12 @@ function clearMessage() {
 }
 
 
-/* REMEMBER EMAIL */
+/* =========================================
+   REMEMBER EMAIL
+========================================= */
 
 const emailInput = document.getElementById("email");
+
 const rememberCheckbox = document.getElementById("rememberEmail");
 
 try {
@@ -824,13 +855,99 @@ try {
     }
 
 } catch (error) {
-    console.warn("Email preference storage is unavailable.");
+
+    console.warn("Email preference storage unavailable.");
+
 }
 
 
-/* LOGIN */
+/* =========================================
+   RESTORE EXISTING SESSION
+========================================= */
+
+async function checkExistingSession() {
+
+    try {
+
+        const { data: { session }, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (session) {
+
+            await redirectUser(session.user);
+
+        }
+
+    } catch (error) {
+
+        console.error("Session verification error:", error);
+
+    }
+
+}
+
+
+/* =========================================
+   ROLE-BASED REDIRECTION
+========================================= */
+
+async function redirectUser(user) {
+
+    const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("id, full_name, email, role")
+        .eq("id", user.id)
+        .single();
+
+    if (error || !profile) {
+
+        console.error("Profile verification failed:", error);
+
+        await supabaseClient.auth.signOut();
+
+        throw new Error(
+            "Your account profile could not be verified. Please contact support."
+        );
+
+    }
+
+    const role = String(profile.role || "")
+        .trim()
+        .toLowerCase();
+
+    if (role === "admin") {
+
+        window.location.replace("admin-dashboard.html");
+
+        return;
+
+    }
+
+    if (role === "student") {
+
+        window.location.replace("dashboard.html");
+
+        return;
+
+    }
+
+    await supabaseClient.auth.signOut();
+
+    throw new Error(
+        "Your account does not have an authorised role. Please contact support."
+    );
+
+}
+
+
+/* =========================================
+   LOGIN
+========================================= */
 
 const loginForm = document.getElementById("loginForm");
+
 const loginBtn = document.getElementById("loginBtn");
 
 loginForm.addEventListener("submit", async (event) => {
@@ -870,12 +987,14 @@ loginForm.addEventListener("submit", async (event) => {
                 password
             });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         if (!data.session || !data.user) {
-            throw new Error("Login session could not be created.");
+
+            throw new Error(
+                "Login session could not be created."
+            );
+
         }
 
         /* SAVE OR CLEAR REMEMBERED EMAIL */
@@ -896,21 +1015,21 @@ loginForm.addEventListener("submit", async (event) => {
             }
 
         } catch (error) {
+
             console.warn("Email preference could not be saved.");
+
         }
 
         showMessage(
             currentLanguage === "en"
-                ? "Login successful! Opening your dashboard..."
-                : "Mwalowa bwino! Mukutsegula dashboard yanu...",
+                ? "Login successful! Verifying your account..."
+                : "Mwalowa bwino! Tikutsimikizira akaunti yanu...",
             "success"
         );
 
-        setTimeout(() => {
+        /* VERIFY ROLE AND REDIRECT */
 
-            window.location.replace("index.html");
-
-        }, 800);
+        await redirectUser(data.user);
 
     } catch (error) {
 
@@ -936,11 +1055,29 @@ loginForm.addEventListener("submit", async (event) => {
                 ? "This account still requires email confirmation. Please contact support."
                 : "Akauntiyi ikufunabe kutsimikizira imelo. Chonde funsani thandizo.";
 
+        } else if (
+            error.message &&
+            error.message.toLowerCase().includes("profile")
+        ) {
+
+            errorMessage = currentLanguage === "en"
+                ? "We could not verify your account profile. Please contact support."
+                : "Talephera kutsimikizira akaunti yanu. Chonde funsani thandizo.";
+
+        } else if (
+            error.message &&
+            error.message.toLowerCase().includes("authorised role")
+        ) {
+
+            errorMessage = currentLanguage === "en"
+                ? "Your account does not have an authorised role. Please contact support."
+                : "Akaunti yanu ilibe chilolezo chovomerezeka. Chonde funsani thandizo.";
+
         } else {
 
             errorMessage = currentLanguage === "en"
-                ? "Unable to sign in right now. Please check your internet connection and try again."
-                : "Talephera kukulowetsani. Chonde onani intaneti yanu ndikuyesanso.";
+                ? (error.message || "Unable to sign in. Please try again.")
+                : "Talephera kukulowetsani. Chonde yesaninso.";
 
         }
 
@@ -951,14 +1088,16 @@ loginForm.addEventListener("submit", async (event) => {
         loginBtn.textContent =
             currentLanguage === "en"
                 ? "Sign In to Your Account"
-                : "Sign In to Your Account";
+                : "Lowani mu Akaunti Yanu";
 
     }
 
 });
 
 
-/* FORGOT PASSWORD */
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
 
 document.getElementById("forgotPassword").addEventListener(
     "click",
@@ -984,28 +1123,31 @@ document.getElementById("forgotPassword").addEventListener(
 
         }
 
-        const originalText = document.getElementById("forgotPassword").textContent;
+        const forgotLink = document.getElementById("forgotPassword");
 
-        document.getElementById("forgotPassword").textContent =
-            currentLanguage === "en" ? "Sending..." : "Sending...";
+        const originalText = forgotLink.textContent;
+
+        forgotLink.textContent = "Sending...";
+
+        forgotLink.style.pointerEvents = "none";
 
         try {
 
-            const { error } = await supabaseClient.auth.resetPasswordForEmail(
-                email,
-                {
-                    redirectTo: window.location.origin + "/reset-password.html"
-                }
-            );
+            const { error } =
+                await supabaseClient.auth.resetPasswordForEmail(
+                    email,
+                    {
+                        redirectTo:
+                            window.location.origin + "/reset-password.html"
+                    }
+                );
 
-            if (error) {
-                throw error;
-            }
+            if (error) throw error;
 
             showMessage(
                 currentLanguage === "en"
                     ? "If an account exists for this email, a password reset link will be sent. Please check your inbox."
-                    : "If an account exists for this email, a password reset link will be sent. Please check your inbox.",
+                    : "Ngati akaunti ilipo pa imeloyi, mudzalandira ulalo wokonzera mawu achinsinsi. Chonde onani imelo yanu.",
                 "success"
             );
 
@@ -1021,12 +1163,21 @@ document.getElementById("forgotPassword").addEventListener(
 
         } finally {
 
-            document.getElementById("forgotPassword").textContent = originalText;
+            forgotLink.textContent = originalText;
+
+            forgotLink.style.pointerEvents = "auto";
 
         }
 
     }
 );
+
+
+/* =========================================
+   INITIALISE LOGIN PAGE
+========================================= */
+
+checkExistingSession();
 
 </script>
 
