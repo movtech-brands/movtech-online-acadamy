@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,6 +58,7 @@ button{cursor:pointer}
     flex-direction:column;
     z-index:100;
     transition:.3s;
+    overflow-y:auto;
 }
 
 .brand{
@@ -77,60 +77,37 @@ button{cursor:pointer}
     object-fit:contain;
 }
 
-.brand-name{
-    font-size:14px;
-    font-weight:800;
-    line-height:1.5;
-}
-
-.brand-name span{
-    display:block;
-    font-size:10px;
-    font-weight:400;
-    color:#AFC7DD;
-}
+.brand-name{font-size:14px;font-weight:800;line-height:1.5}
+.brand-name span{display:block;font-size:10px;font-weight:400;color:#AFC7DD}
 
 .nav-label{
-    padding:28px 22px 12px;
+    padding:25px 22px 12px;
     color:#91ABC2;
     font-size:9px;
     font-weight:800;
     letter-spacing:1.5px;
 }
 
-.nav-menu{
-    padding:0 13px;
-    display:grid;
-    gap:6px;
-}
+.nav-menu{padding:0 13px;display:grid;gap:5px}
 
 .nav-item{
     display:flex;
     align-items:center;
     gap:13px;
-    padding:13px 14px;
+    padding:12px 14px;
     border:0;
     border-radius:9px;
     color:#BBD0E2;
     background:transparent;
     text-align:left;
-    font-size:12px;
+    font-size:11px;
     font-weight:600;
     transition:.2s;
     width:100%;
 }
 
-.nav-item:hover{
-    background:rgba(255,255,255,.08);
-    color:white;
-}
-
-.nav-item.active{
-    background:var(--blue);
-    color:white;
-    box-shadow:0 5px 15px rgba(0,0,0,.12);
-}
-
+.nav-item:hover{background:rgba(255,255,255,.08);color:white}
+.nav-item.active{background:var(--blue);color:white}
 .nav-icon{width:19px;text-align:center;font-size:17px}
 
 .sidebar-bottom{
@@ -139,13 +116,7 @@ button{cursor:pointer}
     border-top:1px solid rgba(255,255,255,.1);
 }
 
-.admin-mini{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:16px;
-}
-
+.admin-mini{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .avatar{
     width:36px;height:36px;
     background:#267BB5;
@@ -158,21 +129,9 @@ button{cursor:pointer}
     font-weight:800;
     flex-shrink:0;
 }
-
 .admin-mini-info{min-width:0}
-
-.admin-mini-info strong{
-    display:block;
-    font-size:11px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-}
-
-.admin-mini-info span{
-    font-size:9px;
-    color:#AFC7DD;
-}
+.admin-mini-info strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-mini-info span{font-size:9px;color:#AFC7DD}
 
 .logout-btn{
     width:100%;
@@ -183,9 +142,7 @@ button{cursor:pointer}
     border-radius:8px;
     font-size:11px;
     font-weight:700;
-    transition:.2s;
 }
-
 .logout-btn:hover{background:rgba(255,255,255,.12)}
 
 /* MAIN */
@@ -205,27 +162,10 @@ button{cursor:pointer}
 }
 
 .top-left{display:flex;align-items:center;gap:15px}
+.menu-toggle{display:none;border:0;background:transparent;font-size:22px;color:var(--navy)}
 
-.menu-toggle{
-    display:none;
-    border:0;
-    background:transparent;
-    font-size:22px;
-    color:var(--navy);
-}
-
-.page-heading h2{
-    font-size:17px;
-    font-weight:800;
-    color:var(--navy);
-}
-
-.page-heading p{
-    font-size:10px;
-    color:var(--muted);
-    margin-top:4px;
-}
-
+.page-heading h2{font-size:17px;font-weight:800;color:var(--navy)}
+.page-heading p{font-size:10px;color:var(--muted);margin-top:4px}
 .top-right{display:flex;align-items:center;gap:18px}
 .date-label{color:var(--muted);font-size:11px}
 .top-admin{display:flex;align-items:center;gap:9px}
@@ -234,12 +174,7 @@ button{cursor:pointer}
 .top-admin span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
 
 /* CONTENT */
-.content{
-    padding:30px 32px;
-    max-width:1550px;
-    margin:auto;
-}
-
+.content{padding:30px 32px;max-width:1550px;margin:auto}
 .section{display:none;animation:fadeIn .3s ease}
 .section.active{display:block}
 
@@ -253,21 +188,11 @@ button{cursor:pointer}
     justify-content:space-between;
     align-items:center;
     gap:15px;
-    margin-bottom:27px;
+    margin-bottom:25px;
 }
 
-.welcome h1{
-    font-size:23px;
-    font-weight:800;
-    color:var(--navy);
-    letter-spacing:-.8px;
-}
-
-.welcome p{
-    color:var(--muted);
-    font-size:11px;
-    margin-top:7px;
-}
+.welcome h1{font-size:23px;font-weight:800;color:var(--navy);letter-spacing:-.8px}
+.welcome p{color:var(--muted);font-size:11px;margin-top:7px}
 
 .refresh-btn{
     border:1px solid var(--border);
@@ -277,34 +202,27 @@ button{cursor:pointer}
     color:var(--navy);
     font-size:10px;
     font-weight:700;
-    transition:.2s;
 }
-
-.refresh-btn:hover{
-    border-color:var(--blue);
-    color:var(--blue);
-}
+.refresh-btn:hover{border-color:var(--blue);color:var(--blue)}
 
 /* STATISTICS */
 .stats-grid{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
     gap:17px;
-    margin-bottom:24px;
+    margin-bottom:23px;
 }
 
 .stat-card{
     display:block;
     width:100%;
     text-align:left;
-    font-family:inherit;
     background:white;
     border:1px solid var(--border);
     border-radius:12px;
-    padding:21px;
+    padding:19px;
     box-shadow:var(--shadow);
     transition:.25s;
-    cursor:pointer;
     color:inherit;
     position:relative;
 }
@@ -315,11 +233,7 @@ button{cursor:pointer}
     border-color:#B9D8F3;
 }
 
-.stat-card:focus-visible{
-    outline:3px solid rgba(22,119,200,.3);
-    outline-offset:3px;
-}
-
+.stat-card:focus-visible{outline:3px solid rgba(22,119,200,.3);outline-offset:3px}
 .stat-card::after{
     content:"↗";
     position:absolute;
@@ -328,17 +242,8 @@ button{cursor:pointer}
     font-size:12px;
     color:#B2C0CE;
     opacity:0;
-    transition:.2s;
 }
-
 .stat-card:hover::after{opacity:1}
-
-.stat-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-}
 
 .stat-icon{
     width:39px;height:39px;
@@ -346,52 +251,27 @@ button{cursor:pointer}
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:19px;
+    font-size:18px;
+    font-weight:800;
 }
-
 .icon-blue{background:#EAF4FF;color:#1677C8}
 .icon-green{background:#E8F7F0;color:#15966A}
 .icon-orange{background:#FFF5E5;color:#D58A24}
 .icon-purple{background:#F1EDFF;color:#7860C8}
 
-.stat-card h3{
-    color:var(--muted);
-    font-size:10px;
-    font-weight:600;
-    margin-top:16px;
-}
-
-.stat-value{
-    font-size:25px;
-    font-weight:800;
-    color:var(--navy);
-    margin-top:7px;
-    letter-spacing:-.7px;
-    overflow-wrap:anywhere;
-}
-
-.stat-note{
-    color:var(--muted);
-    font-size:9px;
-    margin-top:6px;
-}
+.stat-card h3{color:var(--muted);font-size:10px;font-weight:600;margin-top:15px}
+.stat-value{font-size:24px;font-weight:800;color:var(--navy);margin-top:7px;letter-spacing:-.7px;overflow-wrap:anywhere}
+.stat-note{color:var(--muted);font-size:9px;margin-top:6px}
 
 /* PANELS */
-.panel-grid{
-    display:grid;
-    grid-template-columns:1.4fr 1fr;
-    gap:19px;
-    margin-bottom:23px;
-}
-
-.panel{
+.panel-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:19px;margin-bottom:23px}
+.panel,.table-panel{
     background:white;
     border:1px solid var(--border);
     border-radius:12px;
     box-shadow:var(--shadow);
     overflow:hidden;
 }
-
 .panel-header{
     padding:19px 21px;
     display:flex;
@@ -400,87 +280,32 @@ button{cursor:pointer}
     gap:12px;
     border-bottom:1px solid var(--border);
 }
-
-.panel-header h3{
-    font-size:12px;
-    font-weight:800;
-    color:var(--navy);
-}
-
-.panel-header p{
-    font-size:9px;
-    color:var(--muted);
-    margin-top:5px;
-}
-
+.panel-header h3,.table-toolbar h3{font-size:12px;font-weight:800;color:var(--navy)}
+.panel-header p{font-size:9px;color:var(--muted);margin-top:5px}
 .panel-body{padding:20px}
-
-.link-btn{
-    border:0;
-    background:transparent;
-    color:var(--blue);
-    font-size:10px;
-    font-weight:700;
-}
-
+.link-btn{border:0;background:transparent;color:var(--blue);font-size:10px;font-weight:700}
 .link-btn:hover{text-decoration:underline}
 
 /* COURSE DISTRIBUTION */
 .course-summary{display:grid;gap:20px}
 .course-row{display:grid;gap:10px}
-
-.course-row-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-}
-
+.course-row-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .course-row-top strong{font-size:11px;color:var(--navy)}
 .course-row-top span{font-size:10px;color:var(--muted)}
-
 .level-bars{display:grid;gap:8px}
-
-.level-bar-row{
-    display:grid;
-    grid-template-columns:85px 1fr 35px;
-    align-items:center;
-    gap:9px;
-}
-
+.level-bar-row{display:grid;grid-template-columns:85px 1fr 35px;align-items:center;gap:9px}
 .level-bar-row label{font-size:9px;color:var(--muted)}
-
-.bar-track{
-    height:7px;
-    background:#EDF1F5;
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.bar-fill{height:100%;border-radius:20px;min-width:0}
+.bar-track{height:7px;background:#EDF1F5;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;border-radius:20px}
 .bar-beginner{background:#1677C8}
 .bar-intermediate{background:#20A68A}
 .bar-expert{background:#8666CC}
-
-.bar-number{
-    text-align:right;
-    font-size:9px;
-    font-weight:700;
-    color:var(--text);
-}
+.bar-number{text-align:right;font-size:9px;font-weight:700;color:var(--text)}
 
 /* REVENUE CHART */
 .revenue-total{margin-bottom:22px}
 .revenue-total span{color:var(--muted);font-size:10px}
-
-.revenue-total strong{
-    display:block;
-    font-size:23px;
-    color:var(--navy);
-    margin-top:7px;
-    letter-spacing:-.5px;
-}
-
+.revenue-total strong{display:block;font-size:23px;color:var(--navy);margin-top:7px}
 .revenue-chart{
     height:160px;
     display:flex;
@@ -489,39 +314,12 @@ button{cursor:pointer}
     border-bottom:1px solid var(--border);
     padding:10px 2px 0;
 }
-
-.chart-column{
-    flex:1;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-end;
-    align-items:center;
-    gap:8px;
-    min-width:0;
-}
-
-.chart-bar{
-    width:100%;
-    max-width:28px;
-    min-height:3px;
-    background:linear-gradient(180deg,#268DE0,#1266AD);
-    border-radius:5px 5px 0 0;
-    transition:height .4s;
-}
-
+.chart-column{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
+.chart-bar{width:100%;max-width:28px;min-height:3px;background:linear-gradient(180deg,#268DE0,#1266AD);border-radius:5px 5px 0 0}
 .chart-month{font-size:8px;color:var(--muted)}
 
 /* TABLES */
-.table-panel{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    box-shadow:var(--shadow);
-    overflow:hidden;
-    margin-bottom:22px;
-}
-
+.table-panel{margin-bottom:22px}
 .table-toolbar{
     padding:18px 21px;
     display:flex;
@@ -531,20 +329,7 @@ button{cursor:pointer}
     gap:12px;
     border-bottom:1px solid var(--border);
 }
-
-.table-toolbar h3{
-    font-size:12px;
-    color:var(--navy);
-    font-weight:800;
-}
-
-.table-tools{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    flex-wrap:wrap;
-}
-
+.table-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .search-input,.filter-select{
     height:36px;
     border:1px solid var(--border);
@@ -555,11 +340,8 @@ button{cursor:pointer}
     font-size:10px;
     outline:none;
 }
-
 .search-input{width:210px}
-
 .search-input:focus,.filter-select:focus{border-color:var(--blue)}
-
 .export-btn{
     height:36px;
     padding:0 13px;
@@ -570,15 +352,12 @@ button{cursor:pointer}
     font-size:10px;
     font-weight:700;
 }
-
 .export-btn:hover{background:var(--blue)}
-
 .table-scroll{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
-
 th{
     background:#F9FBFD;
-    padding:13px 19px;
+    padding:13px 17px;
     text-align:left;
     font-size:9px;
     text-transform:uppercase;
@@ -587,19 +366,10 @@ th{
     font-weight:800;
     border-bottom:1px solid var(--border);
 }
-
-td{
-    padding:14px 19px;
-    border-bottom:1px solid #F0F3F7;
-    font-size:10px;
-    color:#43576B;
-}
-
+td{padding:13px 17px;border-bottom:1px solid #F0F3F7;font-size:10px;color:#43576B}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#FBFDFF}
-
 .student-cell{display:flex;align-items:center;gap:10px}
-
 .student-avatar{
     width:32px;height:32px;
     flex-shrink:0;
@@ -612,10 +382,8 @@ tbody tr:hover{background:#FBFDFF}
     font-size:10px;
     font-weight:800;
 }
-
 .student-name{color:var(--navy);font-weight:700;font-size:10px}
 .student-email{color:var(--muted);font-size:9px;margin-top:4px}
-
 .status{
     display:inline-flex;
     align-items:center;
@@ -626,35 +394,12 @@ tbody tr:hover{background:#FBFDFF}
     font-weight:700;
     text-transform:capitalize;
 }
-
-.status::before{
-    content:"";
-    width:5px;height:5px;
-    border-radius:50%;
-    background:currentColor;
-}
-
-.status.verified,.status.active,.status.completed{
-    color:var(--green);
-    background:var(--green-bg);
-}
-
+.status::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.status.verified,.status.active,.status.completed,.status.issued,.status.passed{color:var(--green);background:var(--green-bg)}
 .status.pending{color:var(--orange);background:var(--orange-bg)}
-
-.status.failed,.status.suspended,.status.refunded{
-    color:var(--red);
-    background:var(--red-bg);
-}
-
+.status.failed,.status.suspended,.status.refunded,.status.revoked{color:var(--red);background:var(--red-bg)}
 .status.other{color:#66758A;background:#EFF2F6}
-
-.empty-state{
-    padding:35px 15px;
-    text-align:center;
-    color:var(--muted);
-    font-size:11px;
-}
-
+.empty-state{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px}
 .table-footer{
     display:flex;
     align-items:center;
@@ -666,67 +411,32 @@ tbody tr:hover{background:#FBFDFF}
 }
 
 /* COURSE CARDS */
-.course-grid{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px;
-}
-
-.course-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:19px;
-    box-shadow:var(--shadow);
-    transition:.2s;
-}
-
-.course-card:hover{transform:translateY(-2px)}
-
-.course-card-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:12px;
-    margin-bottom:19px;
-}
-
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.course-card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
+.course-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:19px}
 .course-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
 .course-card p{font-size:9px;color:var(--muted)}
 .course-count{font-size:20px;font-weight:800;color:var(--navy)}
-.course-card .level-bars{margin-top:15px}
-
-.course-legend{
-    display:flex;
-    flex-wrap:wrap;
-    gap:13px;
-    margin-top:17px;
-}
-
-.legend-item{
-    display:flex;
-    align-items:center;
-    gap:5px;
-    color:var(--muted);
-    font-size:9px;
-}
-
+.course-legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:17px}
+.legend-item{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px}
 .legend-dot{width:7px;height:7px;border-radius:50%}
-
-.progress-info{
-    margin-top:17px;
-    padding-top:14px;
-    border-top:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
+.progress-info{margin-top:17px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .progress-info span{font-size:9px;color:var(--muted)}
 .progress-info strong{color:var(--navy)}
 
-/* LOADING AND ERRORS */
+/* CERTIFICATE SUMMARY */
+.info-note{
+    padding:13px 15px;
+    background:#EAF4FF;
+    border:1px solid #CFE5FA;
+    border-radius:8px;
+    color:#285B83;
+    font-size:10px;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+/* LOADING / ERRORS */
 .loading-screen{
     position:fixed;
     inset:0;
@@ -738,7 +448,6 @@ tbody tr:hover{background:#FBFDFF}
     flex-direction:column;
     gap:15px;
 }
-
 .loader{
     width:37px;height:37px;
     border:3px solid #DCEAF6;
@@ -746,11 +455,8 @@ tbody tr:hover{background:#FBFDFF}
     border-radius:50%;
     animation:spin .8s linear infinite;
 }
-
 @keyframes spin{to{transform:rotate(360deg)}}
-
 .loading-screen p{color:var(--muted);font-size:11px}
-
 .error-screen{
     display:none;
     position:fixed;
@@ -761,7 +467,6 @@ tbody tr:hover{background:#FBFDFF}
     justify-content:center;
     padding:20px;
 }
-
 .error-box{
     background:white;
     border:1px solid var(--border);
@@ -772,26 +477,9 @@ tbody tr:hover{background:#FBFDFF}
     text-align:center;
     box-shadow:var(--shadow);
 }
-
 .error-box h2{color:var(--navy);font-size:19px;margin-bottom:10px}
-
-.error-box p{
-    color:var(--muted);
-    font-size:11px;
-    line-height:1.8;
-    margin-bottom:20px;
-}
-
-.error-box button{
-    border:0;
-    background:var(--navy);
-    color:white;
-    padding:12px 20px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:700;
-}
-
+.error-box p{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:20px}
+.error-box button{border:0;background:var(--navy);color:white;padding:12px 20px;border-radius:8px;font-size:11px;font-weight:700}
 .data-warning{
     display:none;
     margin-bottom:18px;
@@ -805,18 +493,11 @@ tbody tr:hover{background:#FBFDFF}
 }
 
 /* MOBILE */
-.overlay{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(8,25,42,.45);
-    z-index:90;
-}
+.overlay{display:none;position:fixed;inset:0;background:rgba(8,25,42,.45);z-index:90}
 
 @media(max-width:1100px){
     .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:900px){
     .sidebar{transform:translateX(-100%)}
     .sidebar.open{transform:translateX(0)}
@@ -825,7 +506,6 @@ tbody tr:hover{background:#FBFDFF}
     .menu-toggle{display:block}
     .panel-grid{grid-template-columns:1fr}
 }
-
 @media(max-width:600px){
     .topbar{height:66px;padding:0 16px}
     .top-admin>div:last-child{display:none}
@@ -834,8 +514,8 @@ tbody tr:hover{background:#FBFDFF}
     .welcome{align-items:flex-start}
     .welcome h1{font-size:19px}
     .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .stat-card{padding:15px}
-    .stat-value{font-size:20px}
+    .stat-card{padding:14px}
+    .stat-value{font-size:19px}
     .stat-card h3{font-size:9px}
     .stat-icon{width:33px;height:33px}
     .course-grid{grid-template-columns:1fr}
@@ -845,10 +525,7 @@ tbody tr:hover{background:#FBFDFF}
     .table-toolbar{align-items:flex-start}
     .welcome .refresh-btn{font-size:9px;padding:9px}
 }
-
-@media(max-width:360px){
-    .stats-grid{grid-template-columns:1fr}
-}
+@media(max-width:360px){.stats-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -872,6 +549,7 @@ tbody tr:hover{background:#FBFDFF}
 <div class="app" id="app">
 
 <aside class="sidebar" id="sidebar">
+
     <div class="brand">
         <img src="images/logo.png" class="brand-logo" alt="Movtech Logo" onerror="this.style.display='none'">
         <div class="brand-name">MOVTECH ACADEMY<span>Administration Portal</span></div>
@@ -883,14 +561,29 @@ tbody tr:hover{background:#FBFDFF}
         <button class="nav-item active" data-section="overview" onclick="showSection('overview',this)">
             <span class="nav-icon">▦</span>Dashboard
         </button>
+
         <button class="nav-item" data-section="students" onclick="showSection('students',this)">
             <span class="nav-icon">♙</span>Students
         </button>
-        <button class="nav-item" data-section="courses" onclick="showSection('courses',this)">
-            <span class="nav-icon">▤</span>Courses & Levels
+
+        <button class="nav-item" data-section="enrolments" onclick="showSection('enrolments',this)">
+            <span class="nav-icon">▤</span>Course Enrolments
         </button>
+
+        <button class="nav-item" data-section="learning" onclick="showSection('learning',this)">
+            <span class="nav-icon">✓</span>Learning Activity
+        </button>
+
+        <button class="nav-item" data-section="courses" onclick="showSection('courses',this)">
+            <span class="nav-icon">▣</span>Courses & Levels
+        </button>
+
+        <button class="nav-item" data-section="certificates" onclick="showSection('certificates',this)">
+            <span class="nav-icon">★</span>Certificates
+        </button>
+
         <button class="nav-item" data-section="payments" onclick="showSection('payments',this)">
-            <span class="nav-icon">▣</span>Payments & Transactions
+            <span class="nav-icon">▧</span>Payments & Transactions
         </button>
     </nav>
 
@@ -904,9 +597,11 @@ tbody tr:hover{background:#FBFDFF}
         </div>
         <button class="logout-btn" onclick="logout()">↪ &nbsp; Sign Out</button>
     </div>
+
 </aside>
 
 <main class="main">
+
 <header class="topbar">
     <div class="top-left">
         <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
@@ -945,64 +640,82 @@ tbody tr:hover{background:#FBFDFF}
 
     <div class="stats-grid">
 
-        <button type="button" class="stat-card" data-section="students">
-            <div class="stat-top"><div class="stat-icon icon-blue">♙</div></div>
+        <button class="stat-card" data-section="students">
+            <div class="stat-icon icon-blue">♙</div>
             <h3>REGISTERED STUDENTS</h3>
             <div class="stat-value" id="totalStudents">—</div>
             <div class="stat-note">Total student accounts · View students ↗</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="students">
-            <div class="stat-top"><div class="stat-icon icon-green">▤</div></div>
+        <button class="stat-card" data-section="enrolments">
+            <div class="stat-icon icon-green">▤</div>
             <h3>COURSE ENROLMENTS</h3>
             <div class="stat-value" id="totalEnrolments">—</div>
             <div class="stat-note">Course registration records · View enrolments ↗</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
-            <div class="stat-top"><div class="stat-icon icon-purple">▣</div></div>
+        <button class="stat-card" data-section="courses">
+            <div class="stat-icon icon-purple">▣</div>
             <h3>AVAILABLE COURSES</h3>
             <div class="stat-value" id="totalCourses">—</div>
             <div class="stat-note">Courses in the Academy · View courses ↗</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="payments">
-            <div class="stat-top"><div class="stat-icon icon-orange">MWK</div></div>
+        <button class="stat-card" data-section="payments">
+            <div class="stat-icon icon-orange">MWK</div>
             <h3>VERIFIED REVENUE</h3>
             <div class="stat-value" id="totalRevenue">—</div>
-            <div class="stat-note">Successfully verified payments · View payments ↗</div>
+            <div class="stat-note">Verified payments · View transactions ↗</div>
         </button>
 
     </div>
 
     <div class="stats-grid">
 
-        <button type="button" class="stat-card" data-section="students">
+        <button class="stat-card" data-section="learning">
             <div class="stat-icon icon-blue">▤</div>
             <h3>STUDENTS WITH LEARNING ACTIVITY</h3>
             <div class="stat-value" id="studentsLearning">—</div>
-            <div class="stat-note">Students with progress records · View students ↗</div>
+            <div class="stat-note">Students with progress records · View activity ↗</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="learning">
             <div class="stat-icon icon-green">✓</div>
             <h3>COMPLETED LESSONS</h3>
             <div class="stat-value" id="completedLessons">—</div>
-            <div class="stat-note">Recorded lesson completions · View courses ↗</div>
+            <div class="stat-note">Recorded lesson completions · View records ↗</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="learning" data-filter="passed">
             <div class="stat-icon icon-purple">★</div>
             <h3>ASSESSMENTS PASSED</h3>
             <div class="stat-value" id="assessmentsPassed">—</div>
-            <div class="stat-note">Passed assessment records · View courses ↗</div>
+            <div class="stat-note">Passed assessment records · View results ↗</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="students">
+        <button class="stat-card" data-section="enrolments">
             <div class="stat-icon icon-orange">◷</div>
             <h3>STUDENTS WITH ENROLMENTS</h3>
             <div class="stat-value" id="enrolledStudents">—</div>
-            <div class="stat-note">Unique enrolled students · View students ↗</div>
+            <div class="stat-note">Unique enrolled students · View enrolments ↗</div>
+        </button>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <button class="stat-card" data-section="certificates">
+            <div class="stat-icon icon-green">★</div>
+            <h3>ISSUED CERTIFICATES</h3>
+            <div class="stat-value" id="issuedCertificates">—</div>
+            <div class="stat-note">Certificates in the database · View certificates ↗</div>
+        </button>
+
+        <button class="stat-card" data-section="certificates">
+            <div class="stat-icon icon-orange">◷</div>
+            <h3>PENDING CERTIFICATES</h3>
+            <div class="stat-value" id="pendingCertificates">—</div>
+            <div class="stat-note">Certificates awaiting processing · View certificates ↗</div>
         </button>
 
     </div>
@@ -1084,41 +797,39 @@ tbody tr:hover{background:#FBFDFF}
     <div class="welcome">
         <div>
             <h1>Registered Students</h1>
-            <p>View student accounts, course enrolments and learning activity.</p>
+            <p>View student accounts and their learning activity.</p>
         </div>
         <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
     </div>
 
     <div class="stats-grid">
-
-        <button type="button" class="stat-card" data-section="students">
+        <button class="stat-card" data-section="students">
             <div class="stat-icon icon-blue">♙</div>
             <h3>TOTAL STUDENTS</h3>
             <div class="stat-value" id="studentPageTotal">—</div>
-            <div class="stat-note">Registered student accounts ↗</div>
+            <div class="stat-note">Registered student accounts</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="students">
+        <button class="stat-card" data-section="enrolments">
             <div class="stat-icon icon-green">▤</div>
             <h3>COURSE ENROLMENTS</h3>
             <div class="stat-value" id="studentPageEnrolments">—</div>
-            <div class="stat-note">All course registration records ↗</div>
+            <div class="stat-note">All course registration records</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="learning">
             <div class="stat-icon icon-purple">✓</div>
             <h3>STUDENTS WITH PROGRESS</h3>
             <div class="stat-value" id="studentPageProgress">—</div>
-            <div class="stat-note">Students with learning activity ↗</div>
+            <div class="stat-note">Students with learning activity</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="learning">
             <div class="stat-icon icon-orange">★</div>
             <h3>COMPLETED LESSONS</h3>
             <div class="stat-value" id="studentPageLessons">—</div>
-            <div class="stat-note">Total lesson completions ↗</div>
+            <div class="stat-note">Total lesson completions</div>
         </button>
-
     </div>
 
     <div class="table-panel">
@@ -1150,6 +861,160 @@ tbody tr:hover{background:#FBFDFF}
 
 </section>
 
+<!-- ENROLMENTS -->
+<section class="section" id="enrolments">
+
+    <div class="welcome">
+        <div>
+            <h1>Course Enrolments</h1>
+            <p>View every student's course registration and access level.</p>
+        </div>
+        <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+    </div>
+
+    <div class="stats-grid">
+        <button class="stat-card" data-section="enrolments">
+            <div class="stat-icon icon-blue">▤</div>
+            <h3>TOTAL ENROLMENTS</h3>
+            <div class="stat-value" id="enrolmentTotal">—</div>
+            <div class="stat-note">All enrolment records</div>
+        </button>
+
+        <button class="stat-card" data-section="enrolments" data-filter="beginner">
+            <div class="stat-icon icon-green">1</div>
+            <h3>BEGINNER ENROLMENTS</h3>
+            <div class="stat-value" id="beginnerEnrolments">—</div>
+            <div class="stat-note">Beginner access records</div>
+        </button>
+
+        <button class="stat-card" data-section="enrolments" data-filter="paid">
+            <div class="stat-icon icon-purple">2</div>
+            <h3>PAID-LEVEL ACCESS</h3>
+            <div class="stat-value" id="paidEnrolments">—</div>
+            <div class="stat-note">Intermediate and Expert access</div>
+        </button>
+
+        <button class="stat-card" data-section="enrolments">
+            <div class="stat-icon icon-orange">♙</div>
+            <h3>UNIQUE STUDENTS</h3>
+            <div class="stat-value" id="enrolmentStudents">—</div>
+            <div class="stat-note">Students with course registrations</div>
+        </button>
+    </div>
+
+    <div class="table-panel">
+        <div class="table-toolbar">
+            <h3>All Course Enrolments</h3>
+            <div class="table-tools">
+                <input type="search" id="enrolmentSearch" class="search-input" placeholder="Search student or course..." oninput="renderEnrolments()">
+
+                <select id="enrolmentFilter" class="filter-select" onchange="renderEnrolments()">
+                    <option value="">All access levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="paid">Paid access</option>
+                </select>
+
+                <button class="export-btn" onclick="exportEnrolments()">↓ Export CSV</button>
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Student</th><th>Email</th><th>Course</th>
+                        <th>Access Level</th><th>Payment Status</th><th>Enrolment Date</th>
+                    </tr>
+                </thead>
+                <tbody id="enrolmentsTable"><tr><td colspan="7" class="empty-state">Loading enrolments...</td></tr></tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="enrolmentCountLabel">0 enrolments</span>
+            <span>Course registration records</span>
+        </div>
+    </div>
+
+</section>
+
+<!-- LEARNING ACTIVITY -->
+<section class="section" id="learning">
+
+    <div class="welcome">
+        <div>
+            <h1>Learning Activity</h1>
+            <p>Monitor student progress, completed lessons and assessment results.</p>
+        </div>
+        <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+    </div>
+
+    <div class="stats-grid">
+        <button class="stat-card" data-section="learning">
+            <div class="stat-icon icon-blue">▤</div>
+            <h3>LEARNING RECORDS</h3>
+            <div class="stat-value" id="learningRecords">—</div>
+            <div class="stat-note">Course progress records</div>
+        </button>
+
+        <button class="stat-card" data-section="learning">
+            <div class="stat-icon icon-green">✓</div>
+            <h3>COMPLETED LESSONS</h3>
+            <div class="stat-value" id="learningLessons">—</div>
+            <div class="stat-note">Total recorded lesson completions</div>
+        </button>
+
+        <button class="stat-card" data-section="learning" data-filter="passed">
+            <div class="stat-icon icon-purple">★</div>
+            <h3>ASSESSMENTS PASSED</h3>
+            <div class="stat-value" id="learningPassed">—</div>
+            <div class="stat-note">Passed assessment records</div>
+        </button>
+
+        <button class="stat-card" data-section="learning">
+            <div class="stat-icon icon-orange">♙</div>
+            <h3>ACTIVE LEARNERS</h3>
+            <div class="stat-value" id="learningStudents">—</div>
+            <div class="stat-note">Unique students with progress records</div>
+        </button>
+    </div>
+
+    <div class="table-panel">
+        <div class="table-toolbar">
+            <h3>Student Learning Records</h3>
+            <div class="table-tools">
+                <input type="search" id="learningSearch" class="search-input" placeholder="Search student or course..." oninput="renderLearning()">
+
+                <select id="learningFilter" class="filter-select" onchange="renderLearning()">
+                    <option value="">All results</option>
+                    <option value="passed">Assessment passed</option>
+                    <option value="not-passed">Not passed</option>
+                </select>
+
+                <button class="export-btn" onclick="exportLearning()">↓ Export CSV</button>
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Student</th><th>Course</th><th>Level</th>
+                        <th>Completed Lessons</th><th>Assessment Score</th><th>Assessment Result</th><th>Last Updated</th>
+                    </tr>
+                </thead>
+                <tbody id="learningTable"><tr><td colspan="8" class="empty-state">Loading learning records...</td></tr></tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="learningCountLabel">0 learning records</span>
+            <span>Student progress monitoring</span>
+        </div>
+    </div>
+
+</section>
+
 <!-- COURSES -->
 <section class="section" id="courses">
 
@@ -1162,35 +1027,33 @@ tbody tr:hover{background:#FBFDFF}
     </div>
 
     <div class="stats-grid">
-
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="courses">
             <div class="stat-icon icon-blue">▤</div>
             <h3>TOTAL COURSES</h3>
             <div class="stat-value" id="coursePageTotal">—</div>
-            <div class="stat-note">Academy courses ↗</div>
+            <div class="stat-note">Academy courses</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="students">
+        <button class="stat-card" data-section="enrolments">
             <div class="stat-icon icon-green">♙</div>
             <h3>COURSE ENROLMENTS</h3>
             <div class="stat-value" id="coursePageEnrolments">—</div>
-            <div class="stat-note">Student registrations ↗</div>
+            <div class="stat-note">Student registrations</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="learning">
             <div class="stat-icon icon-purple">✓</div>
             <h3>LEARNING RECORDS</h3>
             <div class="stat-value" id="coursePageProgress">—</div>
-            <div class="stat-note">Course progress records ↗</div>
+            <div class="stat-note">Course progress records</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="courses">
+        <button class="stat-card" data-section="learning">
             <div class="stat-icon icon-orange">★</div>
             <h3>COMPLETED LESSONS</h3>
             <div class="stat-value" id="coursePageLessons">—</div>
-            <div class="stat-note">Recorded completions ↗</div>
+            <div class="stat-note">Recorded completions</div>
         </button>
-
     </div>
 
     <div class="course-grid" id="courseGrid">
@@ -1204,8 +1067,93 @@ tbody tr:hover{background:#FBFDFF}
                 Beginner enrolments and paid-level access are read from course enrolment records.
                 One verified payment unlocks both Intermediate and Expert levels. Learning activity
                 is read separately from course progress records. Completed lessons are counted from
-                each student's completed lesson list. A student may appear in more than one level.
+                each student's completed lesson list.
             </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+<section class="section" id="certificates">
+
+    <div class="welcome">
+        <div>
+            <h1>Certificates</h1>
+            <p>View certificates stored in the Academy database.</p>
+        </div>
+        <button class="refresh-btn" onclick="loadDashboard()">↻ Refresh</button>
+    </div>
+
+    <div class="stats-grid">
+        <button class="stat-card" data-section="certificates">
+            <div class="stat-icon icon-green">★</div>
+            <h3>TOTAL CERTIFICATES</h3>
+            <div class="stat-value" id="certificateTotal">—</div>
+            <div class="stat-note">Records in course_certificates</div>
+        </button>
+
+        <button class="stat-card" data-section="certificates" data-filter="issued">
+            <div class="stat-icon icon-blue">✓</div>
+            <h3>ISSUED</h3>
+            <div class="stat-value" id="certificateIssued">—</div>
+            <div class="stat-note">Issued certificates</div>
+        </button>
+
+        <button class="stat-card" data-section="certificates" data-filter="pending">
+            <div class="stat-icon icon-orange">◷</div>
+            <h3>PENDING</h3>
+            <div class="stat-value" id="certificatePending">—</div>
+            <div class="stat-note">Pending certificates</div>
+        </button>
+
+        <button class="stat-card" data-section="certificates" data-filter="revoked">
+            <div class="stat-icon icon-purple">!</div>
+            <h3>REVOKED</h3>
+            <div class="stat-value" id="certificateRevoked">—</div>
+            <div class="stat-note">Revoked certificates</div>
+        </button>
+    </div>
+
+    <div class="info-note">
+        Certificate records are loaded directly from your existing <strong>course_certificates</strong>
+        table. The dashboard displays the fields available in that table. Certificate eligibility
+        cannot be reliably calculated from progress records alone unless the total lesson requirements
+        for each course are also available.
+    </div>
+
+    <div class="table-panel">
+        <div class="table-toolbar">
+            <h3>Certificate Records</h3>
+            <div class="table-tools">
+                <input type="search" id="certificateSearch" class="search-input" placeholder="Search student or certificate..." oninput="renderCertificates()">
+
+                <select id="certificateFilter" class="filter-select" onchange="renderCertificates()">
+                    <option value="">All statuses</option>
+                    <option value="issued">Issued</option>
+                    <option value="pending">Pending</option>
+                    <option value="revoked">Revoked</option>
+                </select>
+
+                <button class="export-btn" onclick="exportCertificates()">↓ Export CSV</button>
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Student</th><th>Course</th><th>Certificate Number</th>
+                        <th>Level</th><th>Status</th><th>Issue Date</th><th>Certificate</th>
+                    </tr>
+                </thead>
+                <tbody id="certificatesTable"><tr><td colspan="8" class="empty-state">Loading certificates...</td></tr></tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="certificateCountLabel">0 certificates</span>
+            <span>Certificate management</span>
         </div>
     </div>
 
@@ -1223,35 +1171,33 @@ tbody tr:hover{background:#FBFDFF}
     </div>
 
     <div class="stats-grid">
-
-        <button type="button" class="stat-card" data-section="payments">
+        <button class="stat-card" data-section="payments">
             <div class="stat-icon icon-green">MWK</div>
             <h3>VERIFIED REVENUE</h3>
             <div class="stat-value" id="paymentRevenue">—</div>
-            <div class="stat-note">Verified transactions ↗</div>
+            <div class="stat-note">Verified transactions</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="payments">
+        <button class="stat-card" data-section="payments" data-filter="pending">
             <div class="stat-icon icon-orange">◷</div>
             <h3>PENDING PAYMENTS</h3>
             <div class="stat-value" id="pendingPayments">—</div>
             <div class="stat-note" id="pendingAmount">MWK 0</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="payments">
+        <button class="stat-card" data-section="payments">
             <div class="stat-icon icon-blue">▣</div>
             <h3>TOTAL TRANSACTIONS</h3>
             <div class="stat-value" id="totalTransactions">—</div>
-            <div class="stat-note">All payment records ↗</div>
+            <div class="stat-note">All payment records</div>
         </button>
 
-        <button type="button" class="stat-card" data-section="payments">
+        <button class="stat-card" data-section="payments" data-filter="verified">
             <div class="stat-icon icon-purple">✓</div>
             <h3>VERIFIED TRANSACTIONS</h3>
             <div class="stat-value" id="verifiedTransactions">—</div>
-            <div class="stat-note">Successfully verified ↗</div>
+            <div class="stat-note">Successfully verified</div>
         </button>
-
     </div>
 
     <div class="table-panel">
@@ -1326,6 +1272,7 @@ let enrolments = [];
 let progressRecords = [];
 let payments = [];
 let courseAccess = [];
+let certificates = [];
 
 let loadingData = false;
 
@@ -1376,9 +1323,9 @@ function formatDate(date){
 function statusClass(status){
     const value = String(status || "").toLowerCase();
 
-    if(["verified","active","completed","passed"].includes(value)) return "verified";
+    if(["verified","active","completed","passed","issued"].includes(value)) return "verified";
     if(value==="pending") return "pending";
-    if(["failed","refunded","suspended"].includes(value)) return value;
+    if(["failed","refunded","suspended","revoked"].includes(value)) return value;
 
     return "other";
 }
@@ -1557,7 +1504,6 @@ async function loadDashboard(){
     if(loadingData) return;
 
     loadingData=true;
-
     document.getElementById("dataWarning").style.display="none";
 
     try{
@@ -1602,6 +1548,12 @@ async function loadDashboard(){
             fetchOptionalTable(
                 "course_access",
                 "id,student_id,course_id,payment_id,access_granted_at"
+            ),
+
+            fetchOptionalTable(
+                "course_certificates",
+                "*",
+                {order:{column:"created_at",ascending:false}}
             )
 
         ]);
@@ -1613,13 +1565,13 @@ async function loadDashboard(){
             enrolmentRows,
             progressRows,
             paymentRows,
-            accessRows
+            accessRows,
+            certificateRows
         ]=results;
 
         /*
-         * Build a single student list.
-         * Student-table details take priority.
-         * Profiles provide fallback information.
+         * Merge the students table and student profiles.
+         * Student table data takes priority where available.
          */
 
         const profileStudents=profileRows.filter(person=>
@@ -1629,13 +1581,14 @@ async function loadDashboard(){
         const mergedStudents=new Map();
 
         profileStudents.forEach(person=>{
-            mergedStudents.set(person.id,person);
+            mergedStudents.set(String(person.id),person);
         });
 
         studentRows.forEach(person=>{
-            const previous=mergedStudents.get(person.id) || {};
+            const key=String(person.id);
+            const previous=mergedStudents.get(key) || {};
 
-            mergedStudents.set(person.id,{
+            mergedStudents.set(key,{
                 ...previous,
                 ...person,
                 full_name:person.full_name || previous.full_name,
@@ -1652,6 +1605,7 @@ async function loadDashboard(){
         progressRecords=progressRows || [];
         payments=paymentRows || [];
         courseAccess=accessRows || [];
+        certificates=certificateRows || [];
 
         console.log("ADMIN DASHBOARD DATA:",{
             students:students.length,
@@ -1661,7 +1615,9 @@ async function loadDashboard(){
             completedLessons:allCompletedLessons(),
             assessmentsPassed:totalPassedAssessments(progressRecords),
             payments:payments.length,
-            sampleProgress:progressRecords.slice(0,5)
+            certificates:certificates.length,
+            sampleProgress:progressRecords.slice(0,5),
+            sampleCertificate:certificates.slice(0,2)
         });
 
         renderAll();
@@ -1705,8 +1661,7 @@ function courseMatches(record,course){
     const courseId=String(course.id || "").trim().toLowerCase();
     const courseSlug=String(course.slug || "").trim().toLowerCase();
 
-    return recordId===courseId ||
-           (courseSlug && recordId===courseSlug);
+    return recordId===courseId || (courseSlug && recordId===courseSlug);
 }
 
 function studentEnrolments(studentId){
@@ -1722,51 +1677,32 @@ function studentProgress(studentId){
 }
 
 /*
- * IMPORTANT:
  * completed_lessons is a PostgreSQL integer[] column.
- *
- * Supabase normally returns an array, but this helper
- * also handles JSON strings and PostgreSQL array strings.
+ * Supabase normally returns a JavaScript array.
+ * This helper also handles JSON and PostgreSQL array strings.
  */
 
 function getCompletedLessons(record){
 
     const lessons=record?.completed_lessons;
 
-    if(lessons===null || lessons===undefined){
-        return 0;
-    }
+    if(lessons===null || lessons===undefined) return 0;
 
-    // Standard JavaScript array
-    if(Array.isArray(lessons)){
-        return lessons.length;
-    }
+    if(Array.isArray(lessons)) return lessons.length;
 
-    // JSON array or PostgreSQL array text
     if(typeof lessons==="string"){
 
         const value=lessons.trim();
 
-        if(!value || value==="{}" || value==="[]"){
-            return 0;
-        }
+        if(!value || value==="{}" || value==="[]") return 0;
 
-        // JSON format: [1,2,3]
         try{
             const parsed=JSON.parse(value);
+            if(Array.isArray(parsed)) return parsed.length;
+        }catch(error){}
 
-            if(Array.isArray(parsed)){
-                return parsed.length;
-            }
-        }catch(error){
-            // Continue to PostgreSQL array handling.
-        }
-
-        // PostgreSQL text format: {1,2,3}
         if(value.startsWith("{") && value.endsWith("}")){
-
             const contents=value.slice(1,-1).trim();
-
             if(!contents) return 0;
 
             return contents.split(",").filter(item=>
@@ -1868,13 +1804,93 @@ function allCompletedLessons(){
 }
 
 /* ==========================================
+   CERTIFICATE HELPERS
+========================================== */
+
+/*
+ * The existing course_certificates table is read with select("*").
+ * This lets the page work with its actual returned columns.
+ *
+ * These helpers check common column names without requiring
+ * a particular certificate table design.
+ */
+
+function getCertificateStudentId(record){
+    return record.student_id ??
+           record.user_id ??
+           record.profile_id ??
+           null;
+}
+
+function getCertificateCourseId(record){
+    return record.course_id ??
+           record.course ??
+           null;
+}
+
+function getCertificateStatus(record){
+    return String(
+        record.status ??
+        record.certificate_status ??
+        (record.issued_at ? "issued" : "pending")
+    ).toLowerCase();
+}
+
+function getCertificateNumber(record){
+    return record.certificate_number ??
+           record.certificate_no ??
+           record.serial_number ??
+           record.reference ??
+           record.id ??
+           "—";
+}
+
+function getCertificateDate(record){
+    return record.issued_at ??
+           record.issue_date ??
+           record.created_at ??
+           record.date_issued ??
+           null;
+}
+
+function getCertificateUrl(record){
+    return record.certificate_url ??
+           record.file_url ??
+           record.pdf_url ??
+           record.document_url ??
+           record.download_url ??
+           null;
+}
+
+function isCertificateIssued(record){
+    const status=getCertificateStatus(record);
+
+    return ["issued","active","completed","verified"].includes(status);
+}
+
+function isCertificatePending(record){
+    return ["pending","processing","awaiting","requested"].includes(
+        getCertificateStatus(record)
+    );
+}
+
+function isCertificateRevoked(record){
+    return ["revoked","cancelled","canceled"].includes(
+        getCertificateStatus(record)
+    );
+}
+
+/* ==========================================
    RENDER EVERYTHING
 ========================================== */
 
 function renderAll(){
     renderOverview();
     renderStudents();
+    renderEnrolments();
+    renderLearning();
     renderCourses();
+    renderCertificates();
     renderPayments();
 }
 
@@ -1884,14 +1900,13 @@ function renderAll(){
 
 function renderOverview(){
 
-    const totalEnrolments=enrolments.length;
     const learningStudents=uniqueStudents(progressRecords);
 
     document.getElementById("totalStudents").textContent=
         students.length.toLocaleString();
 
     document.getElementById("totalEnrolments").textContent=
-        totalEnrolments.toLocaleString();
+        enrolments.length.toLocaleString();
 
     document.getElementById("totalCourses").textContent=
         courses.length.toLocaleString();
@@ -1914,11 +1929,20 @@ function renderOverview(){
     document.getElementById("enrolledStudents").textContent=
         uniqueStudents(enrolments).toLocaleString();
 
+    const issued=certificates.filter(isCertificateIssued).length;
+    const pending=certificates.filter(isCertificatePending).length;
+
+    document.getElementById("issuedCertificates").textContent=
+        issued.toLocaleString();
+
+    document.getElementById("pendingCertificates").textContent=
+        pending.toLocaleString();
+
     document.getElementById("studentPageTotal").textContent=
         students.length.toLocaleString();
 
     document.getElementById("studentPageEnrolments").textContent=
-        totalEnrolments.toLocaleString();
+        enrolments.length.toLocaleString();
 
     document.getElementById("studentPageProgress").textContent=
         learningStudents.toLocaleString();
@@ -1930,13 +1954,54 @@ function renderOverview(){
         courses.length.toLocaleString();
 
     document.getElementById("coursePageEnrolments").textContent=
-        totalEnrolments.toLocaleString();
+        enrolments.length.toLocaleString();
 
     document.getElementById("coursePageProgress").textContent=
         progressRecords.length.toLocaleString();
 
     document.getElementById("coursePageLessons").textContent=
         allCompletedLessons().toLocaleString();
+
+    document.getElementById("enrolmentTotal").textContent=
+        enrolments.length.toLocaleString();
+
+    document.getElementById("beginnerEnrolments").textContent=
+        enrolments.filter(record=>
+            !isPaidAccess(record) &&
+            !["intermediate","expert"].includes(
+                String(record.access_level || "beginner").toLowerCase()
+            )
+        ).length.toLocaleString();
+
+    document.getElementById("paidEnrolments").textContent=
+        enrolments.filter(isPaidAccess).length.toLocaleString();
+
+    document.getElementById("enrolmentStudents").textContent=
+        uniqueStudents(enrolments).toLocaleString();
+
+    document.getElementById("learningRecords").textContent=
+        progressRecords.length.toLocaleString();
+
+    document.getElementById("learningLessons").textContent=
+        allCompletedLessons().toLocaleString();
+
+    document.getElementById("learningPassed").textContent=
+        totalPassedAssessments(progressRecords).toLocaleString();
+
+    document.getElementById("learningStudents").textContent=
+        learningStudents.toLocaleString();
+
+    document.getElementById("certificateTotal").textContent=
+        certificates.length.toLocaleString();
+
+    document.getElementById("certificateIssued").textContent=
+        issued.toLocaleString();
+
+    document.getElementById("certificatePending").textContent=
+        pending.toLocaleString();
+
+    document.getElementById("certificateRevoked").textContent=
+        certificates.filter(isCertificateRevoked).length.toLocaleString();
 
     renderCourseSummary();
     renderRevenueChart();
@@ -1970,14 +2035,12 @@ function renderCourseSummary(){
 
         return `
             <div class="course-row">
-
                 <div class="course-row-top">
                     <strong>${escapeHTML(course.title)}</strong>
                     <span>${stats.total.toLocaleString()} enrolled</span>
                 </div>
 
                 <div class="level-bars">
-
                     <div class="level-bar-row">
                         <label>Beginner</label>
                         <div class="bar-track">
@@ -2001,7 +2064,6 @@ function renderCourseSummary(){
                         </div>
                         <span class="bar-number">${stats.expert}</span>
                     </div>
-
                 </div>
             </div>
         `;
@@ -2043,9 +2105,7 @@ function renderRevenueChart(){
             item.year===date.getFullYear()
         );
 
-        if(month){
-            month.total+=Number(payment.amount || 0);
-        }
+        if(month) month.total+=Number(payment.amount || 0);
     });
 
     const max=Math.max(...months.map(item=>item.total),1);
@@ -2082,7 +2142,6 @@ function renderRecentStudents(){
     }
 
     container.innerHTML=recent.map(student=>`
-
         <tr>
             <td>
                 <div class="student-cell">
@@ -2090,12 +2149,10 @@ function renderRecentStudents(){
                     <div class="student-name">${escapeHTML(student.full_name || "Unnamed student")}</div>
                 </div>
             </td>
-
             <td>${escapeHTML(student.email || "—")}</td>
             <td>${escapeHTML(student.phone || "—")}</td>
             <td>${formatDate(student.created_at)}</td>
         </tr>
-
     `).join("");
 }
 
@@ -2106,12 +2163,10 @@ function renderRecentStudents(){
 function renderStudents(){
 
     const container=document.getElementById("studentsTable");
-
     if(!container) return;
 
     const search=(document.getElementById("studentSearch")?.value || "")
-        .toLowerCase()
-        .trim();
+        .toLowerCase().trim();
 
     const filtered=[...students]
         .filter(student=>{
@@ -2137,12 +2192,8 @@ function renderStudents(){
             const studentCourses=studentEnrolments(student.id);
             const studentRecords=studentProgress(student.id);
 
-            const completed=totalCompletedLessons(studentRecords);
-            const passed=totalPassedAssessments(studentRecords);
-
             return `
                 <tr>
-
                     <td>${index+1}</td>
 
                     <td>
@@ -2155,10 +2206,9 @@ function renderStudents(){
                     <td>${escapeHTML(student.email || "—")}</td>
                     <td>${escapeHTML(student.phone || "—")}</td>
                     <td>${studentCourses.length}</td>
-                    <td>${completed.toLocaleString()}</td>
-                    <td>${passed.toLocaleString()}</td>
+                    <td>${totalCompletedLessons(studentRecords).toLocaleString()}</td>
+                    <td>${totalPassedAssessments(studentRecords).toLocaleString()}</td>
                     <td>${formatDate(student.created_at)}</td>
-
                 </tr>
             `;
 
@@ -2170,13 +2220,170 @@ function renderStudents(){
 }
 
 /* ==========================================
+   COURSE ENROLMENTS
+========================================== */
+
+function renderEnrolments(){
+
+    const container=document.getElementById("enrolmentsTable");
+    if(!container) return;
+
+    const search=(document.getElementById("enrolmentSearch")?.value || "")
+        .toLowerCase().trim();
+
+    const filter=(document.getElementById("enrolmentFilter")?.value || "")
+        .toLowerCase();
+
+    const filtered=[...enrolments].filter(record=>{
+
+        const student=studentById(record.student_id);
+        const course=courseById(record.course_id);
+
+        const name=(student?.full_name || "").toLowerCase();
+        const email=(student?.email || "").toLowerCase();
+        const courseName=(course?.title || record.course_name || "").toLowerCase();
+
+        const matchesSearch=name.includes(search) ||
+            email.includes(search) ||
+            courseName.includes(search);
+
+        const paid=isPaidAccess(record);
+
+        const matchesFilter=!filter ||
+            (filter==="paid" && paid) ||
+            (filter==="beginner" && !paid);
+
+        return matchesSearch && matchesFilter;
+
+    }).sort((a,b)=>
+        new Date(b.enrolled_at || b.updated_at) -
+        new Date(a.enrolled_at || a.updated_at)
+    );
+
+    if(!filtered.length){
+
+        container.innerHTML='<tr><td colspan="7" class="empty-state">No matching enrolments found.</td></tr>';
+
+    }else{
+
+        container.innerHTML=filtered.map((record,index)=>{
+
+            const student=studentById(record.student_id);
+            const course=courseById(record.course_id);
+
+            const level=record.access_level || "beginner";
+            const paymentStatus=record.payment_status || (
+                isPaidAccess(record)?"paid":"free"
+            );
+
+            return `
+                <tr>
+                    <td>${index+1}</td>
+
+                    <td>
+                        <div class="student-name">${escapeHTML(student?.full_name || "Unknown student")}</div>
+                    </td>
+
+                    <td>${escapeHTML(student?.email || "—")}</td>
+                    <td>${escapeHTML(course?.title || record.course_name || "Unknown course")}</td>
+                    <td>${statusBadge(level)}</td>
+                    <td>${statusBadge(paymentStatus)}</td>
+                    <td>${formatDate(record.enrolled_at || record.updated_at)}</td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    document.getElementById("enrolmentCountLabel").textContent=
+        `${filtered.length} enrolment${filtered.length===1?"":"s"}`;
+}
+
+/* ==========================================
+   LEARNING ACTIVITY
+========================================== */
+
+function renderLearning(){
+
+    const container=document.getElementById("learningTable");
+    if(!container) return;
+
+    const search=(document.getElementById("learningSearch")?.value || "")
+        .toLowerCase().trim();
+
+    const filter=(document.getElementById("learningFilter")?.value || "")
+        .toLowerCase();
+
+    const filtered=[...progressRecords].filter(record=>{
+
+        const student=studentById(record.student_id);
+        const course=courseById(record.course_id);
+
+        const name=(student?.full_name || "").toLowerCase();
+        const email=(student?.email || "").toLowerCase();
+        const courseName=(course?.title || "").toLowerCase();
+
+        const matchesSearch=name.includes(search) ||
+            email.includes(search) ||
+            courseName.includes(search);
+
+        const passed=isAssessmentPassed(record);
+
+        const matchesFilter=!filter ||
+            (filter==="passed" && passed) ||
+            (filter==="not-passed" && !passed);
+
+        return matchesSearch && matchesFilter;
+
+    }).sort((a,b)=>
+        new Date(b.updated_at)-new Date(a.updated_at)
+    );
+
+    if(!filtered.length){
+
+        container.innerHTML='<tr><td colspan="8" class="empty-state">No matching learning records found.</td></tr>';
+
+    }else{
+
+        container.innerHTML=filtered.map((record,index)=>{
+
+            const student=studentById(record.student_id);
+            const course=courseById(record.course_id);
+            const passed=isAssessmentPassed(record);
+            const lessons=getCompletedLessons(record);
+
+            return `
+                <tr>
+                    <td>${index+1}</td>
+
+                    <td>
+                        <div class="student-name">${escapeHTML(student?.full_name || "Unknown student")}</div>
+                        <div class="student-email">${escapeHTML(student?.email || "")}</div>
+                    </td>
+
+                    <td>${escapeHTML(course?.title || record.course_id || "Unknown course")}</td>
+                    <td>${escapeHTML(record.level || "—")}</td>
+                    <td>${lessons.toLocaleString()}</td>
+                    <td>${record.assessment_score ?? "—"}</td>
+                    <td>${statusBadge(passed?"passed":"not passed")}</td>
+                    <td>${formatDate(record.updated_at)}</td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    document.getElementById("learningCountLabel").textContent=
+        `${filtered.length} learning record${filtered.length===1?"":"s"}`;
+}
+
+/* ==========================================
    COURSE MANAGEMENT VIEW
 ========================================== */
 
 function renderCourses(){
 
     const container=document.getElementById("courseGrid");
-
     if(!container) return;
 
     if(!courses.length){
@@ -2203,7 +2410,6 @@ function renderCourses(){
                         <h3>${escapeHTML(course.title)}</h3>
                         <p>${course.is_published?"Published course":"Unpublished course"}</p>
                     </div>
-
                     <div class="course-count">${stats.total}</div>
                 </div>
 
@@ -2253,6 +2459,90 @@ function renderCourses(){
 }
 
 /* ==========================================
+   CERTIFICATES VIEW
+========================================== */
+
+function renderCertificates(){
+
+    const container=document.getElementById("certificatesTable");
+    if(!container) return;
+
+    const search=(document.getElementById("certificateSearch")?.value || "")
+        .toLowerCase().trim();
+
+    const filter=(document.getElementById("certificateFilter")?.value || "")
+        .toLowerCase();
+
+    const filtered=[...certificates].filter(record=>{
+
+        const student=studentById(getCertificateStudentId(record));
+        const course=courseById(getCertificateCourseId(record));
+
+        const name=(student?.full_name || "").toLowerCase();
+        const email=(student?.email || "").toLowerCase();
+        const courseName=(course?.title || "").toLowerCase();
+        const number=String(getCertificateNumber(record)).toLowerCase();
+        const status=getCertificateStatus(record);
+
+        const matchesSearch=name.includes(search) ||
+            email.includes(search) ||
+            courseName.includes(search) ||
+            number.includes(search);
+
+        const matchesFilter=!filter || status===filter;
+
+        return matchesSearch && matchesFilter;
+
+    }).sort((a,b)=>
+        new Date(getCertificateDate(b))-
+        new Date(getCertificateDate(a))
+    );
+
+    if(!filtered.length){
+
+        container.innerHTML='<tr><td colspan="8" class="empty-state">No matching certificate records found.</td></tr>';
+
+    }else{
+
+        container.innerHTML=filtered.map((record,index)=>{
+
+            const student=studentById(getCertificateStudentId(record));
+            const course=courseById(getCertificateCourseId(record));
+
+            const number=getCertificateNumber(record);
+            const status=getCertificateStatus(record);
+            const url=getCertificateUrl(record);
+
+            const certificateLink=url
+                ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;text-decoration:none">View certificate ↗</a>`
+                : "—";
+
+            return `
+                <tr>
+                    <td>${index+1}</td>
+
+                    <td>
+                        <div class="student-name">${escapeHTML(student?.full_name || "Unknown student")}</div>
+                        <div class="student-email">${escapeHTML(student?.email || "")}</div>
+                    </td>
+
+                    <td>${escapeHTML(course?.title || record.course_name || getCertificateCourseId(record) || "—")}</td>
+                    <td>${escapeHTML(number)}</td>
+                    <td>${escapeHTML(record.level || record.course_level || "—")}</td>
+                    <td>${statusBadge(status)}</td>
+                    <td>${formatDate(getCertificateDate(record))}</td>
+                    <td>${certificateLink}</td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    document.getElementById("certificateCountLabel").textContent=
+        `${filtered.length} certificate${filtered.length===1?"":"s"}`;
+}
+
+/* ==========================================
    RECENT PAYMENTS
 ========================================== */
 
@@ -2294,7 +2584,6 @@ function renderRecentPayments(){
 function renderPayments(){
 
     const container=document.getElementById("paymentsTable");
-
     if(!container) return;
 
     const verified=getVerifiedPayments();
@@ -2323,8 +2612,7 @@ function renderPayments(){
         verified.length.toLocaleString();
 
     const search=(document.getElementById("paymentSearch")?.value || "")
-        .toLowerCase()
-        .trim();
+        .toLowerCase().trim();
 
     const status=(document.getElementById("paymentFilter")?.value || "")
         .toLowerCase();
@@ -2339,8 +2627,8 @@ function renderPayments(){
             const reference=(payment.transaction_reference || "").toLowerCase();
 
             const matchesSearch=name.includes(search) ||
-                                email.includes(search) ||
-                                reference.includes(search);
+                email.includes(search) ||
+                reference.includes(search);
 
             const matchesStatus=!status ||
                 String(payment.status).toLowerCase()===status;
@@ -2362,7 +2650,6 @@ function renderPayments(){
 
             return `
                 <tr>
-
                     <td>${index+1}</td>
 
                     <td>
@@ -2376,7 +2663,6 @@ function renderPayments(){
                     <td>${escapeHTML(payment.transaction_reference || "—")}</td>
                     <td>${formatDate(payment.created_at)}</td>
                     <td>${statusBadge(payment.status)}</td>
-
                 </tr>
             `;
 
@@ -2422,25 +2708,19 @@ function downloadCSV(filename,rows){
 function exportStudents(){
 
     const rows=[[
-        "Name",
-        "Email",
-        "Phone",
-        "Course Enrolments",
-        "Completed Lessons",
-        "Assessments Passed",
-        "Registration Date"
+        "Name","Email","Phone","Course Enrolments",
+        "Completed Lessons","Assessments Passed","Registration Date"
     ]];
 
     students.forEach(student=>{
 
-        const studentCourses=studentEnrolments(student.id);
         const records=studentProgress(student.id);
 
         rows.push([
             student.full_name,
             student.email,
             student.phone,
-            studentCourses.length,
+            studentEnrolments(student.id).length,
             totalCompletedLessons(records),
             totalPassedAssessments(records),
             formatDate(student.created_at)
@@ -2453,15 +2733,8 @@ function exportStudents(){
 function exportPayments(){
 
     const rows=[[
-        "Student",
-        "Email",
-        "Course",
-        "Amount",
-        "Currency",
-        "Provider",
-        "Transaction Reference",
-        "Status",
-        "Date"
+        "Student","Email","Course","Amount","Currency",
+        "Provider","Transaction Reference","Status","Date"
     ]];
 
     payments.forEach(payment=>{
@@ -2485,6 +2758,84 @@ function exportPayments(){
     downloadCSV("movtech-academy-transactions.csv",rows);
 }
 
+function exportEnrolments(){
+
+    const rows=[[
+        "Student","Email","Course","Access Level","Payment Status","Enrolment Date"
+    ]];
+
+    enrolments.forEach(record=>{
+
+        const student=studentById(record.student_id);
+        const course=courseById(record.course_id);
+
+        rows.push([
+            student?.full_name || "Unknown",
+            student?.email || "",
+            course?.title || record.course_name || "Unknown",
+            record.access_level,
+            record.payment_status,
+            formatDate(record.enrolled_at || record.updated_at)
+        ]);
+    });
+
+    downloadCSV("movtech-academy-enrolments.csv",rows);
+}
+
+function exportLearning(){
+
+    const rows=[[
+        "Student","Email","Course","Level","Completed Lessons",
+        "Assessment Score","Assessment Passed","Last Updated"
+    ]];
+
+    progressRecords.forEach(record=>{
+
+        const student=studentById(record.student_id);
+        const course=courseById(record.course_id);
+
+        rows.push([
+            student?.full_name || "Unknown",
+            student?.email || "",
+            course?.title || record.course_id,
+            record.level,
+            getCompletedLessons(record),
+            record.assessment_score,
+            isAssessmentPassed(record),
+            formatDate(record.updated_at)
+        ]);
+    });
+
+    downloadCSV("movtech-academy-learning-progress.csv",rows);
+}
+
+function exportCertificates(){
+
+    const rows=[[
+        "Student","Email","Course","Certificate Number",
+        "Level","Status","Issue Date","Certificate URL"
+    ]];
+
+    certificates.forEach(record=>{
+
+        const student=studentById(getCertificateStudentId(record));
+        const course=courseById(getCertificateCourseId(record));
+
+        rows.push([
+            student?.full_name || "Unknown",
+            student?.email || "",
+            course?.title || record.course_name || getCertificateCourseId(record),
+            getCertificateNumber(record),
+            record.level || record.course_level,
+            getCertificateStatus(record),
+            formatDate(getCertificateDate(record)),
+            getCertificateUrl(record)
+        ]);
+    });
+
+    downloadCSV("movtech-academy-certificates.csv",rows);
+}
+
 /* ==========================================
    NAVIGATION
 ========================================== */
@@ -2492,7 +2843,10 @@ function exportPayments(){
 const sectionTitles={
     overview:"Dashboard Overview",
     students:"Student Management",
+    enrolments:"Course Enrolments",
+    learning:"Learning Activity",
     courses:"Courses & Levels",
+    certificates:"Certificates",
     payments:"Payments & Transactions"
 };
 
@@ -2503,7 +2857,6 @@ function showSection(section,button){
     });
 
     const target=document.getElementById(section);
-
     if(!target) return;
 
     target.classList.add("active");
@@ -2515,21 +2868,17 @@ function showSection(section,button){
     if(button){
         button.classList.add("active");
     }else{
-
         const matchingButton=document.querySelector(
             `.nav-item[data-section="${section}"]`
         );
 
-        if(matchingButton){
-            matchingButton.classList.add("active");
-        }
+        if(matchingButton) matchingButton.classList.add("active");
     }
 
     document.getElementById("pageTitle").textContent=
         sectionTitles[section] || "Administration";
 
     closeSidebar();
-
     window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -2541,30 +2890,51 @@ function setupClickableCards(){
 
     document.querySelectorAll(".stat-card[data-section]").forEach(card=>{
 
-        card.setAttribute("role","button");
-        card.setAttribute("tabindex","0");
-
-        const destination=card.dataset.section;
-
-        card.setAttribute(
-            "aria-label",
-            `${card.querySelector("h3")?.textContent || "Statistics"} - open ${sectionTitles[destination] || destination}`
-        );
+        card.setAttribute("type","button");
 
         card.addEventListener("click",()=>{
 
+            const destination=card.dataset.section;
+            const filter=card.dataset.filter || "";
+
             showSection(destination);
 
-        });
+            /*
+             * Apply the relevant filter when a card has one.
+             */
 
-        card.addEventListener("keydown",event=>{
-
-            if(event.key==="Enter" || event.key===" "){
-
-                event.preventDefault();
-                showSection(destination);
-
+            if(destination==="learning" && filter){
+                const select=document.getElementById("learningFilter");
+                if(select){
+                    select.value=filter;
+                    renderLearning();
+                }
             }
+
+            if(destination==="enrolments" && filter){
+                const select=document.getElementById("enrolmentFilter");
+                if(select){
+                    select.value=filter;
+                    renderEnrolments();
+                }
+            }
+
+            if(destination==="certificates" && filter){
+                const select=document.getElementById("certificateFilter");
+                if(select){
+                    select.value=filter;
+                    renderCertificates();
+                }
+            }
+
+            if(destination==="payments" && filter){
+                const select=document.getElementById("paymentFilter");
+                if(select){
+                    select.value=filter;
+                    renderPayments();
+                }
+            }
+
         });
 
     });
@@ -2605,7 +2975,6 @@ async function logout(){
     }catch(error){
 
         console.error("Logout error:",error);
-
         alert("Unable to sign out. Please try again.");
     }
 }
@@ -2617,7 +2986,6 @@ async function logout(){
 supabaseClient.auth.onAuthStateChange((event,session)=>{
 
     if(event==="SIGNED_OUT" || !session){
-
         window.location.replace("login.html");
     }
 });
