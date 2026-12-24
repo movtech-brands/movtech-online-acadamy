@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
  --navy:#102B46;--blue:#0877C9;--blueDark:#0563A8;
@@ -125,6 +127,35 @@ td{background:white}
 .retirement-notice a{color:#075C99;font-weight:800}
 .hidden{display:none!important}
 .footer{text-align:center;color:#8A9AAA;font-size:11px;padding:20px}
+
+/* Enrolment panel */
+.enrollment-panel{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:27px;
+ margin-top:20px;
+ box-shadow:var(--shadow);
+ text-align:center;
+}
+.enrollment-panel h2{
+ font-family:Manrope,sans-serif;
+ color:var(--navy);
+ font-size:21px;
+ margin-bottom:8px;
+}
+.enrollment-panel p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:620px;
+ margin:0 auto 17px;
+}
+.enrollment-panel .primary-btn{min-width:230px}
+.enrollment-message{
+ margin-top:13px!important;
+ font-size:12px!important;
+ color:var(--blue)!important;
+}
 
 /* Persistent upgrade panel */
 .upgrade-panel{
@@ -286,6 +317,7 @@ td{background:white}
  .brand img{width:37px;height:37px}
  .payment-modal{padding:23px}
  .upgrade-panel{padding:21px}
+ .enrollment-panel{padding:22px 17px}
 }
 </style>
 </head>
@@ -317,54 +349,62 @@ td{background:white}
   </div>
  </div>
 
- <div class="progress-card">
-  <div class="progress-top">
-   <strong>Beginner course progress</strong>
-   <span id="progressText">0 of 8 completed</span>
-  </div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+ <div class="enrollment-panel" id="enrollmentPanel">
+  <h2>Start your Microsoft Publisher course</h2>
+  <p>Enrol in the free Beginner level to access all eight lessons, practical activities and the final assessment. Your learning progress will be saved to your student account.</p>
+  <button class="primary-btn" id="enrollButton" onclick="enrollInCourse()">Enrol in Free Beginner Course</button>
+  <p class="enrollment-message" id="enrollmentMessage" role="status"></p>
  </div>
 
- <h2 class="section-heading">Course levels</h2>
- <div class="level-grid">
-  <div class="level-card active">
-   <h3>01. Beginner</h3>
-   <p>Learn the foundations of desktop publishing and page design.</p>
-   <div class="level-status">● Available</div>
+ <div id="courseContent" class="hidden">
+  <div class="progress-card">
+   <div class="progress-top">
+    <strong>Beginner course progress</strong>
+    <span id="progressText">0 of 8 completed</span>
+   </div>
+   <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   </div>
-  <div class="level-card locked">
-   <h3>02. Intermediate</h3>
-   <p>Develop advanced layouts and professional publication skills.</p>
-   <div class="level-status">🔒 MWK 15,000 access</div>
-  </div>
-  <div class="level-card locked">
-   <h3>03. Expert</h3>
-   <p>Master advanced publication production and professional workflows.</p>
-   <div class="level-status">🔒 Included with paid access</div>
-  </div>
- </div>
 
- <h2 class="section-heading">Beginner lessons</h2>
- <div class="lesson-list" id="lessonList"></div>
-
- <div class="assessment-card">
-  <h3 style="color:var(--navy);font-family:Manrope;font-size:17px">Beginner assessment</h3>
-  <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Complete all eight lessons to access the 10-question assessment. You need at least 6 correct answers (60%) to pass.</p>
-  <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
-  <div class="notice">Passing the assessment completes the Beginner level. You will then be offered the one-time MWK 15,000 course payment to unlock both Intermediate and Expert levels.</div>
- </div>
-
- <!-- Persistent upgrade panel appears after passing -->
- <div class="upgrade-panel hidden" id="upgradePanel">
-  <div class="upgrade-kicker">YOUR NEXT STEP</div>
-  <h3>Ready for Intermediate and Expert?</h3>
-  <p>Your Beginner assessment is complete. Unlock both higher levels with one payment.</p>
-  <div class="upgrade-price">
-   <strong>MWK 15,000</strong>
-   <span>One-time payment for both levels</span>
+  <h2 class="section-heading">Course levels</h2>
+  <div class="level-grid">
+   <div class="level-card active">
+    <h3>01. Beginner</h3>
+    <p>Learn the foundations of desktop publishing and page design.</p>
+    <div class="level-status">● Available</div>
+   </div>
+   <div class="level-card locked">
+    <h3>02. Intermediate</h3>
+    <p>Develop advanced layouts and professional publication skills.</p>
+    <div class="level-status">🔒 MWK 15,000 access</div>
+   </div>
+   <div class="level-card locked">
+    <h3>03. Expert</h3>
+    <p>Master advanced publication production and professional workflows.</p>
+    <div class="level-status">🔒 Included with paid access</div>
+   </div>
   </div>
-  <button class="payment-primary" onclick="showPayment()">Unlock Intermediate &amp; Expert →</button>
-  <div class="upgrade-note">You can return here whenever you are ready.</div>
+
+  <h2 class="section-heading">Beginner lessons</h2>
+  <div class="lesson-list" id="lessonList"></div>
+
+  <div class="assessment-card">
+   <h3 style="color:var(--navy);font-family:Manrope;font-size:17px">Beginner assessment</h3>
+   <p style="font-size:13px;color:var(--muted);margin:6px 0 12px">Complete all eight lessons to access the 10-question assessment. You need at least 6 correct answers (60%) to pass.</p>
+   <button class="primary-btn" id="assessmentButton" onclick="openAssessment()" disabled>Assessment locked</button>
+   <div class="notice">Passing the assessment completes the Beginner level. You will then be offered the one-time MWK 15,000 course payment to unlock both Intermediate and Expert levels.</div>
+  </div>
+
+  <div class="upgrade-panel hidden" id="upgradePanel">
+   <div class="upgrade-kicker">YOUR NEXT STEP</div>
+   <h3>Ready for Intermediate and Expert?</h3>
+   <p>Your Beginner assessment is complete. Unlock both higher levels with one payment.</p>
+   <div class="upgrade-price">
+    <strong>MWK 15,000</strong>
+    <span>One-time payment for both levels</span>
+   </div>
+   <button class="payment-primary" onclick="showPayment()">Unlock Intermediate &amp; Expert →</button>
+   <div class="upgrade-note">You can return here whenever you are ready.</div>
+  </div>
  </div>
 </section>
 
@@ -394,7 +434,6 @@ td{background:white}
 </section>
 </main>
 
-<!-- Assessment completion prompt -->
 <div class="payment-overlay" id="assessmentPromptOverlay" role="dialog" aria-modal="true" aria-labelledby="assessmentPromptTitle">
  <div class="payment-modal">
   <div class="payment-icon">✓</div>
@@ -405,7 +444,6 @@ td{background:white}
  </div>
 </div>
 
-<!-- Payment window -->
 <div class="payment-overlay" id="paymentOverlay" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
  <div class="payment-modal">
   <div class="payment-icon">✓</div>
@@ -435,6 +473,24 @@ td{background:white}
 <div class="footer">© <span id="year"></span> Movtech Academy • Learn. Practise. Grow.</div>
 
 <script>
+/* ==========================================
+   SUPABASE CONFIGURATION
+========================================== */
+const SUPABASE_URL="https://qcvymivtcgbbjbwhyeiw.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
+const COURSE_ID="publisher";
+const COURSE_NAME="Microsoft Publisher";
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+let currentUser=null;
+let enrollment=null;
+let isEnrolled=false;
+
 const STORAGE_KEY="movtech_publisher_beginner_progress_v1";
 
 /*
@@ -734,6 +790,9 @@ let pausedElapsed=0;
 let currentDuration=0;
 let selectedVoice=null;
 
+/* ==========================================
+   LOCAL PROGRESS FALLBACK
+========================================== */
 function loadProgress(){
  try{
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -748,14 +807,190 @@ function loadProgress(){
  return {completed:[],assessmentPassed:false,assessmentScore:null};
 }
 
-function saveProgress(){
+/* ==========================================
+   LOAD PROGRESS FROM SUPABASE
+========================================== */
+async function loadCloudProgress(){
+ const {data,error}=await supabaseClient
+  .from("course_progress")
+  .select("completed_lessons,assessment_passed,assessment_score")
+  .eq("student_id",currentUser.id)
+  .eq("course_id",COURSE_ID)
+  .eq("level","beginner")
+  .maybeSingle();
+
+ if(error)throw error;
+
+ progress={
+  completed:Array.isArray(data?.completed_lessons)
+   ?[...new Set(data.completed_lessons.filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length))].sort((a,b)=>a-b)
+   :[],
+  assessmentPassed:!!data?.assessment_passed,
+  assessmentScore:Number.isInteger(data?.assessment_score)?data.assessment_score:null
+ };
+
  try{
   localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
- }catch(e){
-  console.error("Could not save course progress:",e);
+ }catch(e){}
+}
+
+/* ==========================================
+   SAVE PROGRESS TO SUPABASE
+========================================== */
+async function saveProgress(){
+ if(!currentUser||!isEnrolled){
+  throw new Error("Please enrol in this course before saving progress.");
+ }
+
+ const {error}=await supabaseClient
+  .from("course_progress")
+  .upsert({
+   student_id:currentUser.id,
+   course_id:COURSE_ID,
+   level:"beginner",
+   completed_lessons:progress.completed,
+   assessment_passed:progress.assessmentPassed,
+   assessment_score:progress.assessmentScore,
+   updated_at:new Date().toISOString()
+  },{
+   onConflict:"student_id,course_id,level"
+  });
+
+ if(error)throw error;
+
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+ }catch(e){}
+}
+
+/* ==========================================
+   CHECK ENROLMENT AND INITIALISE COURSE
+========================================== */
+async function initialiseCourse(){
+ const panel=document.getElementById("enrollmentPanel");
+ const message=document.getElementById("enrollmentMessage");
+ const button=document.getElementById("enrollButton");
+
+ try{
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+  if(authError)throw authError;
+
+  if(!user){
+   window.location.href="login.html";
+   return;
+  }
+
+  currentUser=user;
+
+  const {data,error}=await supabaseClient
+   .from("course_enrollments")
+   .select("id,course_id,course_name,access_level,payment_status")
+   .eq("student_id",user.id)
+   .eq("course_id",COURSE_ID)
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!data){
+   isEnrolled=false;
+   document.getElementById("courseContent").classList.add("hidden");
+   panel.classList.remove("hidden");
+   return;
+  }
+
+  enrollment=data;
+  isEnrolled=true;
+
+  await loadCloudProgress();
+
+  panel.classList.add("hidden");
+  document.getElementById("courseContent").classList.remove("hidden");
+
+  renderCourse();
+
+ }catch(error){
+  console.error("Publisher course initialisation failed:",error);
+
+  panel.classList.remove("hidden");
+  document.getElementById("courseContent").classList.add("hidden");
+
+  message.textContent="We could not load your enrolment. Please check your connection and try again.";
+
+  button.textContent="Retry";
+  button.disabled=false;
  }
 }
 
+/* ==========================================
+   ENROL IN FREE BEGINNER COURSE
+========================================== */
+async function enrollInCourse(){
+ const button=document.getElementById("enrollButton");
+ const message=document.getElementById("enrollmentMessage");
+
+ if(!currentUser){
+  window.location.href="login.html";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Submitting enrolment...";
+ message.textContent="Please wait while we register your enrolment.";
+
+ try{
+  const {data,error}=await supabaseClient
+   .from("course_enrollments")
+   .insert({
+    student_id:currentUser.id,
+    course_id:COURSE_ID,
+    course_name:COURSE_NAME,
+    access_level:"beginner",
+    payment_status:"free"
+   })
+   .select("id,course_id,course_name,access_level,payment_status")
+   .single();
+
+  let savedEnrollment=data;
+
+  if(error){
+   const {data:existing,error:existingError}=await supabaseClient
+    .from("course_enrollments")
+    .select("id,course_id,course_name,access_level,payment_status")
+    .eq("student_id",currentUser.id)
+    .eq("course_id",COURSE_ID)
+    .maybeSingle();
+
+   if(existingError)throw existingError;
+   if(!existing)throw error;
+
+   savedEnrollment=existing;
+  }
+
+  enrollment=savedEnrollment;
+  isEnrolled=true;
+
+  await loadCloudProgress();
+
+  document.getElementById("enrollmentPanel").classList.add("hidden");
+  document.getElementById("courseContent").classList.remove("hidden");
+
+  renderCourse();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+ }catch(error){
+  console.error("Publisher enrolment failed:",error);
+
+  message.textContent="Your enrolment could not be completed. Please try again.";
+  button.disabled=false;
+  button.textContent="Try Enrolling Again";
+ }
+}
+
+/* ==========================================
+   COURSE PROGRESS AND DISPLAY
+========================================== */
 function isUnlocked(index){
  return index===0||progress.completed.includes(index-1);
 }
@@ -768,6 +1003,8 @@ function renderUpgradePanel(){
 }
 
 function renderCourse(){
+ if(!isEnrolled)return;
+
  const list=document.getElementById("lessonList");
  list.innerHTML="";
 
@@ -789,10 +1026,12 @@ function renderCourse(){
  });
 
  const count=progress.completed.length;
+
  document.getElementById("progressText").textContent=`${count} of ${lessons.length} completed`;
  document.getElementById("progressFill").style.width=(count/lessons.length*100)+"%";
 
  const btn=document.getElementById("assessmentButton");
+
  btn.disabled=count!==lessons.length||progress.assessmentPassed;
 
  btn.textContent=progress.assessmentPassed
@@ -805,6 +1044,8 @@ function renderCourse(){
 }
 
 function showAssessmentPrompt(){
+ if(!isEnrolled)return;
+
  if(progress.completed.length===lessons.length&&!progress.assessmentPassed){
   document.getElementById("assessmentPromptOverlay").classList.add("show");
  }
@@ -819,11 +1060,15 @@ function startAssessmentFromPrompt(){
  openAssessment();
 }
 
-/* Select one English voice for all sections where available. */
+/* ==========================================
+   AUDIO NARRATION
+========================================== */
 function chooseVoice(){
  if(!("speechSynthesis" in window))return;
+
  const voices=window.speechSynthesis.getVoices();
  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+
  selectedVoice=english.find(v=>/Google.*English|Microsoft.*English/i.test(v.name))
   ||english.find(v=>/English/i.test(v.name))
   ||english[0]||null;
@@ -836,11 +1081,14 @@ if("speechSynthesis" in window){
 
 function stopAllAudio(){
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+
  clearInterval(progressTimer);
+
  activePlayer=null;
  activeUtterance=null;
  paused=false;
  pausedElapsed=0;
+
  document.querySelectorAll(".audio-player").forEach(resetPlayer);
 }
 
@@ -849,6 +1097,7 @@ function resetPlayer(player){
  const status=player.querySelector(".audio-status");
  const fill=player.querySelector(".audio-progress-fill");
  const elapsed=player.querySelector(".elapsed");
+
  if(play)play.textContent="▶";
  if(status)status.textContent="Ready to play";
  if(fill)fill.style.width="0%";
@@ -894,6 +1143,7 @@ function getSectionText(player){
 
 function formatTime(seconds){
  if(!Number.isFinite(seconds))return "0:00";
+
  const s=Math.max(0,Math.floor(seconds));
  return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 }
@@ -904,8 +1154,10 @@ function estimateDuration(text,rate){
 
 function updateAudioProgress(){
  if(!activePlayer||paused)return;
+
  const elapsed=pausedElapsed+(Date.now()-utteranceStart)/1000;
  const percent=Math.min(99,(elapsed/currentDuration)*100);
+
  activePlayer.querySelector(".audio-progress-fill").style.width=percent+"%";
  activePlayer.querySelector(".elapsed").textContent=formatTime(elapsed);
 }
@@ -921,8 +1173,10 @@ function startReading(player){
 
  const rate=parseFloat(player.querySelector(".audio-speed").value)||1;
  const utterance=new SpeechSynthesisUtterance(text);
+
  utterance.rate=rate;
  utterance.pitch=1;
+
  if(selectedVoice)utterance.voice=selectedVoice;
 
  activePlayer=player;
@@ -937,14 +1191,17 @@ function startReading(player){
 
  utterance.onstart=()=>{
   if(activeUtterance!==utterance)return;
+
   player.querySelector(".audio-status").textContent="Reading";
   utteranceStart=Date.now();
+
   clearInterval(progressTimer);
   progressTimer=setInterval(updateAudioProgress,200);
  };
 
  utterance.onboundary=event=>{
   if(activeUtterance!==utterance||paused)return;
+
   if(event.charIndex!==undefined){
    const pct=Math.min(99,event.charIndex/Math.max(1,text.length)*100);
    player.querySelector(".audio-progress-fill").style.width=pct+"%";
@@ -953,11 +1210,14 @@ function startReading(player){
 
  utterance.onend=()=>{
   if(activeUtterance!==utterance)return;
+
   clearInterval(progressTimer);
+
   player.querySelector(".audio-main").textContent="▶";
   player.querySelector(".audio-status").textContent="Finished";
   player.querySelector(".audio-progress-fill").style.width="100%";
   player.querySelector(".elapsed").textContent=player.querySelector(".duration").textContent;
+
   activePlayer=null;
   activeUtterance=null;
   paused=false;
@@ -966,11 +1226,15 @@ function startReading(player){
 
  utterance.onerror=event=>{
   if(activeUtterance!==utterance)return;
+
   clearInterval(progressTimer);
+
   if(event.error!=="canceled"&&event.error!=="interrupted"){
    player.querySelector(".audio-status").textContent="Audio unavailable";
   }
+
   player.querySelector(".audio-main").textContent="▶";
+
   activePlayer=null;
   activeUtterance=null;
   paused=false;
@@ -984,22 +1248,30 @@ function toggleAudio(button){
 
  if(activePlayer===player&&paused){
   window.speechSynthesis.resume();
+
   paused=false;
   utteranceStart=Date.now();
+
   button.textContent="Ⅱ";
   player.querySelector(".audio-status").textContent="Reading";
+
   clearInterval(progressTimer);
   progressTimer=setInterval(updateAudioProgress,200);
+
   return;
  }
 
  if(activePlayer===player&&!paused){
   window.speechSynthesis.pause();
+
   pausedElapsed+=(Date.now()-utteranceStart)/1000;
   paused=true;
+
   clearInterval(progressTimer);
+
   button.textContent="▶";
   player.querySelector(".audio-status").textContent="Paused";
+
   return;
  }
 
@@ -1012,7 +1284,9 @@ function stopAudio(button){
 
  if(activePlayer===player){
   window.speechSynthesis.cancel();
+
   clearInterval(progressTimer);
+
   activePlayer=null;
   activeUtterance=null;
   paused=false;
@@ -1028,20 +1302,27 @@ function changeSpeed(select){
 
  if(activePlayer===player){
   window.speechSynthesis.cancel();
+
   clearInterval(progressTimer);
+
   activePlayer=null;
   activeUtterance=null;
   paused=false;
   pausedElapsed=0;
+
   resetPlayer(player);
   startReading(player);
  }
 }
 
+/* ==========================================
+   LESSON DISPLAY
+========================================== */
 function openLesson(index){
- if(!isUnlocked(index))return;
+ if(!isEnrolled||!isUnlocked(index))return;
 
  stopAllAudio();
+
  currentLesson=index;
 
  const lesson=lessons[index];
@@ -1063,7 +1344,9 @@ function openLesson(index){
 
   let html=`<div class="lesson-copy"><h3>${escapeHTML(section.title)}</h3>`;
 
-  (section.paragraphs||[]).forEach(p=>html+=`<p>${escapeHTML(p)}</p>`);
+  (section.paragraphs||[]).forEach(p=>{
+   html+=`<p>${escapeHTML(p)}</p>`;
+  });
 
   if(section.bullets){
    html+="<ul>"+section.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")+"</ul>";
@@ -1071,13 +1354,16 @@ function openLesson(index){
 
   if(section.table){
    html+='<div class="table-wrap"><table>';
+
    section.table.forEach((row,rowIndex)=>{
     html+="<tr>"+row.map(cell=>rowIndex===0?`<th>${escapeHTML(cell)}</th>`:`<td>${escapeHTML(cell)}</td>`).join("")+"</tr>";
    });
+
    html+="</table></div>";
   }
 
   html+="</div>"+audioPlayerHTML();
+
   card.innerHTML=html;
   content.appendChild(card);
  });
@@ -1112,6 +1398,7 @@ function openLesson(index){
  `);
 
  const completeButton=document.getElementById("completeButton");
+
  completeButton.textContent=progress.completed.includes(index)
   ?(index===lessons.length-1?"Lesson completed ✓":"Continue to next lesson →")
   :"Complete lesson & continue →";
@@ -1119,11 +1406,36 @@ function openLesson(index){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function completeLesson(){
+/* ==========================================
+   COMPLETE LESSON AND SAVE TO CLOUD
+========================================== */
+async function completeLesson(){
+ if(!isEnrolled)return;
+
+ const completeButton=document.getElementById("completeButton");
+
  if(!progress.completed.includes(currentLesson)){
   progress.completed.push(currentLesson);
   progress.completed.sort((a,b)=>a-b);
-  saveProgress();
+
+  completeButton.disabled=true;
+  completeButton.textContent="Saving your progress...";
+
+  try{
+   await saveProgress();
+  }catch(error){
+   console.error("Could not save Publisher lesson progress:",error);
+
+   progress.completed=progress.completed.filter(n=>n!==currentLesson);
+
+   completeButton.disabled=false;
+   completeButton.textContent="Complete lesson & continue →";
+
+   alert("Your progress could not be saved to your account. Please check your connection and try again.");
+   return;
+  }
+
+  completeButton.disabled=false;
  }
 
  stopAllAudio();
@@ -1138,6 +1450,8 @@ function completeLesson(){
 }
 
 function showCourse(){
+ if(!isEnrolled)return;
+
  stopAllAudio();
 
  document.getElementById("lessonView").style.display="none";
@@ -1145,10 +1459,16 @@ function showCourse(){
  document.getElementById("courseView").style.display="block";
 
  renderCourse();
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ==========================================
+   ASSESSMENT
+========================================== */
 function openAssessment(){
+ if(!isEnrolled)return;
+
  if(progress.completed.length!==lessons.length||progress.assessmentPassed)return;
 
  stopAllAudio();
@@ -1170,17 +1490,22 @@ function openAssessment(){
   </div>`).join("");
 
  document.getElementById("assessmentResult").innerHTML="";
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function submitAssessment(){
- if(progress.assessmentPassed)return;
+/* ==========================================
+   SUBMIT ASSESSMENT AND SAVE RESULT
+========================================== */
+async function submitAssessment(){
+ if(!isEnrolled||progress.assessmentPassed)return;
 
  let score=0;
  let unanswered=0;
 
  questions.forEach((q,i)=>{
   const answer=document.querySelector(`input[name="q${i}"]:checked`);
+
   if(!answer)unanswered++;
   else if(Number(answer.value)===q.a)score++;
  });
@@ -1196,7 +1521,29 @@ function submitAssessment(){
  if(passed){
   progress.assessmentPassed=true;
   progress.assessmentScore=score;
-  saveProgress();
+
+  result.innerHTML=`
+   <div class="result-box result-pass">
+    <strong>Saving your assessment result...</strong><br>
+    Please wait while your result is saved to your student account.
+   </div>`;
+
+  try{
+   await saveProgress();
+  }catch(error){
+   console.error("Could not save Publisher assessment:",error);
+
+   progress.assessmentPassed=false;
+   progress.assessmentScore=null;
+
+   result.innerHTML=`
+    <div class="result-box result-fail">
+     <strong>Could not save your assessment.</strong><br>
+     Your result could not be saved to your account. Please check your connection and submit again.
+    </div>`;
+
+   return;
+  }
 
   result.innerHTML=`
    <div class="result-box result-pass">
@@ -1207,7 +1554,6 @@ function submitAssessment(){
   renderCourse();
   showCourse();
 
-  /* Display the payment window after the upgrade panel is rendered. */
   setTimeout(showPayment,500);
 
  }else{
@@ -1219,8 +1565,11 @@ function submitAssessment(){
  }
 }
 
+/* ==========================================
+   PAYMENT WINDOW
+========================================== */
 function showPayment(){
- if(!progress.assessmentPassed)return;
+ if(!isEnrolled||!progress.assessmentPassed)return;
 
  document.getElementById("paymentMessage").style.display="none";
  document.getElementById("paymentOverlay").classList.add("show");
@@ -1242,6 +1591,9 @@ function continueToPayment(){
  message.style.display="block";
 }
 
+/* ==========================================
+   NAVIGATION
+========================================== */
 function goBack(){
  if(document.getElementById("lessonView").style.display==="block"||
     document.getElementById("assessmentView").style.display==="block"){
@@ -1252,10 +1604,12 @@ function goBack(){
  }
 }
 
+/* ==========================================
+   INITIALISE PAGE
+========================================== */
 document.getElementById("year").textContent=new Date().getFullYear();
 
-/* Restore course progress and the upgrade panel without reopening payment. */
-renderCourse();
+initialiseCourse();
 </script>
 </body>
 </html>
