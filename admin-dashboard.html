@@ -1115,11 +1115,8 @@ tbody tr:hover{background:#FBFDFF}
         </button>
     </div>
 
-    <div class="info-note">
-        Certificate records are loaded directly from your existing <strong>course_certificates</strong>
-        table. The dashboard displays the fields available in that table. Certificate eligibility
-        cannot be reliably calculated from progress records alone unless the total lesson requirements
-        for each course are also available.
+    <div class="info-note" id="certificateTableNotice">
+        Certificate records are loaded from <strong>course_certificates</strong>. Eligibility is not calculated automatically because the total lesson requirements for each course are not included in the available schema.
     </div>
 
     <div class="table-panel">
@@ -1273,6 +1270,8 @@ let progressRecords = [];
 let payments = [];
 let courseAccess = [];
 let certificates = [];
+let certificateTableAvailable = true;
+let certificateTableError = "";
 
 let loadingData = false;
 
@@ -1491,6 +1490,10 @@ async function fetchOptionalTable(table,columns,filters={}){
         return await fetchAllPages(table,columns,filters);
     }catch(error){
         console.warn(`Optional table ${table} could not be loaded:`,error.message);
+        if(table === "course_certificates"){
+            certificateTableAvailable = false;
+            certificateTableError = error.message || "Certificate table is unavailable.";
+        }
         return [];
     }
 }
@@ -1504,6 +1507,8 @@ async function loadDashboard(){
     if(loadingData) return;
 
     loadingData=true;
+    certificateTableAvailable=true;
+    certificateTableError="";
     document.getElementById("dataWarning").style.display="none";
 
     try{
@@ -1539,7 +1544,7 @@ async function loadDashboard(){
                 {order:{column:"updated_at",ascending:false}}
             ),
 
-            fetchOptionalTable(
+            fetchAllPages(
                 "course_payments",
                 "id,student_id,course_id,amount,currency,provider,transaction_reference,status,verified_at,created_at",
                 {order:{column:"created_at",ascending:false}}
@@ -1909,7 +1914,7 @@ function renderOverview(){
         enrolments.length.toLocaleString();
 
     document.getElementById("totalCourses").textContent=
-        courses.length.toLocaleString();
+        courses.filter(course=>course.is_published===true).length.toLocaleString();
 
     document.getElementById("totalRevenue").textContent=
         formatMoney(getRevenue());
@@ -1992,16 +1997,16 @@ function renderOverview(){
         learningStudents.toLocaleString();
 
     document.getElementById("certificateTotal").textContent=
-        certificates.length.toLocaleString();
+        certificateTableAvailable ? certificates.length.toLocaleString() : "—";
 
     document.getElementById("certificateIssued").textContent=
-        issued.toLocaleString();
+        certificateTableAvailable ? issued.toLocaleString() : "—";
 
     document.getElementById("certificatePending").textContent=
-        pending.toLocaleString();
+        certificateTableAvailable ? pending.toLocaleString() : "—";
 
     document.getElementById("certificateRevoked").textContent=
-        certificates.filter(isCertificateRevoked).length.toLocaleString();
+        certificateTableAvailable ? certificates.filter(isCertificateRevoked).length.toLocaleString() : "—";
 
     renderCourseSummary();
     renderRevenueChart();
@@ -2466,6 +2471,18 @@ function renderCertificates(){
 
     const container=document.getElementById("certificatesTable");
     if(!container) return;
+
+    const notice=document.getElementById("certificateTableNotice");
+    if(!certificateTableAvailable){
+        if(notice){
+            notice.innerHTML='The <strong>course_certificates</strong> table is not available yet. Create it in Supabase and refresh this page to enable certificate records.';
+        }
+        container.innerHTML='<tr><td colspan="8" class="empty-state">Certificate records are not configured yet.</td></tr>';
+        document.getElementById("certificateCountLabel").textContent="Certificate table not configured";
+        return;
+    }else if(notice){
+        notice.innerHTML='Certificate records are loaded from <strong>course_certificates</strong>. Eligibility is not calculated automatically because the total lesson requirements for each course are not included in the available schema.';
+    }
 
     const search=(document.getElementById("certificateSearch")?.value || "")
         .toLowerCase().trim();
