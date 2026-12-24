@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,36 +36,15 @@ button{font-family:inherit;cursor:pointer}
 .sidebar-note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);padding:15px;border-radius:12px;margin-bottom:18px}
 .sidebar-note strong{font-size:12px;display:block;margin-bottom:6px}
 .sidebar-note p{font-size:10px;color:#aab9cf;line-height:1.7}
-  .sidebar {
-  height: 100vh;
-  height: 100dvh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  scrollbar-width: thin;
-  scrollbar-color: #45627d transparent;
+.sidebar {
+  height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;
+  position:fixed;top:0;left:0;display:flex;flex-direction:column;
+  scrollbar-width:thin;scrollbar-color:#45627d transparent;
 }
-
-.sidebar::-webkit-scrollbar {
-  width: 5px;
-}
-
-.sidebar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-  background: #45627d;
-  border-radius: 10px;
-}
-
-.sidebar::-webkit-scrollbar-thumb:hover {
-  background: #1677C8;
-}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:#45627d;border-radius:10px}
+.sidebar::-webkit-scrollbar-thumb:hover{background:#1677C8}
 
 /* MAIN */
 .main{margin-left:260px;width:calc(100% - 260px);min-height:100vh}
@@ -308,7 +286,6 @@ button{font-family:inherit;cursor:pointer}
 
 <div class="content">
 
-<!-- DASHBOARD -->
 <section class="view active" id="view-dashboard">
   <div class="welcome">
     <div class="welcome-content">
@@ -347,7 +324,6 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- MY COURSES -->
 <section class="view" id="view-mycourses">
   <div class="section-heading">
     <div><div class="eyebrow">YOUR EDUCATION</div><h2>My Courses</h2><p>Your enrolled courses and learning progress.</p></div>
@@ -356,7 +332,6 @@ button{font-family:inherit;cursor:pointer}
   <div class="course-grid" id="myCoursesGrid"></div>
 </section>
 
-<!-- CATALOGUE -->
 <section class="view" id="view-catalogue">
   <div class="section-heading"><div><div class="eyebrow">EXPLORE AND LEARN</div><h2>Course Catalogue</h2><p>Choose a course and start developing valuable practical skills.</p></div></div>
   <div class="catalogue-label"><h3>Available Courses</h3><span>4 courses</span></div>
@@ -369,7 +344,6 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </section>
 
-<!-- PROGRESS -->
 <section class="view" id="view-progress">
   <div class="section-heading">
     <div><div class="eyebrow">YOUR DEVELOPMENT</div><h2>Learning Progress</h2><p>Monitor your learning activities and achievements.</p></div>
@@ -378,13 +352,14 @@ button{font-family:inherit;cursor:pointer}
   <div class="progress-list" id="progressList"></div>
 </section>
 
-<!-- ASSESSMENTS -->
 <section class="view" id="view-assessments">
-  <div class="section-heading"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Assessments</h2><p>Review your course assessment results.</p></div></div>
+  <div class="section-heading">
+    <div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Assessments</h2><p>Review your course assessment results.</p></div>
+    <button class="secondary-btn" onclick="refreshLearningData()">↻ Refresh</button>
+  </div>
   <div class="progress-list" id="assessmentList"></div>
 </section>
 
-<!-- CERTIFICATES -->
 <section class="view" id="view-certificates">
   <div class="section-heading"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h2>Certificates</h2><p>Access certificates associated with passed course assessments.</p></div></div>
   <div id="certificateNotice" class="modal-note" style="margin:0 0 18px">
@@ -393,7 +368,6 @@ button{font-family:inherit;cursor:pointer}
   <div class="certificate-grid" id="certificateGrid"></div>
 </section>
 
-<!-- PROFILE -->
 <section class="view" id="view-profile">
   <div class="section-heading"><div><div class="eyebrow">ACCOUNT SETTINGS</div><h2>My Profile</h2><p>Your personal account information.</p></div></div>
   <div class="profile-grid">
@@ -414,7 +388,6 @@ button{font-family:inherit;cursor:pointer}
 </main>
 </div>
 
-<!-- COURSE MODAL -->
 <div class="modal-overlay" id="courseModal">
   <div class="modal">
     <div class="modal-head"><h3 id="modalCourseTitle">Course Details</h3><button class="close-btn" onclick="closeModal()">×</button></div>
@@ -433,10 +406,6 @@ button{font-family:inherit;cursor:pointer}
 <script>
 "use strict";
 
-// ==========================================
-// CONFIGURATION
-// ==========================================
-
 const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
 
@@ -451,8 +420,6 @@ let enrolledCourses = [];
 let courseProgress = [];
 let certificateRecords = [];
 
-// Known lesson totals. Add the actual lesson totals for other courses
-// after confirming the lesson count in each course page.
 const COURSE_LESSON_TOTALS = {
   word: 8
 };
@@ -463,9 +430,7 @@ const LEVEL_NAMES = {
   expert: "Expert"
 };
 
-// ==========================================
-// HELPERS
-// ==========================================
+/* HELPERS */
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -513,7 +478,7 @@ function getCoursePercent(courseId) {
     .filter(value => value !== null);
 
   if (!percentages.length) {
-    return rows.some(row => row.assessment_passed) ? 100 : 0;
+    return rows.some(row => isAssessmentPassed(row.assessment_passed)) ? 100 : 0;
   }
 
   return Math.round(
@@ -538,9 +503,66 @@ function formatDate(value) {
   });
 }
 
-// ==========================================
-// LOADING SCREEN
-// ==========================================
+/* ASSESSMENT HELPERS */
+
+/* Handles boolean and common text representations of pass/fail. */
+function isAssessmentPassed(value) {
+  return value === true ||
+    value === 1 ||
+    String(value).toLowerCase() === "true" ||
+    String(value).toLowerCase() === "passed";
+}
+
+/* A score of zero is a valid score, not a missing result. */
+function hasAssessmentScore(value) {
+  return value !== null &&
+    value !== undefined &&
+    String(value).trim() !== "" &&
+    Number.isFinite(Number(value));
+}
+
+function hasAssessmentResult(row) {
+  return isAssessmentPassed(row.assessment_passed) ||
+    hasAssessmentScore(row.assessment_score) ||
+    String(row.assessment_passed).toLowerCase() === "false" ||
+    String(row.assessment_passed).toLowerCase() === "failed";
+}
+
+function getAssessmentStatus(row) {
+  if (isAssessmentPassed(row.assessment_passed)) {
+    return {
+      label:"PASSED",
+      className:"done",
+      description:"Certificate eligible"
+    };
+  }
+
+  if (
+    String(row.assessment_passed).toLowerCase() === "false" ||
+    String(row.assessment_passed).toLowerCase() === "failed"
+  ) {
+    return {
+      label:"NOT PASSED",
+      className:"pending",
+      description:"Further learning required"
+    };
+  }
+
+  return {
+    label:"RESULT RECORDED",
+    className:"",
+    description:"Assessment result recorded"
+  };
+}
+
+function formatAssessmentScore(value) {
+  if (!hasAssessmentScore(value)) return "Not recorded";
+
+  const score = Number(value);
+  return `${Number.isInteger(score) ? score : score.toFixed(1)}%`;
+}
+
+/* LOADING SCREEN */
 
 function hideLoading() {
   const screen = document.getElementById("loadingScreen");
@@ -573,9 +595,7 @@ function withTimeout(promise, milliseconds, message) {
     .finally(() => clearTimeout(timer));
 }
 
-// ==========================================
-// SUPABASE LIBRARY
-// ==========================================
+/* SUPABASE LIBRARY */
 
 async function loadSupabaseLibrary() {
   if (window.supabase && window.supabase.createClient) return true;
@@ -625,9 +645,7 @@ const loadingWatchdog = setTimeout(() => {
   }
 }, 25000);
 
-// ==========================================
-// COURSE CATALOGUE
-// ==========================================
+/* COURSE CATALOGUE */
 
 const courses = [
   {
@@ -726,9 +744,7 @@ function renderCourses() {
   document.getElementById("statAvailable").textContent = available.length;
 }
 
-// ==========================================
-// COURSE MODAL
-// ==========================================
+/* COURSE MODAL */
 
 function openCourse(id) {
   const course = getCourse(id);
@@ -746,9 +762,7 @@ document.getElementById("courseModal").addEventListener("click", function(e) {
   if (e.target === this) closeModal();
 });
 
-// ==========================================
-// NAVIGATION
-// ==========================================
+/* NAVIGATION */
 
 const viewTitles = {
   dashboard:"Dashboard",
@@ -781,9 +795,7 @@ document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
   btn.addEventListener("click", () => showView(btn.dataset.view));
 });
 
-// ==========================================
-// MOBILE SIDEBAR
-// ==========================================
+/* MOBILE SIDEBAR */
 
 const sidebar = document.getElementById("sidebar");
 const mobileOverlay = document.getElementById("mobileOverlay");
@@ -800,9 +812,7 @@ function closeSidebar() {
 
 mobileOverlay.addEventListener("click", closeSidebar);
 
-// ==========================================
-// TOAST
-// ==========================================
+/* TOAST */
 
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -811,9 +821,7 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3000);
 }
 
-// ==========================================
-// STUDENT PROFILE
-// ==========================================
+/* STUDENT PROFILE */
 
 function displayProfile(user, profile) {
   if (!user) return;
@@ -869,9 +877,7 @@ async function loadStudentProfile(user) {
   }
 }
 
-// ==========================================
-// LOAD ENROLMENTS AND PROGRESS
-// ==========================================
+/* LOAD ENROLMENTS AND PROGRESS */
 
 async function refreshLearningData() {
   if (!db || !currentUser) return;
@@ -923,9 +929,7 @@ async function refreshLearningData() {
   }
 }
 
-// ==========================================
-// MY COURSES
-// ==========================================
+/* MY COURSES */
 
 function getEnrolmentProgress(enrolment) {
   const rows = getCourseProgress(enrolment.course_id);
@@ -941,7 +945,7 @@ function getEnrolmentProgress(enrolment) {
 
   const percentage = total
     ? Math.min(100, Math.round((completed / total) * 100))
-    : (rows.some(row => row.assessment_passed) ? 100 : 0);
+    : (rows.some(row => isAssessmentPassed(row.assessment_passed)) ? 100 : 0);
 
   return {rows,completed,total,percentage};
 }
@@ -999,7 +1003,7 @@ function renderMyCourses() {
 
           <div class="progress-foot">
             <span>${escapeHTML(percentText)}</span>
-            <span>${info.rows.some(row => row.assessment_passed) ? "Assessment passed" : "In progress"}</span>
+            <span>${info.rows.some(row => isAssessmentPassed(row.assessment_passed)) ? "Assessment passed" : "In progress"}</span>
           </div>
 
           <div class="course-meta">
@@ -1011,9 +1015,7 @@ function renderMyCourses() {
   }).join("");
 }
 
-// ==========================================
-// DASHBOARD STATISTICS AND JOURNEY
-// ==========================================
+/* DASHBOARD STATISTICS AND JOURNEY */
 
 function renderDashboardStats() {
   document.getElementById("statEnrolled").textContent = enrolledCourses.length;
@@ -1027,7 +1029,10 @@ function renderDashboardStats() {
 
   document.getElementById("statProgress").textContent = `${average}%`;
 
-  const passedCount = courseProgress.filter(row => row.assessment_passed).length;
+  const passedCount = courseProgress.filter(row =>
+    isAssessmentPassed(row.assessment_passed)
+  ).length;
+
   document.getElementById("statCertificates").textContent = passedCount;
 }
 
@@ -1062,9 +1067,7 @@ function renderDashboardJourney() {
   }).join("");
 }
 
-// ==========================================
-// LEARNING PROGRESS VIEW
-// ==========================================
+/* LEARNING PROGRESS VIEW */
 
 function renderProgress() {
   const container = document.getElementById("progressList");
@@ -1098,7 +1101,7 @@ function renderProgress() {
     return rows.map(row => {
       const percent = getProgressPercent(row);
       const completed = getCompletedLessons(row);
-      const passed = !!row.assessment_passed;
+      const passed = isAssessmentPassed(row.assessment_passed);
 
       return `
         <div class="progress-card">
@@ -1121,17 +1124,27 @@ function renderProgress() {
   }).join("");
 }
 
-// ==========================================
-// ASSESSMENTS VIEW
-// ==========================================
+/* ASSESSMENTS VIEW - UPDATED */
 
 function renderAssessments() {
   const container = document.getElementById("assessmentList");
 
-  const assessmentRows = courseProgress.filter(row =>
-    row.assessment_passed ||
-    row.assessment_score !== null && row.assessment_score !== undefined
-  );
+  /*
+    Include records where:
+    - assessment_passed is true;
+    - assessment_passed is false;
+    - assessment_score contains a valid number, including zero.
+
+    This prevents failed attempts and zero scores from being hidden.
+  */
+
+  const assessmentRows = courseProgress
+    .filter(row => hasAssessmentResult(row))
+    .sort((a,b) => {
+      const dateA = new Date(a.updated_at || 0).getTime();
+      const dateB = new Date(b.updated_at || 0).getTime();
+      return dateB - dateA;
+    });
 
   if (!assessmentRows.length) {
     container.innerHTML = `
@@ -1139,45 +1152,45 @@ function renderAssessments() {
         <div style="font-size:34px;margin-bottom:12px">📝</div>
         <h3>No assessment results yet</h3>
         <p>When you complete a course assessment, your result will appear here.</p>
+        <button class="secondary-btn" style="margin-top:16px" onclick="refreshLearningData()">Refresh Results</button>
       </div>`;
     return;
   }
 
   container.innerHTML = assessmentRows.map(row => {
     const course = getCourse(row.course_id);
-    const name = course?.name || row.course_id;
-    const passed = !!row.assessment_passed;
-    const score = row.assessment_score;
+    const name = course?.name || row.course_name || row.course_id || "Course";
+    const status = getAssessmentStatus(row);
+    const score = formatAssessmentScore(row.assessment_score);
 
     return `
       <div class="progress-card">
         <div class="progress-card-top">
           <div>
-            <h3>${escapeHTML(name)} — ${escapeHTML(getLevelLabel(row.level))}</h3>
-            <p>Assessment score: ${score === null || score === undefined ? "Not recorded" : `${escapeHTML(score)}%`}</p>
+            <div class="course-category" style="margin-bottom:7px">
+              ${escapeHTML(getLevelLabel(row.level))} LEVEL
+            </div>
+            <h3>${escapeHTML(name)} Assessment</h3>
+            <p>Assessment score: <strong style="color:#18243b">${escapeHTML(score)}</strong></p>
           </div>
-          <span class="status-pill ${passed ? "done" : "pending"}">${passed ? "PASSED" : "NOT PASSED"}</span>
+          <span class="status-pill ${status.className}">
+            ${escapeHTML(status.label)}
+          </span>
         </div>
+
         <div class="progress-foot" style="margin-top:14px">
           <span>Last updated ${escapeHTML(formatDate(row.updated_at))}</span>
-          <span>${passed ? "Certificate eligible" : "Further learning required"}</span>
+          <span>${escapeHTML(status.description)}</span>
         </div>
       </div>`;
   }).join("");
 }
 
-// ==========================================
-// CERTIFICATES
-// ==========================================
-
-// The course pages currently record completed lessons and assessment_passed.
-// They unlock the assessment after lesson completion. Therefore, a passed
-// assessment is treated as the current certificate eligibility signal.
-// Permanent, verifiable certificate issuance needs a trusted backend.
+/* CERTIFICATES */
 
 function getEligibleCertificates() {
   return courseProgress.filter(row =>
-    row.assessment_passed === true
+    isAssessmentPassed(row.assessment_passed)
   );
 }
 
@@ -1232,7 +1245,8 @@ function getStudentName() {
 
 function printCertificate(index) {
   const row = certificateRecords[index];
-  if (!row || !row.assessment_passed) {
+
+  if (!row || !isAssessmentPassed(row.assessment_passed)) {
     showToast("Certificate is not available.");
     return;
   }
@@ -1298,9 +1312,7 @@ h1{font-family:Georgia,serif;font-size:38px;margin:0 0 18px;color:#102344}
   certificateWindow.document.close();
 }
 
-// ==========================================
-// RENDER ALL LEARNING VIEWS
-// ==========================================
+/* RENDER ALL LEARNING VIEWS */
 
 function renderLearningDashboard() {
   renderMyCourses();
@@ -1311,9 +1323,7 @@ function renderLearningDashboard() {
   renderCertificates();
 }
 
-// ==========================================
-// AUTHENTICATION
-// ==========================================
+/* AUTHENTICATION */
 
 async function initialise() {
   if (!navigator.onLine) {
@@ -1373,7 +1383,6 @@ async function initialise() {
 
     registerAuthListener();
 
-    // Load profile and learning data after dashboard becomes visible.
     await Promise.all([
       loadStudentProfile(currentUser),
       refreshLearningData()
@@ -1390,9 +1399,7 @@ async function initialise() {
   }
 }
 
-// ==========================================
-// AUTH STATE LISTENER
-// ==========================================
+/* AUTH STATE LISTENER */
 
 function registerAuthListener() {
   if (!db || authListenerRegistered) return;
@@ -1410,9 +1417,7 @@ function registerAuthListener() {
   });
 }
 
-// ==========================================
-// LOGOUT
-// ==========================================
+/* LOGOUT */
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   if (!db) {
@@ -1436,9 +1441,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   }
 });
 
-// ==========================================
-// LANGUAGE TOGGLE
-// ==========================================
+/* LANGUAGE TOGGLE */
 
 const translations = {
   en:{
@@ -1484,9 +1487,7 @@ function toggleLanguage() {
 
 document.getElementById("languageBtn").addEventListener("click", toggleLanguage);
 
-// ==========================================
-// REFRESH WHEN STUDENT RETURNS TO DASHBOARD
-// ==========================================
+/* REFRESH WHEN STUDENT RETURNS TO DASHBOARD */
 
 let lastRefresh = 0;
 
@@ -1510,9 +1511,7 @@ document.addEventListener("visibilitychange", () => {
   refreshLearningData();
 });
 
-// ==========================================
-// INTERNET CONNECTION MONITOR
-// ==========================================
+/* INTERNET CONNECTION MONITOR */
 
 window.addEventListener("offline", () => {
   showToast("Internet connection lost.");
@@ -1523,9 +1522,7 @@ window.addEventListener("online", () => {
   if (db && currentUser) refreshLearningData();
 });
 
-// ==========================================
-// GLOBAL ERROR HANDLING
-// ==========================================
+/* GLOBAL ERROR HANDLING */
 
 window.addEventListener("error", function(event) {
   console.error("Page error:", event.message);
@@ -1546,9 +1543,7 @@ window.addEventListener("unhandledrejection", function(event) {
   console.error("Unhandled promise rejection:", event.reason);
 });
 
-// ==========================================
-// START APPLICATION
-// ==========================================
+/* START APPLICATION */
 
 function startApplication() {
   if (appStarted) return;
@@ -1581,66 +1576,28 @@ if (document.readyState === "loading") {
 
 <style>
 .whatsapp-float {
-  position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 62px;
-  height: 62px;
-  background: #25D366;
-  color: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  box-shadow: 0 5px 20px rgba(0,0,0,.25);
-  text-decoration: none;
-  transition: .3s ease;
-  animation: whatsappPulse 2s infinite;
+  position:fixed;bottom:25px;right:25px;width:62px;height:62px;
+  background:#25D366;color:white;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  z-index:99999;box-shadow:0 5px 20px rgba(0,0,0,.25);
+  text-decoration:none;transition:.3s ease;
+  animation:whatsappPulse 2s infinite;
 }
-
-.whatsapp-float svg {
-  width: 35px;
-  height: 35px;
+.whatsapp-float svg{width:35px;height:35px}
+.whatsapp-float:hover{transform:scale(1.1);background:#1ebe5d}
+.whatsapp-tooltip{
+  position:absolute;right:75px;background:#102B46;color:white;
+  padding:11px 16px;border-radius:9px;font-size:13px;
+  white-space:nowrap;opacity:0;visibility:hidden;transition:.3s;
 }
-
-.whatsapp-float:hover {
-  transform: scale(1.1);
-  background: #1ebe5d;
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1;visibility:visible}
+@keyframes whatsappPulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}
+  70%{box-shadow:0 0 0 13px rgba(37,211,102,0)}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
 }
-
-.whatsapp-tooltip {
-  position: absolute;
-  right: 75px;
-  background: #102B46;
-  color: white;
-  padding: 11px 16px;
-  border-radius: 9px;
-  font-size: 13px;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transition: .3s;
-}
-
-.whatsapp-float:hover .whatsapp-tooltip {
-  opacity: 1;
-  visibility: visible;
-}
-
-@keyframes whatsappPulse {
-  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
-  70% { box-shadow: 0 0 0 13px rgba(37,211,102,0); }
-  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
-}
-
-@media(max-width:600px) {
-  .whatsapp-float {
-    width: 56px;
-    height: 56px;
-    bottom: 18px;
-    right: 18px;
-  }
+@media(max-width:600px){
+  .whatsapp-float{width:56px;height:56px;bottom:18px;right:18px}
 }
 </style>
 
