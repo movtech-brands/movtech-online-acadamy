@@ -1179,7 +1179,7 @@ tbody tr:hover{background:#FBFDFF}
             <div class="stat-icon icon-orange">◷</div>
             <h3>PENDING PAYMENTS</h3>
             <div class="stat-value" id="pendingPayments">—</div>
-            <div class="stat-note" id="pendingAmount">MWK 0</div>
+            <div class="stat-note" id="pendingAmount">MWK 0 outstanding</div>
         </button>
 
         <button class="stat-card" data-section="payments">
@@ -1794,8 +1794,76 @@ function getCourseStatistics(course){
 
 function getVerifiedPayments(){
     return payments.filter(payment=>
-        String(payment.status).toLowerCase()==="verified"
+        String(payment.status || "").toLowerCase()==="verified"
     );
+}
+
+/*
+ * Outstanding course fees are calculated from paid-level access,
+ * not from pending transaction attempts.
+ * One student + one course = one MWK 15,000 fee. Intermediate
+ * and Expert access are covered by the same single payment.
+ */
+function getOutstandingPaidCourseSummary(){
+
+    const COURSE_FEE = 15000;
+    const clearedStatuses = ["paid", "verified", "completed", "success", "successful"];
+    const paidCourseMap = new Map();
+
+    enrolments.filter(isPaidAccess).forEach(record => {
+
+        if(!record.student_id || !record.course_id) return;
+
+        const course = courseById(record.course_id);
+        const courseKey = course
+            ? String(course.id)
+            : String(record.course_id).trim().toLowerCase();
+
+        const key = `${record.student_id}:${courseKey}`;
+
+        if(!paidCourseMap.has(key)){
+            paidCourseMap.set(key, {
+                studentId: String(record.student_id),
+                courseKey,
+                courseResolved: Boolean(course),
+                paymentStatus: String(record.payment_status || "").trim().toLowerCase()
+            });
+        }else{
+            const existing = paidCourseMap.get(key);
+            if(clearedStatuses.includes(String(record.payment_status || "").trim().toLowerCase())){
+                existing.paymentStatus = String(record.payment_status).trim().toLowerCase();
+            }
+        }
+    });
+
+    let outstandingCourses = 0;
+
+    paidCourseMap.forEach(item => {
+
+        const enrolmentPaid = clearedStatuses.includes(item.paymentStatus);
+
+        const paymentVerified = payments.some(payment => {
+
+            if(String(payment.student_id) !== item.studentId) return false;
+            if(String(payment.status || "").trim().toLowerCase() !== "verified") return false;
+            if(String(payment.currency || "MWK").trim().toUpperCase() !== "MWK") return false;
+            if(Number(payment.amount || 0) < COURSE_FEE) return false;
+
+            const paymentCourse = courseById(payment.course_id);
+            if(!paymentCourse) return false;
+
+            return String(paymentCourse.id) === item.courseKey;
+        });
+
+        if(!enrolmentPaid && !paymentVerified){
+            outstandingCourses++;
+        }
+    });
+
+    return {
+        outstandingCourses,
+        outstandingAmount: outstandingCourses * COURSE_FEE
+    };
 }
 
 function getRevenue(){
@@ -2605,22 +2673,16 @@ function renderPayments(){
 
     const verified=getVerifiedPayments();
 
-    const pending=payments.filter(payment=>
-        String(payment.status).toLowerCase()==="pending"
-    );
-
-    const pendingTotal=pending.reduce(
-        (sum,payment)=>sum+Number(payment.amount || 0),0
-    );
+    const outstanding = getOutstandingPaidCourseSummary();
 
     document.getElementById("paymentRevenue").textContent=
         formatMoney(getRevenue());
 
     document.getElementById("pendingPayments").textContent=
-        pending.length.toLocaleString();
+        outstanding.outstandingCourses.toLocaleString();
 
     document.getElementById("pendingAmount").textContent=
-        formatMoney(pendingTotal);
+        formatMoney(outstanding.outstandingAmount);
 
     document.getElementById("totalTransactions").textContent=
         payments.length.toLocaleString();
