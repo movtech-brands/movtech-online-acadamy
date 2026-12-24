@@ -33,60 +33,199 @@
     --purple:#7860C8;
     --shadow:0 5px 22px rgba(16,43,70,.045);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
 button,input,select{font-family:inherit}
 button{cursor:pointer}
+
 .app{display:none;min-height:100vh}
 
 /* SIDEBAR */
 .sidebar{
-    position:fixed;top:0;left:0;bottom:0;width:250px;
-    background:var(--navy);color:white;display:flex;
-    flex-direction:column;z-index:100;transition:.3s;
+    position:fixed;
+    top:0;left:0;bottom:0;
+    width:250px;
+    background:var(--navy);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    z-index:100;
+    transition:.3s;
 }
-.brand{display:flex;align-items:center;gap:12px;padding:25px 21px;border-bottom:1px solid rgba(255,255,255,.1)}
-.brand-logo{width:43px;height:43px;background:white;border-radius:11px;padding:4px;object-fit:contain}
-.brand-name{font-size:14px;font-weight:800;line-height:1.5}
-.brand-name span{display:block;font-size:10px;font-weight:400;color:#AFC7DD}
-.nav-label{padding:28px 22px 12px;color:#91ABC2;font-size:9px;font-weight:800;letter-spacing:1.5px}
-.nav-menu{padding:0 13px;display:grid;gap:6px}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:25px 21px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.brand-logo{
+    width:43px;height:43px;
+    background:white;
+    border-radius:11px;
+    padding:4px;
+    object-fit:contain;
+}
+
+.brand-name{
+    font-size:14px;
+    font-weight:800;
+    line-height:1.5;
+}
+
+.brand-name span{
+    display:block;
+    font-size:10px;
+    font-weight:400;
+    color:#AFC7DD;
+}
+
+.nav-label{
+    padding:28px 22px 12px;
+    color:#91ABC2;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.nav-menu{
+    padding:0 13px;
+    display:grid;
+    gap:6px;
+}
+
 .nav-item{
-    display:flex;align-items:center;gap:13px;padding:13px 14px;
-    border:0;border-radius:9px;color:#BBD0E2;background:transparent;
-    text-align:left;font-size:12px;font-weight:600;transition:.2s;width:100%;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:13px 14px;
+    border:0;
+    border-radius:9px;
+    color:#BBD0E2;
+    background:transparent;
+    text-align:left;
+    font-size:12px;
+    font-weight:600;
+    transition:.2s;
+    width:100%;
 }
-.nav-item:hover{background:rgba(255,255,255,.08);color:white}
-.nav-item.active{background:var(--blue);color:white;box-shadow:0 5px 15px rgba(0,0,0,.12)}
+
+.nav-item:hover{
+    background:rgba(255,255,255,.08);
+    color:white;
+}
+
+.nav-item.active{
+    background:var(--blue);
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
 .nav-icon{width:19px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:auto;padding:18px;border-top:1px solid rgba(255,255,255,.1)}
-.admin-mini{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+
+.sidebar-bottom{
+    margin-top:auto;
+    padding:18px;
+    border-top:1px solid rgba(255,255,255,.1);
+}
+
+.admin-mini{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:16px;
+}
+
 .avatar{
-    width:36px;height:36px;background:#267BB5;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    color:white;font-size:13px;font-weight:800;flex-shrink:0;
+    width:36px;height:36px;
+    background:#267BB5;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:13px;
+    font-weight:800;
+    flex-shrink:0;
 }
+
 .admin-mini-info{min-width:0}
-.admin-mini-info strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.admin-mini-info span{font-size:9px;color:#AFC7DD}
-.logout-btn{
-    width:100%;padding:11px;border:1px solid rgba(255,255,255,.15);
-    background:rgba(255,255,255,.05);color:#DCEAF5;border-radius:8px;
-    font-size:11px;font-weight:700;transition:.2s;
+
+.admin-mini-info strong{
+    display:block;
+    font-size:11px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
 }
+
+.admin-mini-info span{
+    font-size:9px;
+    color:#AFC7DD;
+}
+
+.logout-btn{
+    width:100%;
+    padding:11px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    color:#DCEAF5;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:700;
+    transition:.2s;
+}
+
 .logout-btn:hover{background:rgba(255,255,255,.12)}
 
 /* MAIN */
 .main{margin-left:250px;min-height:100vh}
+
 .topbar{
-    height:76px;background:white;border-bottom:1px solid var(--border);
-    display:flex;align-items:center;justify-content:space-between;
-    padding:0 32px;position:sticky;top:0;z-index:50;
+    height:76px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 32px;
+    position:sticky;
+    top:0;
+    z-index:50;
 }
+
 .top-left{display:flex;align-items:center;gap:15px}
-.menu-toggle{display:none;border:0;background:transparent;font-size:22px;color:var(--navy)}
-.page-heading h2{font-size:17px;font-weight:800;color:var(--navy)}
-.page-heading p{font-size:10px;color:var(--muted);margin-top:4px}
+
+.menu-toggle{
+    display:none;
+    border:0;
+    background:transparent;
+    font-size:22px;
+    color:var(--navy);
+}
+
+.page-heading h2{
+    font-size:17px;
+    font-weight:800;
+    color:var(--navy);
+}
+
+.page-heading p{
+    font-size:10px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
 .top-right{display:flex;align-items:center;gap:18px}
 .date-label{color:var(--muted);font-size:11px}
 .top-admin{display:flex;align-items:center;gap:9px}
@@ -95,129 +234,589 @@ button{cursor:pointer}
 .top-admin span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
 
 /* CONTENT */
-.content{padding:30px 32px;max-width:1550px;margin:auto}
+.content{
+    padding:30px 32px;
+    max-width:1550px;
+    margin:auto;
+}
+
 .section{display:none;animation:fadeIn .3s ease}
 .section.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:27px}
-.welcome h1{font-size:23px;font-weight:800;color:var(--navy);letter-spacing:-.8px}
-.welcome p{color:var(--muted);font-size:11px;margin-top:7px}
-.refresh-btn{
-    border:1px solid var(--border);background:white;padding:10px 14px;
-    border-radius:8px;color:var(--navy);font-size:10px;font-weight:700;transition:.2s;
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
 }
-.refresh-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:27px;
+}
+
+.welcome h1{
+    font-size:23px;
+    font-weight:800;
+    color:var(--navy);
+    letter-spacing:-.8px;
+}
+
+.welcome p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+}
+
+.refresh-btn{
+    border:1px solid var(--border);
+    background:white;
+    padding:10px 14px;
+    border-radius:8px;
+    color:var(--navy);
+    font-size:10px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.refresh-btn:hover{
+    border-color:var(--blue);
+    color:var(--blue);
+}
 
 /* STATISTICS */
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:24px}
-.stat-card{background:white;border:1px solid var(--border);border-radius:12px;padding:21px;box-shadow:var(--shadow);transition:.25s}
-.stat-card:hover{transform:translateY(-3px);box-shadow:0 9px 25px rgba(16,43,70,.07)}
-.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.stat-icon{width:39px;height:39px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:17px;
+    margin-bottom:24px;
+}
+
+.stat-card{
+    display:block;
+    width:100%;
+    text-align:left;
+    font-family:inherit;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:21px;
+    box-shadow:var(--shadow);
+    transition:.25s;
+    cursor:pointer;
+    color:inherit;
+    position:relative;
+}
+
+.stat-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 25px rgba(16,43,70,.09);
+    border-color:#B9D8F3;
+}
+
+.stat-card:focus-visible{
+    outline:3px solid rgba(22,119,200,.3);
+    outline-offset:3px;
+}
+
+.stat-card::after{
+    content:"↗";
+    position:absolute;
+    right:15px;
+    bottom:13px;
+    font-size:12px;
+    color:#B2C0CE;
+    opacity:0;
+    transition:.2s;
+}
+
+.stat-card:hover::after{opacity:1}
+
+.stat-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.stat-icon{
+    width:39px;height:39px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+}
+
 .icon-blue{background:#EAF4FF;color:#1677C8}
 .icon-green{background:#E8F7F0;color:#15966A}
 .icon-orange{background:#FFF5E5;color:#D58A24}
 .icon-purple{background:#F1EDFF;color:#7860C8}
-.stat-card h3{color:var(--muted);font-size:10px;font-weight:600;margin-top:16px}
-.stat-value{font-size:25px;font-weight:800;color:var(--navy);margin-top:7px;letter-spacing:-.7px;overflow-wrap:anywhere}
-.stat-note{color:var(--muted);font-size:9px;margin-top:6px}
+
+.stat-card h3{
+    color:var(--muted);
+    font-size:10px;
+    font-weight:600;
+    margin-top:16px;
+}
+
+.stat-value{
+    font-size:25px;
+    font-weight:800;
+    color:var(--navy);
+    margin-top:7px;
+    letter-spacing:-.7px;
+    overflow-wrap:anywhere;
+}
+
+.stat-note{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:6px;
+}
 
 /* PANELS */
-.panel-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:19px;margin-bottom:23px}
-.panel{background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
-.panel-header{padding:19px 21px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
-.panel-header h3{font-size:12px;font-weight:800;color:var(--navy)}
-.panel-header p{font-size:9px;color:var(--muted);margin-top:5px}
+.panel-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:19px;
+    margin-bottom:23px;
+}
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.panel-header{
+    padding:19px 21px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid var(--border);
+}
+
+.panel-header h3{
+    font-size:12px;
+    font-weight:800;
+    color:var(--navy);
+}
+
+.panel-header p{
+    font-size:9px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
 .panel-body{padding:20px}
-.link-btn{border:0;background:transparent;color:var(--blue);font-size:10px;font-weight:700}
+
+.link-btn{
+    border:0;
+    background:transparent;
+    color:var(--blue);
+    font-size:10px;
+    font-weight:700;
+}
+
 .link-btn:hover{text-decoration:underline}
 
 /* COURSE DISTRIBUTION */
 .course-summary{display:grid;gap:20px}
 .course-row{display:grid;gap:10px}
-.course-row-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.course-row-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
 .course-row-top strong{font-size:11px;color:var(--navy)}
 .course-row-top span{font-size:10px;color:var(--muted)}
+
 .level-bars{display:grid;gap:8px}
-.level-bar-row{display:grid;grid-template-columns:85px 1fr 35px;align-items:center;gap:9px}
+
+.level-bar-row{
+    display:grid;
+    grid-template-columns:85px 1fr 35px;
+    align-items:center;
+    gap:9px;
+}
+
 .level-bar-row label{font-size:9px;color:var(--muted)}
-.bar-track{height:7px;background:#EDF1F5;border-radius:20px;overflow:hidden}
+
+.bar-track{
+    height:7px;
+    background:#EDF1F5;
+    border-radius:20px;
+    overflow:hidden;
+}
+
 .bar-fill{height:100%;border-radius:20px;min-width:0}
 .bar-beginner{background:#1677C8}
 .bar-intermediate{background:#20A68A}
 .bar-expert{background:#8666CC}
-.bar-progress{background:#D58A24}
-.bar-number{text-align:right;font-size:9px;font-weight:700;color:var(--text)}
+
+.bar-number{
+    text-align:right;
+    font-size:9px;
+    font-weight:700;
+    color:var(--text);
+}
 
 /* REVENUE CHART */
 .revenue-total{margin-bottom:22px}
 .revenue-total span{color:var(--muted);font-size:10px}
-.revenue-total strong{display:block;font-size:23px;color:var(--navy);margin-top:7px;letter-spacing:-.5px}
-.revenue-chart{height:160px;display:flex;align-items:flex-end;gap:9px;border-bottom:1px solid var(--border);padding:10px 2px 0}
-.chart-column{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
-.chart-bar{width:100%;max-width:28px;min-height:3px;background:linear-gradient(180deg,#268DE0,#1266AD);border-radius:5px 5px 0 0;transition:height .4s}
+
+.revenue-total strong{
+    display:block;
+    font-size:23px;
+    color:var(--navy);
+    margin-top:7px;
+    letter-spacing:-.5px;
+}
+
+.revenue-chart{
+    height:160px;
+    display:flex;
+    align-items:flex-end;
+    gap:9px;
+    border-bottom:1px solid var(--border);
+    padding:10px 2px 0;
+}
+
+.chart-column{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+}
+
+.chart-bar{
+    width:100%;
+    max-width:28px;
+    min-height:3px;
+    background:linear-gradient(180deg,#268DE0,#1266AD);
+    border-radius:5px 5px 0 0;
+    transition:height .4s;
+}
+
 .chart-month{font-size:8px;color:var(--muted)}
 
 /* TABLES */
-.table-panel{background:white;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:22px}
-.table-toolbar{padding:18px 21px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--border)}
-.table-toolbar h3{font-size:12px;color:var(--navy);font-weight:800}
-.table-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.search-input,.filter-select{height:36px;border:1px solid var(--border);border-radius:7px;padding:0 11px;background:#FBFDFF;color:var(--text);font-size:10px;outline:none}
+.table-panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    margin-bottom:22px;
+}
+
+.table-toolbar{
+    padding:18px 21px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    border-bottom:1px solid var(--border);
+}
+
+.table-toolbar h3{
+    font-size:12px;
+    color:var(--navy);
+    font-weight:800;
+}
+
+.table-tools{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+}
+
+.search-input,.filter-select{
+    height:36px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:0 11px;
+    background:#FBFDFF;
+    color:var(--text);
+    font-size:10px;
+    outline:none;
+}
+
 .search-input{width:210px}
+
 .search-input:focus,.filter-select:focus{border-color:var(--blue)}
-.export-btn{height:36px;padding:0 13px;border:0;border-radius:7px;background:var(--navy);color:white;font-size:10px;font-weight:700}
+
+.export-btn{
+    height:36px;
+    padding:0 13px;
+    border:0;
+    border-radius:7px;
+    background:var(--navy);
+    color:white;
+    font-size:10px;
+    font-weight:700;
+}
+
 .export-btn:hover{background:var(--blue)}
+
 .table-scroll{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
-th{background:#F9FBFD;padding:13px 19px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#8796A7;font-weight:800;border-bottom:1px solid var(--border)}
-td{padding:14px 19px;border-bottom:1px solid #F0F3F7;font-size:10px;color:#43576B}
+
+th{
+    background:#F9FBFD;
+    padding:13px 19px;
+    text-align:left;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:#8796A7;
+    font-weight:800;
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    padding:14px 19px;
+    border-bottom:1px solid #F0F3F7;
+    font-size:10px;
+    color:#43576B;
+}
+
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#FBFDFF}
+
 .student-cell{display:flex;align-items:center;gap:10px}
-.student-avatar{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#EAF4FF;color:#1677C8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+
+.student-avatar{
+    width:32px;height:32px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#EAF4FF;
+    color:#1677C8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:800;
+}
+
 .student-name{color:var(--navy);font-weight:700;font-size:10px}
 .student-email{color:var(--muted);font-size:9px;margin-top:4px}
-.status{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:700;text-transform:capitalize}
-.status::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
-.status.verified,.status.active,.status.completed{color:var(--green);background:var(--green-bg)}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+    text-transform:capitalize;
+}
+
+.status::before{
+    content:"";
+    width:5px;height:5px;
+    border-radius:50%;
+    background:currentColor;
+}
+
+.status.verified,.status.active,.status.completed{
+    color:var(--green);
+    background:var(--green-bg);
+}
+
 .status.pending{color:var(--orange);background:var(--orange-bg)}
-.status.failed,.status.suspended,.status.refunded{color:var(--red);background:var(--red-bg)}
+
+.status.failed,.status.suspended,.status.refunded{
+    color:var(--red);
+    background:var(--red-bg);
+}
+
 .status.other{color:#66758A;background:#EFF2F6}
-.empty-state{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px}
-.table-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:9px}
+
+.empty-state{
+    padding:35px 15px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.table-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:9px;
+}
 
 /* COURSE CARDS */
-.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.course-card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;box-shadow:var(--shadow);transition:.2s}
+.course-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.course-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:19px;
+    box-shadow:var(--shadow);
+    transition:.2s;
+}
+
 .course-card:hover{transform:translateY(-2px)}
-.course-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:19px}
+
+.course-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:19px;
+}
+
 .course-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
 .course-card p{font-size:9px;color:var(--muted)}
 .course-count{font-size:20px;font-weight:800;color:var(--navy)}
 .course-card .level-bars{margin-top:15px}
-.course-legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:17px}
-.legend-item{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px}
+
+.course-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px;
+    margin-top:17px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    color:var(--muted);
+    font-size:9px;
+}
+
 .legend-dot{width:7px;height:7px;border-radius:50%}
-.progress-info{margin-top:17px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.progress-info{
+    margin-top:17px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
 .progress-info span{font-size:9px;color:var(--muted)}
 .progress-info strong{color:var(--navy)}
 
 /* LOADING AND ERRORS */
-.loading-screen{position:fixed;inset:0;background:#F4F7FB;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
-.loader{width:37px;height:37px;border:3px solid #DCEAF6;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+.loading-screen{
+    position:fixed;
+    inset:0;
+    background:#F4F7FB;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:15px;
+}
+
+.loader{
+    width:37px;height:37px;
+    border:3px solid #DCEAF6;
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
 @keyframes spin{to{transform:rotate(360deg)}}
+
 .loading-screen p{color:var(--muted);font-size:11px}
-.error-screen{display:none;position:fixed;inset:0;z-index:1100;background:#F4F7FB;align-items:center;justify-content:center;padding:20px}
-.error-box{background:white;border:1px solid var(--border);border-radius:14px;padding:35px;max-width:430px;width:100%;text-align:center;box-shadow:var(--shadow)}
+
+.error-screen{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1100;
+    background:#F4F7FB;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.error-box{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:35px;
+    max-width:430px;
+    width:100%;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
 .error-box h2{color:var(--navy);font-size:19px;margin-bottom:10px}
-.error-box p{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:20px}
-.error-box button{border:0;background:var(--navy);color:white;padding:12px 20px;border-radius:8px;font-size:11px;font-weight:700}
-.data-warning{display:none;margin-bottom:18px;padding:12px 15px;background:#FFF5E5;border:1px solid #F2D9A9;border-radius:8px;color:#805719;font-size:10px;line-height:1.7}
+
+.error-box p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.error-box button{
+    border:0;
+    background:var(--navy);
+    color:white;
+    padding:12px 20px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.data-warning{
+    display:none;
+    margin-bottom:18px;
+    padding:12px 15px;
+    background:#FFF5E5;
+    border:1px solid #F2D9A9;
+    border-radius:8px;
+    color:#805719;
+    font-size:10px;
+    line-height:1.7;
+}
 
 /* MOBILE */
-.overlay{display:none;position:fixed;inset:0;background:rgba(8,25,42,.45);z-index:90}
-@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(8,25,42,.45);
+    z-index:90;
+}
+
+@media(max-width:1100px){
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+
 @media(max-width:900px){
     .sidebar{transform:translateX(-100%)}
     .sidebar.open{transform:translateX(0)}
@@ -226,6 +825,7 @@ tbody tr:hover{background:#FBFDFF}
     .menu-toggle{display:block}
     .panel-grid{grid-template-columns:1fr}
 }
+
 @media(max-width:600px){
     .topbar{height:66px;padding:0 16px}
     .top-admin>div:last-child{display:none}
@@ -245,7 +845,10 @@ tbody tr:hover{background:#FBFDFF}
     .table-toolbar{align-items:flex-start}
     .welcome .refresh-btn{font-size:9px;padding:9px}
 }
-@media(max-width:360px){.stats-grid{grid-template-columns:1fr}}
+
+@media(max-width:360px){
+    .stats-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -312,6 +915,7 @@ tbody tr:hover{background:#FBFDFF}
             <p>Movtech Online Academy</p>
         </div>
     </div>
+
     <div class="top-right">
         <div class="date-label" id="currentDate"></div>
         <div class="top-admin">
@@ -330,6 +934,7 @@ tbody tr:hover{background:#FBFDFF}
 
 <!-- OVERVIEW -->
 <section class="section active" id="overview">
+
     <div class="welcome">
         <div>
             <h1>Welcome back, <span id="welcomeName">Admin</span>!</h1>
@@ -339,60 +944,71 @@ tbody tr:hover{background:#FBFDFF}
     </div>
 
     <div class="stats-grid">
-        <div class="stat-card">
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-top"><div class="stat-icon icon-blue">♙</div></div>
             <h3>REGISTERED STUDENTS</h3>
             <div class="stat-value" id="totalStudents">—</div>
-            <div class="stat-note">Total student accounts</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Total student accounts · View students ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-top"><div class="stat-icon icon-green">▤</div></div>
             <h3>COURSE ENROLMENTS</h3>
             <div class="stat-value" id="totalEnrolments">—</div>
-            <div class="stat-note">Course registration records</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Course registration records · View enrolments ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-top"><div class="stat-icon icon-purple">▣</div></div>
             <h3>AVAILABLE COURSES</h3>
             <div class="stat-value" id="totalCourses">—</div>
-            <div class="stat-note">Courses in the Academy</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Courses in the Academy · View courses ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="payments">
             <div class="stat-top"><div class="stat-icon icon-orange">MWK</div></div>
             <h3>VERIFIED REVENUE</h3>
             <div class="stat-value" id="totalRevenue">—</div>
-            <div class="stat-note">Successfully verified payments</div>
-        </div>
+            <div class="stat-note">Successfully verified payments · View payments ↗</div>
+        </button>
+
     </div>
 
     <div class="stats-grid">
-        <div class="stat-card">
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-icon icon-blue">▤</div>
             <h3>STUDENTS WITH LEARNING ACTIVITY</h3>
             <div class="stat-value" id="studentsLearning">—</div>
-            <div class="stat-note">Students with progress records</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Students with progress records · View students ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-green">✓</div>
             <h3>COMPLETED LESSONS</h3>
             <div class="stat-value" id="completedLessons">—</div>
-            <div class="stat-note">Recorded lesson completions</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Recorded lesson completions · View courses ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-purple">★</div>
             <h3>ASSESSMENTS PASSED</h3>
             <div class="stat-value" id="assessmentsPassed">—</div>
-            <div class="stat-note">Passed assessment records</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Passed assessment records · View courses ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-icon icon-orange">◷</div>
             <h3>STUDENTS WITH ENROLMENTS</h3>
             <div class="stat-value" id="enrolledStudents">—</div>
-            <div class="stat-note">Unique enrolled students</div>
-        </div>
+            <div class="stat-note">Unique enrolled students · View students ↗</div>
+        </button>
+
     </div>
 
     <div class="panel-grid">
+
         <div class="panel">
             <div class="panel-header">
                 <div>
@@ -401,10 +1017,12 @@ tbody tr:hover{background:#FBFDFF}
                 </div>
                 <button class="link-btn" onclick="showSection('courses')">View courses →</button>
             </div>
+
             <div class="panel-body">
                 <div class="course-summary" id="overviewCourseSummary">
                     <div class="empty-state">Loading course statistics...</div>
                 </div>
+
                 <div class="course-legend">
                     <div class="legend-item"><span class="legend-dot" style="background:#1677C8"></span>Beginner</div>
                     <div class="legend-item"><span class="legend-dot" style="background:#20A68A"></span>Intermediate access</div>
@@ -420,6 +1038,7 @@ tbody tr:hover{background:#FBFDFF}
                     <p>Verified transactions over the last six months</p>
                 </div>
             </div>
+
             <div class="panel-body">
                 <div class="revenue-total">
                     <span>Total verified revenue</span>
@@ -428,6 +1047,7 @@ tbody tr:hover{background:#FBFDFF}
                 <div class="revenue-chart" id="revenueChart"></div>
             </div>
         </div>
+
     </div>
 
     <div class="table-panel">
@@ -455,10 +1075,12 @@ tbody tr:hover{background:#FBFDFF}
             </table>
         </div>
     </div>
+
 </section>
 
 <!-- STUDENTS -->
 <section class="section" id="students">
+
     <div class="welcome">
         <div>
             <h1>Registered Students</h1>
@@ -468,26 +1090,35 @@ tbody tr:hover{background:#FBFDFF}
     </div>
 
     <div class="stats-grid">
-        <div class="stat-card">
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-icon icon-blue">♙</div>
             <h3>TOTAL STUDENTS</h3>
             <div class="stat-value" id="studentPageTotal">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Registered student accounts ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-icon icon-green">▤</div>
             <h3>COURSE ENROLMENTS</h3>
             <div class="stat-value" id="studentPageEnrolments">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">All course registration records ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-purple">✓</div>
             <h3>STUDENTS WITH PROGRESS</h3>
             <div class="stat-value" id="studentPageProgress">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Students with learning activity ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-orange">★</div>
             <h3>COMPLETED LESSONS</h3>
             <div class="stat-value" id="studentPageLessons">—</div>
-        </div>
+            <div class="stat-note">Total lesson completions ↗</div>
+        </button>
+
     </div>
 
     <div class="table-panel">
@@ -498,6 +1129,7 @@ tbody tr:hover{background:#FBFDFF}
                 <button class="export-btn" onclick="exportStudents()">↓ Export CSV</button>
             </div>
         </div>
+
         <div class="table-scroll">
             <table>
                 <thead>
@@ -509,15 +1141,18 @@ tbody tr:hover{background:#FBFDFF}
                 <tbody id="studentsTable"><tr><td colspan="8" class="empty-state">Loading students...</td></tr></tbody>
             </table>
         </div>
+
         <div class="table-footer">
             <span id="studentCountLabel">0 students</span>
             <span>Movtech Online Academy</span>
         </div>
     </div>
+
 </section>
 
 <!-- COURSES -->
 <section class="section" id="courses">
+
     <div class="welcome">
         <div>
             <h1>Courses & Levels</h1>
@@ -527,26 +1162,35 @@ tbody tr:hover{background:#FBFDFF}
     </div>
 
     <div class="stats-grid">
-        <div class="stat-card">
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-blue">▤</div>
             <h3>TOTAL COURSES</h3>
             <div class="stat-value" id="coursePageTotal">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Academy courses ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="students">
             <div class="stat-icon icon-green">♙</div>
             <h3>COURSE ENROLMENTS</h3>
             <div class="stat-value" id="coursePageEnrolments">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Student registrations ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-purple">✓</div>
             <h3>LEARNING RECORDS</h3>
             <div class="stat-value" id="coursePageProgress">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Course progress records ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="courses">
             <div class="stat-icon icon-orange">★</div>
             <h3>COMPLETED LESSONS</h3>
             <div class="stat-value" id="coursePageLessons">—</div>
-        </div>
+            <div class="stat-note">Recorded completions ↗</div>
+        </button>
+
     </div>
 
     <div class="course-grid" id="courseGrid">
@@ -564,10 +1208,12 @@ tbody tr:hover{background:#FBFDFF}
             </p>
         </div>
     </div>
+
 </section>
 
 <!-- PAYMENTS -->
 <section class="section" id="payments">
+
     <div class="welcome">
         <div>
             <h1>Payments & Transactions</h1>
@@ -577,28 +1223,35 @@ tbody tr:hover{background:#FBFDFF}
     </div>
 
     <div class="stats-grid">
-        <div class="stat-card">
+
+        <button type="button" class="stat-card" data-section="payments">
             <div class="stat-icon icon-green">MWK</div>
             <h3>VERIFIED REVENUE</h3>
             <div class="stat-value" id="paymentRevenue">—</div>
-            <div class="stat-note">Verified transactions</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">Verified transactions ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="payments">
             <div class="stat-icon icon-orange">◷</div>
             <h3>PENDING PAYMENTS</h3>
             <div class="stat-value" id="pendingPayments">—</div>
             <div class="stat-note" id="pendingAmount">MWK 0</div>
-        </div>
-        <div class="stat-card">
+        </button>
+
+        <button type="button" class="stat-card" data-section="payments">
             <div class="stat-icon icon-blue">▣</div>
             <h3>TOTAL TRANSACTIONS</h3>
             <div class="stat-value" id="totalTransactions">—</div>
-        </div>
-        <div class="stat-card">
+            <div class="stat-note">All payment records ↗</div>
+        </button>
+
+        <button type="button" class="stat-card" data-section="payments">
             <div class="stat-icon icon-purple">✓</div>
             <h3>VERIFIED TRANSACTIONS</h3>
             <div class="stat-value" id="verifiedTransactions">—</div>
-        </div>
+            <div class="stat-note">Successfully verified ↗</div>
+        </button>
+
     </div>
 
     <div class="table-panel">
@@ -606,6 +1259,7 @@ tbody tr:hover{background:#FBFDFF}
             <h3>Transaction Records</h3>
             <div class="table-tools">
                 <input type="search" id="paymentSearch" class="search-input" placeholder="Search student or reference..." oninput="renderPayments()">
+
                 <select id="paymentFilter" class="filter-select" onchange="renderPayments()">
                     <option value="">All statuses</option>
                     <option value="verified">Verified</option>
@@ -613,9 +1267,11 @@ tbody tr:hover{background:#FBFDFF}
                     <option value="failed">Failed</option>
                     <option value="refunded">Refunded</option>
                 </select>
+
                 <button class="export-btn" onclick="exportPayments()">↓ Export CSV</button>
             </div>
         </div>
+
         <div class="table-scroll">
             <table>
                 <thead>
@@ -627,11 +1283,13 @@ tbody tr:hover{background:#FBFDFF}
                 <tbody id="paymentsTable"><tr><td colspan="8" class="empty-state">Loading transactions...</td></tr></tbody>
             </table>
         </div>
+
         <div class="table-footer">
             <span id="paymentCountLabel">0 transactions</span>
             <span>Payment monitoring</span>
         </div>
     </div>
+
 </section>
 
 <div style="text-align:center;padding:15px;color:#9AA8B7;font-size:9px">
@@ -703,8 +1361,11 @@ function formatMoney(amount,currency="MWK"){
 
 function formatDate(date){
     if(!date) return "—";
+
     const value = new Date(date);
+
     if(isNaN(value)) return "—";
+
     return value.toLocaleDateString("en-GB",{
         day:"2-digit",
         month:"short",
@@ -724,6 +1385,7 @@ function statusClass(status){
 
 function statusBadge(status){
     const value = String(status || "unknown").toLowerCase();
+
     return `<span class="status ${statusClass(value)}">${escapeHTML(value)}</span>`;
 }
 
@@ -733,6 +1395,7 @@ function hideLoading(){
 
 function showError(title,message){
     hideLoading();
+
     document.getElementById("app").style.display="none";
     document.getElementById("errorTitle").textContent=title;
     document.getElementById("errorText").textContent=message;
@@ -752,6 +1415,7 @@ function showDataWarning(message){
 async function initialiseAdmin(){
     try{
         const {data:{session},error}=await supabaseClient.auth.getSession();
+
         if(error) throw error;
 
         if(!session){
@@ -776,12 +1440,14 @@ async function initialiseAdmin(){
 
         if(profileError || !profile){
             console.error("Profile verification:",profileError);
+
             await supabaseClient.auth.signOut();
 
             showError(
                 "Profile verification failed",
                 "Your administrator profile could not be verified. Please contact support."
             );
+
             return;
         }
 
@@ -792,19 +1458,23 @@ async function initialiseAdmin(){
                 "Access denied",
                 "This area is reserved for authorised administrators."
             );
+
             return;
         }
 
         currentProfile=profile;
+
         setupAdminProfile();
 
         document.getElementById("app").style.display="block";
+
         hideLoading();
 
         await loadDashboard();
 
     }catch(error){
         console.error("Admin initialisation error:",error);
+
         showError(
             "Unable to open dashboard",
             error.message || "Please check your internet connection and try again."
@@ -845,6 +1515,7 @@ async function fetchAllPages(table,selectColumns,filters={}){
     let allRows=[];
 
     for(let start=0;;start+=PAGE_SIZE){
+
         let query=supabaseClient
             .from(table)
             .select(selectColumns)
@@ -857,6 +1528,7 @@ async function fetchAllPages(table,selectColumns,filters={}){
         }
 
         const {data,error}=await query;
+
         if(error) throw error;
 
         allRows=allRows.concat(data || []);
@@ -867,11 +1539,6 @@ async function fetchAllPages(table,selectColumns,filters={}){
     return allRows;
 }
 
-/*
- * Some older tables may not be needed by the current student
- * dashboard. Their failure should not prevent the new tables
- * from loading.
- */
 async function fetchOptionalTable(table,columns,filters={}){
     try{
         return await fetchAllPages(table,columns,filters);
@@ -886,13 +1553,17 @@ async function fetchOptionalTable(table,columns,filters={}){
 ========================================== */
 
 async function loadDashboard(){
+
     if(loadingData) return;
 
     loadingData=true;
+
     document.getElementById("dataWarning").style.display="none";
 
     try{
+
         const results=await Promise.all([
+
             fetchOptionalTable(
                 "students",
                 "id,full_name,email,phone,created_at",
@@ -932,6 +1603,7 @@ async function loadDashboard(){
                 "course_access",
                 "id,student_id,course_id,payment_id,access_granted_at"
             )
+
         ]);
 
         const [
@@ -945,11 +1617,11 @@ async function loadDashboard(){
         ]=results;
 
         /*
-         * The student dashboard reads student details from
-         * the students table. Use those records first.
-         * Profiles are used as a fallback for students whose
-         * student-table record is not available.
+         * Build a single student list.
+         * Student-table details take priority.
+         * Profiles provide fallback information.
          */
+
         const profileStudents=profileRows.filter(person=>
             String(person.role || "").toLowerCase()==="student"
         );
@@ -962,6 +1634,7 @@ async function loadDashboard(){
 
         studentRows.forEach(person=>{
             const previous=mergedStudents.get(person.id) || {};
+
             mergedStudents.set(person.id,{
                 ...previous,
                 ...person,
@@ -973,19 +1646,32 @@ async function loadDashboard(){
         });
 
         students=Array.from(mergedStudents.values());
-        courses=courseRows;
-        enrolments=enrolmentRows;
-        progressRecords=progressRows;
-        payments=paymentRows;
-        courseAccess=accessRows;
+
+        courses=courseRows || [];
+        enrolments=enrolmentRows || [];
+        progressRecords=progressRows || [];
+        payments=paymentRows || [];
+        courseAccess=accessRows || [];
+
+        console.log("ADMIN DASHBOARD DATA:",{
+            students:students.length,
+            courses:courses.length,
+            enrolments:enrolments.length,
+            progressRecords:progressRecords.length,
+            completedLessons:allCompletedLessons(),
+            assessmentsPassed:totalPassedAssessments(progressRecords),
+            payments:payments.length,
+            sampleProgress:progressRecords.slice(0,5)
+        });
 
         renderAll();
 
     }catch(error){
+
         console.error("Dashboard data error:",error);
 
         showDataWarning(
-            "Some dashboard data could not be loaded. Check the Supabase table permissions and column names. Details: "+error.message
+            "Some dashboard data could not be loaded. Check Supabase table permissions and column names. Details: "+error.message
         );
 
     }finally{
@@ -998,7 +1684,9 @@ async function loadDashboard(){
 ========================================== */
 
 function studentById(id){
-    return students.find(student=>String(student.id)===String(id));
+    return students.find(student=>
+        String(student.id)===String(id)
+    );
 }
 
 function courseById(id){
@@ -1013,9 +1701,9 @@ function courseById(id){
 function courseMatches(record,course){
     if(!record || !course) return false;
 
-    const recordId=String(record.course_id || "").toLowerCase();
-    const courseId=String(course.id || "").toLowerCase();
-    const courseSlug=String(course.slug || "").toLowerCase();
+    const recordId=String(record.course_id || "").trim().toLowerCase();
+    const courseId=String(course.id || "").trim().toLowerCase();
+    const courseSlug=String(course.slug || "").trim().toLowerCase();
 
     return recordId===courseId ||
            (courseSlug && recordId===courseSlug);
@@ -1033,18 +1721,60 @@ function studentProgress(studentId){
     );
 }
 
+/*
+ * IMPORTANT:
+ * completed_lessons is a PostgreSQL integer[] column.
+ *
+ * Supabase normally returns an array, but this helper
+ * also handles JSON strings and PostgreSQL array strings.
+ */
+
 function getCompletedLessons(record){
+
     const lessons=record?.completed_lessons;
 
-    if(Array.isArray(lessons)) return lessons.length;
+    if(lessons===null || lessons===undefined){
+        return 0;
+    }
 
+    // Standard JavaScript array
+    if(Array.isArray(lessons)){
+        return lessons.length;
+    }
+
+    // JSON array or PostgreSQL array text
     if(typeof lessons==="string"){
-        try{
-            const parsed=JSON.parse(lessons);
-            if(Array.isArray(parsed)) return parsed.length;
-        }catch(error){
+
+        const value=lessons.trim();
+
+        if(!value || value==="{}" || value==="[]"){
             return 0;
         }
+
+        // JSON format: [1,2,3]
+        try{
+            const parsed=JSON.parse(value);
+
+            if(Array.isArray(parsed)){
+                return parsed.length;
+            }
+        }catch(error){
+            // Continue to PostgreSQL array handling.
+        }
+
+        // PostgreSQL text format: {1,2,3}
+        if(value.startsWith("{") && value.endsWith("}")){
+
+            const contents=value.slice(1,-1).trim();
+
+            if(!contents) return 0;
+
+            return contents.split(",").filter(item=>
+                item.trim()!==""
+            ).length;
+        }
+
+        return 0;
     }
 
     return 0;
@@ -1056,16 +1786,20 @@ function totalCompletedLessons(records){
     );
 }
 
+function isAssessmentPassed(record){
+    return record.assessment_passed===true ||
+        String(record.assessment_passed).toLowerCase()==="true";
+}
+
 function totalPassedAssessments(records){
-    return records.filter(record=>
-        record.assessment_passed===true ||
-        String(record.assessment_passed).toLowerCase()==="true"
-    ).length;
+    return records.filter(isAssessmentPassed).length;
 }
 
 function uniqueStudents(records){
     return new Set(
-        records.map(record=>String(record.student_id))
+        records
+            .filter(record=>record.student_id)
+            .map(record=>String(record.student_id))
     ).size;
 }
 
@@ -1078,6 +1812,7 @@ function getCourseProgress(course){
 }
 
 function isPaidAccess(record){
+
     const level=String(record.access_level || "").toLowerCase();
     const payment=String(record.payment_status || "").toLowerCase();
 
@@ -1086,11 +1821,14 @@ function isPaidAccess(record){
 }
 
 function getCourseStatistics(course){
+
     const courseRecords=getCourseEnrolments(course);
     const progress=getCourseProgress(course);
 
     const beginnerRecords=courseRecords.filter(record=>{
+
         const level=String(record.access_level || "beginner").toLowerCase();
+
         return !isPaidAccess(record) &&
                !["intermediate","expert"].includes(level);
     });
@@ -1145,6 +1883,7 @@ function renderAll(){
 ========================================== */
 
 function renderOverview(){
+
     const totalEnrolments=enrolments.length;
     const learningStudents=uniqueStudents(progressRecords);
 
@@ -1210,6 +1949,7 @@ function renderOverview(){
 ========================================== */
 
 function renderCourseSummary(){
+
     const container=document.getElementById("overviewCourseSummary");
 
     if(!courses.length){
@@ -1218,37 +1958,54 @@ function renderCourseSummary(){
     }
 
     container.innerHTML=courses.slice(0,5).map(course=>{
+
         const stats=getCourseStatistics(course);
-        const maximum=Math.max(stats.beginner,stats.intermediate,stats.expert,1);
+
+        const maximum=Math.max(
+            stats.beginner,
+            stats.intermediate,
+            stats.expert,
+            1
+        );
 
         return `
             <div class="course-row">
+
                 <div class="course-row-top">
                     <strong>${escapeHTML(course.title)}</strong>
                     <span>${stats.total.toLocaleString()} enrolled</span>
                 </div>
 
                 <div class="level-bars">
+
                     <div class="level-bar-row">
                         <label>Beginner</label>
-                        <div class="bar-track"><div class="bar-fill bar-beginner" style="width:${stats.beginner/maximum*100}%"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill bar-beginner" style="width:${stats.beginner/maximum*100}%"></div>
+                        </div>
                         <span class="bar-number">${stats.beginner}</span>
                     </div>
 
                     <div class="level-bar-row">
                         <label>Intermediate</label>
-                        <div class="bar-track"><div class="bar-fill bar-intermediate" style="width:${stats.intermediate/maximum*100}%"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill bar-intermediate" style="width:${stats.intermediate/maximum*100}%"></div>
+                        </div>
                         <span class="bar-number">${stats.intermediate}</span>
                     </div>
 
                     <div class="level-bar-row">
                         <label>Expert</label>
-                        <div class="bar-track"><div class="bar-fill bar-expert" style="width:${stats.expert/maximum*100}%"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill bar-expert" style="width:${stats.expert/maximum*100}%"></div>
+                        </div>
                         <span class="bar-number">${stats.expert}</span>
                     </div>
+
                 </div>
             </div>
         `;
+
     }).join("");
 }
 
@@ -1257,11 +2014,14 @@ function renderCourseSummary(){
 ========================================== */
 
 function renderRevenueChart(){
+
     const container=document.getElementById("revenueChart");
+
     const now=new Date();
     const months=[];
 
     for(let i=5;i>=0;i--){
+
         const date=new Date(now.getFullYear(),now.getMonth()-i,1);
 
         months.push({
@@ -1273,7 +2033,9 @@ function renderRevenueChart(){
     }
 
     getVerifiedPayments().forEach(payment=>{
+
         const date=new Date(payment.verified_at || payment.created_at);
+
         if(isNaN(date)) return;
 
         const month=months.find(item=>
@@ -1281,12 +2043,15 @@ function renderRevenueChart(){
             item.year===date.getFullYear()
         );
 
-        if(month) month.total+=Number(payment.amount || 0);
+        if(month){
+            month.total+=Number(payment.amount || 0);
+        }
     });
 
     const max=Math.max(...months.map(item=>item.total),1);
 
     container.innerHTML=months.map(item=>{
+
         const height=item.total===0?3:Math.max(5,(item.total/max)*125);
 
         return `
@@ -1295,6 +2060,7 @@ function renderRevenueChart(){
                 <span class="chart-month">${item.month}</span>
             </div>
         `;
+
     }).join("");
 }
 
@@ -1303,6 +2069,7 @@ function renderRevenueChart(){
 ========================================== */
 
 function renderRecentStudents(){
+
     const container=document.getElementById("recentStudents");
 
     const recent=[...students]
@@ -1315,6 +2082,7 @@ function renderRecentStudents(){
     }
 
     container.innerHTML=recent.map(student=>`
+
         <tr>
             <td>
                 <div class="student-cell">
@@ -1322,10 +2090,12 @@ function renderRecentStudents(){
                     <div class="student-name">${escapeHTML(student.full_name || "Unnamed student")}</div>
                 </div>
             </td>
+
             <td>${escapeHTML(student.email || "—")}</td>
             <td>${escapeHTML(student.phone || "—")}</td>
             <td>${formatDate(student.created_at)}</td>
         </tr>
+
     `).join("");
 }
 
@@ -1334,13 +2104,18 @@ function renderRecentStudents(){
 ========================================== */
 
 function renderStudents(){
+
     const container=document.getElementById("studentsTable");
+
     if(!container) return;
 
-    const search=(document.getElementById("studentSearch")?.value || "").toLowerCase().trim();
+    const search=(document.getElementById("studentSearch")?.value || "")
+        .toLowerCase()
+        .trim();
 
     const filtered=[...students]
         .filter(student=>{
+
             const name=(student.full_name || "").toLowerCase();
             const email=(student.email || "").toLowerCase();
             const phone=(student.phone || "").toLowerCase();
@@ -1352,31 +2127,41 @@ function renderStudents(){
         .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
 
     if(!filtered.length){
+
         container.innerHTML='<tr><td colspan="8" class="empty-state">No matching students found.</td></tr>';
+
     }else{
+
         container.innerHTML=filtered.map((student,index)=>{
+
             const studentCourses=studentEnrolments(student.id);
             const studentRecords=studentProgress(student.id);
+
             const completed=totalCompletedLessons(studentRecords);
             const passed=totalPassedAssessments(studentRecords);
 
             return `
                 <tr>
+
                     <td>${index+1}</td>
+
                     <td>
                         <div class="student-cell">
                             <div class="student-avatar">${escapeHTML(initials(student.full_name))}</div>
                             <div class="student-name">${escapeHTML(student.full_name || "Unnamed student")}</div>
                         </div>
                     </td>
+
                     <td>${escapeHTML(student.email || "—")}</td>
                     <td>${escapeHTML(student.phone || "—")}</td>
                     <td>${studentCourses.length}</td>
                     <td>${completed.toLocaleString()}</td>
                     <td>${passed.toLocaleString()}</td>
                     <td>${formatDate(student.created_at)}</td>
+
                 </tr>
             `;
+
         }).join("");
     }
 
@@ -1389,7 +2174,9 @@ function renderStudents(){
 ========================================== */
 
 function renderCourses(){
+
     const container=document.getElementById("courseGrid");
+
     if(!container) return;
 
     if(!courses.length){
@@ -1398,37 +2185,54 @@ function renderCourses(){
     }
 
     container.innerHTML=courses.map(course=>{
+
         const stats=getCourseStatistics(course);
-        const maximum=Math.max(stats.beginner,stats.intermediate,stats.expert,1);
+
+        const maximum=Math.max(
+            stats.beginner,
+            stats.intermediate,
+            stats.expert,
+            1
+        );
 
         return `
             <div class="course-card">
+
                 <div class="course-card-top">
                     <div>
                         <h3>${escapeHTML(course.title)}</h3>
                         <p>${course.is_published?"Published course":"Unpublished course"}</p>
                     </div>
+
                     <div class="course-count">${stats.total}</div>
                 </div>
 
                 <div class="level-bars">
+
                     <div class="level-bar-row">
                         <label>Beginner</label>
-                        <div class="bar-track"><div class="bar-fill bar-beginner" style="width:${stats.beginner/maximum*100}%"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill bar-beginner" style="width:${stats.beginner/maximum*100}%"></div>
+                        </div>
                         <span class="bar-number">${stats.beginner}</span>
                     </div>
 
                     <div class="level-bar-row">
                         <label>Intermediate</label>
-                        <div class="bar-track"><div class="bar-fill bar-intermediate" style="width:${stats.intermediate/maximum*100}%"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill bar-intermediate" style="width:${stats.intermediate/maximum*100}%"></div>
+                        </div>
                         <span class="bar-number">${stats.intermediate}</span>
                     </div>
 
                     <div class="level-bar-row">
                         <label>Expert</label>
-                        <div class="bar-track"><div class="bar-fill bar-expert" style="width:${stats.expert/maximum*100}%"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill bar-expert" style="width:${stats.expert/maximum*100}%"></div>
+                        </div>
                         <span class="bar-number">${stats.expert}</span>
                     </div>
+
                 </div>
 
                 <div class="course-legend">
@@ -1441,8 +2245,10 @@ function renderCourses(){
                     <span>Learning records: <strong>${stats.progressRecords}</strong></span>
                     <span>Completed lessons: <strong>${stats.completedLessons}</strong></span>
                 </div>
+
             </div>
         `;
+
     }).join("");
 }
 
@@ -1451,6 +2257,7 @@ function renderCourses(){
 ========================================== */
 
 function renderRecentPayments(){
+
     const container=document.getElementById("recentPayments");
 
     const recent=[...payments]
@@ -1463,6 +2270,7 @@ function renderRecentPayments(){
     }
 
     container.innerHTML=recent.map(payment=>{
+
         const student=studentById(payment.student_id);
         const course=courseById(payment.course_id);
 
@@ -1475,6 +2283,7 @@ function renderRecentPayments(){
                 <td>${statusBadge(payment.status)}</td>
             </tr>
         `;
+
     }).join("");
 }
 
@@ -1483,7 +2292,9 @@ function renderRecentPayments(){
 ========================================== */
 
 function renderPayments(){
+
     const container=document.getElementById("paymentsTable");
+
     if(!container) return;
 
     const verified=getVerifiedPayments();
@@ -1496,18 +2307,33 @@ function renderPayments(){
         (sum,payment)=>sum+Number(payment.amount || 0),0
     );
 
-    document.getElementById("paymentRevenue").textContent=formatMoney(getRevenue());
-    document.getElementById("pendingPayments").textContent=pending.length.toLocaleString();
-    document.getElementById("pendingAmount").textContent=formatMoney(pendingTotal);
-    document.getElementById("totalTransactions").textContent=payments.length.toLocaleString();
-    document.getElementById("verifiedTransactions").textContent=verified.length.toLocaleString();
+    document.getElementById("paymentRevenue").textContent=
+        formatMoney(getRevenue());
 
-    const search=(document.getElementById("paymentSearch")?.value || "").toLowerCase().trim();
-    const status=(document.getElementById("paymentFilter")?.value || "").toLowerCase();
+    document.getElementById("pendingPayments").textContent=
+        pending.length.toLocaleString();
+
+    document.getElementById("pendingAmount").textContent=
+        formatMoney(pendingTotal);
+
+    document.getElementById("totalTransactions").textContent=
+        payments.length.toLocaleString();
+
+    document.getElementById("verifiedTransactions").textContent=
+        verified.length.toLocaleString();
+
+    const search=(document.getElementById("paymentSearch")?.value || "")
+        .toLowerCase()
+        .trim();
+
+    const status=(document.getElementById("paymentFilter")?.value || "")
+        .toLowerCase();
 
     const filtered=[...payments]
         .filter(payment=>{
+
             const student=studentById(payment.student_id);
+
             const name=(student?.full_name || "").toLowerCase();
             const email=(student?.email || "").toLowerCase();
             const reference=(payment.transaction_reference || "").toLowerCase();
@@ -1524,27 +2350,36 @@ function renderPayments(){
         .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
 
     if(!filtered.length){
+
         container.innerHTML='<tr><td colspan="8" class="empty-state">No matching transactions found.</td></tr>';
+
     }else{
+
         container.innerHTML=filtered.map((payment,index)=>{
+
             const student=studentById(payment.student_id);
             const course=courseById(payment.course_id);
 
             return `
                 <tr>
+
                     <td>${index+1}</td>
+
                     <td>
                         <div class="student-name">${escapeHTML(student?.full_name || "Unknown student")}</div>
                         <div class="student-email">${escapeHTML(student?.email || "")}</div>
                     </td>
+
                     <td>${escapeHTML(course?.title || "Unknown course")}</td>
                     <td>${escapeHTML(formatMoney(payment.amount,payment.currency))}</td>
                     <td>${escapeHTML(payment.provider || "—")}</td>
                     <td>${escapeHTML(payment.transaction_reference || "—")}</td>
                     <td>${formatDate(payment.created_at)}</td>
                     <td>${statusBadge(payment.status)}</td>
+
                 </tr>
             `;
+
         }).join("");
     }
 
@@ -1557,6 +2392,7 @@ function renderPayments(){
 ========================================== */
 
 function downloadCSV(filename,rows){
+
     if(!rows.length){
         alert("There is no data to export.");
         return;
@@ -1574,20 +2410,29 @@ function downloadCSV(filename,rows){
     });
 
     const url=URL.createObjectURL(blob);
+
     const link=document.createElement("a");
     link.href=url;
     link.download=filename;
     link.click();
+
     URL.revokeObjectURL(url);
 }
 
 function exportStudents(){
+
     const rows=[[
-        "Name","Email","Phone","Course Enrolments",
-        "Completed Lessons","Assessments Passed","Registration Date"
+        "Name",
+        "Email",
+        "Phone",
+        "Course Enrolments",
+        "Completed Lessons",
+        "Assessments Passed",
+        "Registration Date"
     ]];
 
     students.forEach(student=>{
+
         const studentCourses=studentEnrolments(student.id);
         const records=studentProgress(student.id);
 
@@ -1606,12 +2451,21 @@ function exportStudents(){
 }
 
 function exportPayments(){
+
     const rows=[[
-        "Student","Email","Course","Amount","Currency",
-        "Provider","Transaction Reference","Status","Date"
+        "Student",
+        "Email",
+        "Course",
+        "Amount",
+        "Currency",
+        "Provider",
+        "Transaction Reference",
+        "Status",
+        "Date"
     ]];
 
     payments.forEach(payment=>{
+
         const student=studentById(payment.student_id);
         const course=courseById(payment.course_id);
 
@@ -1643,11 +2497,13 @@ const sectionTitles={
 };
 
 function showSection(section,button){
+
     document.querySelectorAll(".section").forEach(item=>{
         item.classList.remove("active");
     });
 
     const target=document.getElementById(section);
+
     if(!target) return;
 
     target.classList.add("active");
@@ -1659,16 +2515,59 @@ function showSection(section,button){
     if(button){
         button.classList.add("active");
     }else{
+
         const matchingButton=document.querySelector(
             `.nav-item[data-section="${section}"]`
         );
-        if(matchingButton) matchingButton.classList.add("active");
+
+        if(matchingButton){
+            matchingButton.classList.add("active");
+        }
     }
 
     document.getElementById("pageTitle").textContent=
         sectionTitles[section] || "Administration";
 
     closeSidebar();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ==========================================
+   CLICKABLE STATISTICS CARDS
+========================================== */
+
+function setupClickableCards(){
+
+    document.querySelectorAll(".stat-card[data-section]").forEach(card=>{
+
+        card.setAttribute("role","button");
+        card.setAttribute("tabindex","0");
+
+        const destination=card.dataset.section;
+
+        card.setAttribute(
+            "aria-label",
+            `${card.querySelector("h3")?.textContent || "Statistics"} - open ${sectionTitles[destination] || destination}`
+        );
+
+        card.addEventListener("click",()=>{
+
+            showSection(destination);
+
+        });
+
+        card.addEventListener("keydown",event=>{
+
+            if(event.key==="Enter" || event.key===" "){
+
+                event.preventDefault();
+                showSection(destination);
+
+            }
+        });
+
+    });
 }
 
 /* ==========================================
@@ -1676,11 +2575,13 @@ function showSection(section,button){
 ========================================== */
 
 function toggleSidebar(){
+
     document.getElementById("sidebar").classList.toggle("open");
     document.getElementById("overlay").classList.toggle("show");
 }
 
 function closeSidebar(){
+
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("overlay").classList.remove("show");
 }
@@ -1690,15 +2591,21 @@ function closeSidebar(){
 ========================================== */
 
 async function logout(){
+
     if(!confirm("Are you sure you want to sign out?")) return;
 
     try{
+
         const {error}=await supabaseClient.auth.signOut();
+
         if(error) throw error;
 
         window.location.replace("login.html");
+
     }catch(error){
+
         console.error("Logout error:",error);
+
         alert("Unable to sign out. Please try again.");
     }
 }
@@ -1708,7 +2615,9 @@ async function logout(){
 ========================================== */
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
+
     if(event==="SIGNED_OUT" || !session){
+
         window.location.replace("login.html");
     }
 });
@@ -1717,7 +2626,9 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
    START APPLICATION
 ========================================== */
 
+setupClickableCards();
 initialiseAdmin();
+
 </script>
 
 </body>
