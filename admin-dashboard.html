@@ -1555,11 +1555,10 @@ async function loadDashboard(){
                 "id,student_id,course_id,payment_id,access_granted_at"
             ),
 
-            fetchOptionalTable(
-                "course_certificates",
-                "*",
-                {order:{column:"created_at",ascending:false}}
-            )
+fetchOptionalTable(
+    "course_certificates",
+    "*"
+)
 
         ]);
 
