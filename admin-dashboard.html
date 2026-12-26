@@ -1802,6 +1802,10 @@ function courseById(id){
 function courseMatches(record,course){
     if(!record || !course) return false;
 
+  function courseMatches(record, course){
+
+    if(!record || !course) return false;
+
     const recordId=normalizeCourseValue(record.course_id);
     const recordName=normalizeCourseValue(record.course_name);
 
@@ -1813,7 +1817,7 @@ function courseMatches(record,course){
         (
             value.length>=4 &&
             recordId.length>=4 &&
-            (value.includes(recordId) || recordId.includes(value)
+            (value.includes(recordId) || recordId.includes(value))
         ) ||
         (
             value.length>=4 &&
@@ -1822,7 +1826,6 @@ function courseMatches(record,course){
         )
     );
 }
-
 function studentEnrolments(studentId){
     return enrolments.filter(item=>
         String(item.student_id)===String(studentId)
