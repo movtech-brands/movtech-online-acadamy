@@ -1,0 +1,1553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102B46">
+<title>Training Resources | Movtech Academy Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+    --navy:#102B46;
+    --navy2:#173D5E;
+    --blue:#1677C8;
+    --blue2:#268DE0;
+    --bg:#F4F7FB;
+    --white:#fff;
+    --text:#19334D;
+    --muted:#8291A2;
+    --border:#E7EDF4;
+    --green:#15966A;
+    --green-bg:#E8F7F0;
+    --orange:#D58A24;
+    --orange-bg:#FFF5E5;
+    --red:#D94B58;
+    --red-bg:#FFF0F1;
+    --shadow:0 5px 22px rgba(16,43,70,.045);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+
+.app{display:none;min-height:100vh}
+
+.sidebar{
+    position:fixed;
+    inset:0 auto 0 0;
+    width:250px;
+    background:var(--navy);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    z-index:100;
+    overflow-y:auto;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:25px 21px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.brand-logo{
+    width:43px;
+    height:43px;
+    background:white;
+    border-radius:11px;
+    padding:4px;
+    object-fit:contain;
+}
+
+.brand-name{font-size:14px;font-weight:800;line-height:1.5}
+.brand-name span{display:block;font-size:10px;font-weight:400;color:#AFC7DD}
+
+.nav-label{
+    padding:25px 22px 12px;
+    color:#91ABC2;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.nav-menu{padding:0 13px;display:grid;gap:5px}
+
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 14px;
+    border:0;
+    border-radius:9px;
+    color:#BBD0E2;
+    background:transparent;
+    text-align:left;
+    font-size:11px;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.nav-item:hover,.nav-item.active{
+    background:var(--blue);
+    color:white;
+}
+
+.nav-icon{width:19px;text-align:center;font-size:17px}
+
+.sidebar-bottom{
+    margin-top:auto;
+    padding:18px;
+    border-top:1px solid rgba(255,255,255,.1);
+}
+
+.admin-mini{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.avatar{
+    width:36px;height:36px;
+    background:#267BB5;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:13px;
+    font-weight:800;
+    flex-shrink:0;
+}
+.admin-mini-info{min-width:0}
+.admin-mini-info strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-mini-info span{font-size:9px;color:#AFC7DD}
+
+.logout-btn{
+    width:100%;
+    padding:11px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05);
+    color:#DCEAF5;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.main{margin-left:250px;min-height:100vh}
+
+.topbar{
+    height:76px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 32px;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.top-left{display:flex;align-items:center;gap:15px}
+.menu-toggle{display:none;border:0;background:transparent;font-size:22px;color:var(--navy)}
+.page-heading h2{font-size:17px;font-weight:800;color:var(--navy)}
+.page-heading p{font-size:10px;color:var(--muted);margin-top:4px}
+.top-right{display:flex;align-items:center;gap:18px}
+.top-admin{display:flex;align-items:center;gap:9px}
+.top-admin strong{display:block;font-size:11px}
+.top-admin span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+
+.content{padding:30px 32px;max-width:1500px;margin:auto}
+
+.welcome{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.welcome h1{font-size:23px;font-weight:800;color:var(--navy)}
+.welcome p{color:var(--muted);font-size:11px;margin-top:7px}
+
+.btn{
+    border:0;
+    border-radius:8px;
+    padding:11px 15px;
+    font-size:10px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:var(--navy)}
+.btn-secondary{background:white;border:1px solid var(--border);color:var(--navy)}
+.btn-danger{background:var(--red-bg);color:var(--red)}
+.btn-small{padding:8px 10px;font-size:9px}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:var(--shadow);
+}
+
+.stat-card span{font-size:10px;color:var(--muted)}
+.stat-card strong{display:block;font-size:25px;color:var(--navy);margin-top:9px}
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    margin-bottom:22px;
+    overflow:hidden;
+}
+
+.panel-header{
+    padding:18px 21px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.panel-header h3{font-size:12px;color:var(--navy);font-weight:800}
+.panel-header p{font-size:9px;color:var(--muted);margin-top:5px}
+
+.panel-body{padding:21px}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+
+.field label{
+    color:var(--navy);
+    font-size:10px;
+    font-weight:700;
+}
+
+.field input,.field select,.field textarea{
+    width:100%;
+    min-height:41px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 12px;
+    background:#FBFDFF;
+    color:var(--text);
+    font-size:11px;
+    outline:none;
+}
+
+.field textarea{min-height:85px;resize:vertical}
+
+.field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--blue);
+}
+
+.field small{font-size:9px;color:var(--muted);line-height:1.6}
+
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.upload-box{
+    border:1px dashed #B7CFE4;
+    background:#F7FBFF;
+    border-radius:9px;
+    padding:17px;
+}
+
+.upload-box input{background:white}
+
+.file-info{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:8px;
+    line-height:1.6;
+}
+
+.search-input,.filter-select{
+    height:37px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:0 11px;
+    background:#FBFDFF;
+    color:var(--text);
+    font-size:10px;
+    outline:none;
+}
+
+.search-input{width:220px}
+
+.toolbar{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.table-scroll{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+
+th{
+    background:#F9FBFD;
+    padding:13px 16px;
+    text-align:left;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    color:#8796A7;
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    padding:13px 16px;
+    border-bottom:1px solid #F0F3F7;
+    font-size:10px;
+    color:#43576B;
+}
+
+tbody tr:last-child td{border-bottom:0}
+
+.resource-title{
+    color:var(--navy);
+    font-weight:700;
+    max-width:250px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.resource-description{
+    color:var(--muted);
+    font-size:9px;
+    margin-top:5px;
+    max-width:250px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.status{
+    display:inline-flex;
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:700;
+}
+
+.status.published{color:var(--green);background:var(--green-bg)}
+.status.unpublished{color:var(--orange);background:var(--orange-bg)}
+
+.actions{display:flex;gap:6px;align-items:center}
+
+.empty-state{
+    padding:35px 15px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.notice{
+    padding:12px 15px;
+    border-radius:8px;
+    font-size:10px;
+    line-height:1.7;
+    margin-bottom:18px;
+    display:none;
+}
+
+.notice.success{display:block;background:var(--green-bg);color:#146B4E;border:1px solid #BCE8D4}
+.notice.error{display:block;background:var(--red-bg);color:#A52F3A;border:1px solid #F1C4C8}
+.notice.info{display:block;background:#EAF4FF;color:#285B83;border:1px solid #CFE5FA}
+
+.loading-screen{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:14px;
+}
+
+.loader{
+    width:36px;height:36px;
+    border:3px solid #DCEAF6;
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen p{font-size:11px;color:var(--muted)}
+
+.overlay{display:none;position:fixed;inset:0;background:rgba(8,25,42,.45);z-index:90}
+
+@media(max-width:1050px){
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:.3s}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0}
+    .menu-toggle{display:block}
+    .overlay.show{display:block}
+}
+
+@media(max-width:600px){
+    .topbar{height:66px;padding:0 15px}
+    .top-admin>div:last-child{display:none}
+    .content{padding:22px 14px}
+    .welcome h1{font-size:19px}
+    .stats-grid{gap:10px}
+    .stat-card{padding:14px}
+    .stat-card strong{font-size:20px}
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .search-input{width:100%}
+    .toolbar{width:100%}
+    .toolbar>*{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+    <p>Loading resource management...</p>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app" id="app">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <img src="images/logo.png" class="brand-logo" alt="Movtech Logo" onerror="this.style.display='none'">
+        <div class="brand-name">MOVTECH ACADEMY<span>Administration Portal</span></div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav class="nav-menu">
+        <a class="nav-item" href="admin-dashboard.html">
+            <span class="nav-icon">▦</span>Dashboard
+        </a>
+        <a class="nav-item active" href="admin-resources.html">
+            <span class="nav-icon">▧</span>Training Resources
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="admin-mini">
+            <div class="avatar" id="sidebarAvatar">A</div>
+            <div class="admin-mini-info">
+                <strong id="sidebarName">Administrator</strong>
+                <span>Administrator account</span>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">↪ &nbsp; Sign Out</button>
+    </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div class="top-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="page-heading">
+            <h2>Training Resources</h2>
+            <p>Movtech Online Academy · Administration</p>
+        </div>
+    </div>
+
+    <div class="top-right">
+        <div class="top-admin">
+            <div class="avatar" id="topAvatar">A</div>
+            <div>
+                <strong id="topName">Administrator</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="content">
+
+    <div class="welcome">
+        <div>
+            <h1>Resource Management</h1>
+            <p>Upload, organise and manage learning materials for your students.</p>
+        </div>
+        <button class="btn btn-secondary" onclick="loadResources()">↻ Refresh</button>
+    </div>
+
+    <div class="notice" id="notice"></div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>Total resources</span>
+            <strong id="totalResources">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Published</span>
+            <strong id="publishedResources">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Unpublished</span>
+            <strong id="unpublishedResources">0</strong>
+        </div>
+        <div class="stat-card">
+            <span>Courses available</span>
+            <strong id="totalCourses">0</strong>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h3 id="formHeading">Add a Training Resource</h3>
+                <p>Complete the details below to add a new learning resource.</p>
+            </div>
+        </div>
+
+        <div class="panel-body">
+
+            <form id="resourceForm">
+
+                <input type="hidden" id="editingId">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="title">Resource title *</label>
+                        <input id="title" type="text" maxlength="180" required placeholder="e.g. Introduction to Microsoft Word">
+                    </div>
+
+                    <div class="field">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Course Materials">Course Materials</option>
+                            <option value="Presentations">Presentations</option>
+                            <option value="Practical Resources">Practical Resources</option>
+                            <option value="Assignments">Assignments</option>
+                            <option value="Assessments">Assessments</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Course *</label>
+                        <select id="course" required>
+                            <option value="">Loading courses...</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="level">Course level *</label>
+                        <select id="level" required>
+                            <option value="">Select level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Expert">Expert</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="description">Description</label>
+                        <textarea id="description" maxlength="2000" placeholder="Briefly describe this resource..."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label>Upload a file</label>
+                        <div class="upload-box">
+                            <input id="resourceFile" type="file">
+                            <div class="file-info" id="fileInfo">
+                                Select a PDF, Word document, PowerPoint presentation or another learning file.
+                                Leave this empty when adding an external link.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field full">
+                        <label for="externalUrl">External resource URL</label>
+                        <input id="externalUrl" type="url" placeholder="https://example.com/resource">
+                        <small>Use this if the resource is hosted externally. You can upload a file instead. Provide at least one.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="publishStatus">Publication status</label>
+                        <select id="publishStatus">
+                            <option value="false">Save as unpublished</option>
+                            <option value="true">Publish immediately</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit" onclick="resetForm()" style="display:none">Cancel editing</button>
+                    <button type="submit" class="btn btn-primary" id="saveButton">Save Resource</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>All Training Resources</h3>
+                <p>Manage resources already added to your Academy.</p>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="resourceSearch" class="search-input" placeholder="Search resources..." oninput="renderResources()">
+
+                <select id="categoryFilter" class="filter-select" onchange="renderResources()">
+                    <option value="">All categories</option>
+                    <option value="Course Materials">Course Materials</option>
+                    <option value="Presentations">Presentations</option>
+                    <option value="Practical Resources">Practical Resources</option>
+                    <option value="Assignments">Assignments</option>
+                    <option value="Assessments">Assessments</option>
+                </select>
+
+                <select id="statusFilter" class="filter-select" onchange="renderResources()">
+                    <option value="">All statuses</option>
+                    <option value="true">Published</option>
+                    <option value="false">Unpublished</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Resource</th>
+                        <th>Category</th>
+                        <th>Course</th>
+                        <th>Level</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="resourcesTable">
+                    <tr><td colspan="7" class="empty-state">Loading resources...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel-body" style="padding:14px 20px;border-top:1px solid var(--border)">
+            <span id="resourceCountLabel" style="font-size:9px;color:var(--muted)">0 resources</span>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;padding:15px;color:#9AA8B7;font-size:9px">
+        © 2026 Movtech Online Academy. All rights reserved.
+    </div>
+
+</div>
+</main>
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   SUPABASE CONFIGURATION
+========================================== */
+
+const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
+const BUCKET_NAME = "training-resources";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* ==========================================
+   APPLICATION DATA
+========================================== */
+
+let currentUser = null;
+let currentProfile = null;
+let courses = [];
+let resources = [];
+let saving = false;
+
+/* ==========================================
+   HELPERS
+========================================== */
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function initials(name){
+    return String(name || "Admin")
+        .trim()
+        .split(/\s+/)
+        .slice(0,2)
+        .map(part=>part[0] || "")
+        .join("")
+        .toUpperCase();
+}
+
+function showNotice(message,type="info"){
+    const notice=document.getElementById("notice");
+    notice.textContent=message;
+    notice.className="notice "+type;
+    notice.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function clearNotice(){
+    const notice=document.getElementById("notice");
+    notice.textContent="";
+    notice.className="notice";
+}
+
+function hideLoading(){
+    document.getElementById("loadingScreen").style.display="none";
+}
+
+function courseName(id){
+    const course=courses.find(item=>String(item.id)===String(id));
+    return course?.title || "Unknown course";
+}
+
+function safeFileName(name){
+    return String(name || "resource")
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]/g,"-")
+        .replace(/-+/g,"-")
+        .slice(-150);
+}
+
+function isPublished(record){
+    return record.is_published===true ||
+        String(record.is_published).toLowerCase()==="true";
+}
+
+function isValidHttpUrl(value){
+    try{
+        const url=new URL(value);
+        return url.protocol==="https:" || url.protocol==="http:";
+    }catch(error){
+        return false;
+    }
+}
+
+/* ==========================================
+   AUTHENTICATION AND ADMIN SECURITY
+========================================== */
+
+async function initialiseAdmin(){
+
+    try{
+
+        const {data:{session},error}=await db.auth.getSession();
+
+        if(error) throw error;
+
+        if(!session){
+            window.location.replace("login.html");
+            return;
+        }
+
+        const {data:{user},error:userError}=await db.auth.getUser();
+
+        if(userError || !user){
+            window.location.replace("login.html");
+            return;
+        }
+
+        currentUser=user;
+
+        const {data:profile,error:profileError}=await db
+            .from("profiles")
+            .select("id,full_name,email,role")
+            .eq("id",user.id)
+            .single();
+
+        if(profileError || !profile){
+            await db.auth.signOut();
+            alert("Your administrator profile could not be verified.");
+            window.location.replace("login.html");
+            return;
+        }
+
+        if(String(profile.role || "").toLowerCase()!=="admin"){
+            await db.auth.signOut();
+            alert("Access denied. This page is for administrators only.");
+            window.location.replace("login.html");
+            return;
+        }
+
+        currentProfile=profile;
+
+        setupProfile();
+
+        document.getElementById("app").style.display="block";
+        hideLoading();
+
+        await loadCourses();
+        await loadResources();
+
+    }catch(error){
+
+        console.error("Admin initialisation error:",error);
+
+        hideLoading();
+
+        alert(
+            "Unable to open resource management: "+
+            (error.message || "Please check your internet connection.")
+        );
+
+        window.location.replace("login.html");
+    }
+}
+
+function setupProfile(){
+
+    const name=currentProfile.full_name || "Administrator";
+    const avatar=initials(name);
+
+    document.getElementById("sidebarName").textContent=name;
+    document.getElementById("topName").textContent=name;
+    document.getElementById("sidebarAvatar").textContent=avatar;
+    document.getElementById("topAvatar").textContent=avatar;
+}
+
+/* ==========================================
+   LOAD COURSES
+========================================== */
+
+async function loadCourses(){
+
+    const select=document.getElementById("course");
+
+    const {data,error}=await db
+        .from("courses")
+        .select("id,title,slug,is_published")
+        .order("title",{ascending:true});
+
+    if(error){
+        console.error("Course loading error:",error);
+        select.innerHTML='<option value="">Unable to load courses</option>';
+        showNotice("Could not load courses: "+error.message,"error");
+        return;
+    }
+
+    courses=data || [];
+
+    select.innerHTML=
+        '<option value="">Select course</option>'+
+        courses.map(course=>`
+            <option value="${escapeHTML(course.id)}">
+                ${escapeHTML(course.title)}
+            </option>
+        `).join("");
+
+    document.getElementById("totalCourses").textContent=courses.length;
+}
+
+/* ==========================================
+   LOAD RESOURCES
+========================================== */
+
+async function loadResources(){
+
+    const table=document.getElementById("resourcesTable");
+
+    table.innerHTML='<tr><td colspan="7" class="empty-state">Loading resources...</td></tr>';
+
+    try{
+
+        const {data,error}=await db
+            .from("training_resources")
+            .select("*")
+            .order("created_at",{ascending:false});
+
+        if(error) throw error;
+
+        resources=data || [];
+
+        updateStatistics();
+        renderResources();
+
+    }catch(error){
+
+        console.error("Resource loading error:",error);
+
+        table.innerHTML=`
+            <tr>
+                <td colspan="7" class="empty-state">
+                    Unable to load resources. ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        showNotice(
+            "Could not load resources. Check the training_resources table permissions. "+error.message,
+            "error"
+        );
+    }
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+function updateStatistics(){
+
+    const published=resources.filter(isPublished).length;
+
+    document.getElementById("totalResources").textContent=
+        resources.length.toLocaleString();
+
+    document.getElementById("publishedResources").textContent=
+        published.toLocaleString();
+
+    document.getElementById("unpublishedResources").textContent=
+        (resources.length-published).toLocaleString();
+
+    document.getElementById("totalCourses").textContent=
+        courses.length.toLocaleString();
+}
+
+/* ==========================================
+   RENDER RESOURCES
+========================================== */
+
+function renderResources(){
+
+    const container=document.getElementById("resourcesTable");
+
+    const search=document.getElementById("resourceSearch").value
+        .trim().toLowerCase();
+
+    const category=document.getElementById("categoryFilter").value;
+    const status=document.getElementById("statusFilter").value;
+
+    const filtered=resources.filter(resource=>{
+
+        const title=String(resource.title || "").toLowerCase();
+        const description=String(resource.description || "").toLowerCase();
+        const matchesSearch=title.includes(search) || description.includes(search);
+
+        const matchesCategory=!category || resource.category===category;
+
+        const matchesStatus=!status ||
+            String(isPublished(resource))===status;
+
+        return matchesSearch && matchesCategory && matchesStatus;
+
+    });
+
+    if(!filtered.length){
+
+        container.innerHTML=`
+            <tr>
+                <td colspan="7" class="empty-state">
+                    No matching resources found.
+                </td>
+            </tr>
+        `;
+
+    }else{
+
+        container.innerHTML=filtered.map((resource,index)=>{
+
+            const published=isPublished(resource);
+
+            return `
+                <tr>
+
+                    <td>${index+1}</td>
+
+                    <td>
+                        <div class="resource-title">
+                            ${escapeHTML(resource.title)}
+                        </div>
+                        <div class="resource-description">
+                            ${escapeHTML(resource.description || resource.file_name || "No description")}
+                        </div>
+                    </td>
+
+                    <td>${escapeHTML(resource.category || "—")}</td>
+
+                    <td>${escapeHTML(courseName(resource.course_id))}</td>
+
+                    <td>${escapeHTML(resource.level || "—")}</td>
+
+                    <td>
+                        <span class="status ${published?"published":"unpublished"}">
+                            ${published?"Published":"Unpublished"}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <button
+                                class="btn btn-secondary btn-small"
+                                onclick="openResource('${resource.id}')">
+                                View
+                            </button>
+
+                            <button
+                                class="btn btn-secondary btn-small"
+                                onclick="editResource('${resource.id}')">
+                                Edit
+                            </button>
+
+                            <button
+                                class="btn btn-secondary btn-small"
+                                onclick="togglePublish('${resource.id}')">
+                                ${published?"Unpublish":"Publish"}
+                            </button>
+
+                            <button
+                                class="btn btn-danger btn-small"
+                                onclick="deleteResource('${resource.id}')">
+                                Delete
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    document.getElementById("resourceCountLabel").textContent=
+        `${filtered.length} resource${filtered.length===1?"":"s"}`;
+}
+
+/* ==========================================
+   SAVE RESOURCE
+========================================== */
+
+document.getElementById("resourceForm").addEventListener("submit",async event=>{
+
+    event.preventDefault();
+
+    if(saving) return;
+
+    clearNotice();
+
+    const editingId=document.getElementById("editingId").value;
+
+    const title=document.getElementById("title").value.trim();
+    const description=document.getElementById("description").value.trim();
+    const category=document.getElementById("category").value;
+    const courseId=document.getElementById("course").value;
+    const level=document.getElementById("level").value;
+    const externalInput=document.getElementById("externalUrl").value.trim();
+    const published=document.getElementById("publishStatus").value==="true";
+    const selectedFile=document.getElementById("resourceFile").files[0];
+
+    const existing=editingId
+        ? resources.find(item=>String(item.id)===String(editingId))
+        : null;
+
+    if(!title || !category || !courseId || !level){
+        showNotice("Please complete all required fields.","error");
+        return;
+    }
+
+    if(!existing && !selectedFile && !externalInput){
+        showNotice("Please upload a file or provide an external resource URL.","error");
+        return;
+    }
+
+    if(existing && !selectedFile && !externalInput &&
+       !existing.file_path && !existing.external_url){
+        showNotice("This resource needs a file or an external URL.","error");
+        return;
+    }
+
+    if(externalInput && !isValidHttpUrl(externalInput)){
+        showNotice("Please enter a valid HTTP or HTTPS external URL.","error");
+        return;
+    }
+
+    if(selectedFile && selectedFile.size>100*1024*1024){
+        showNotice("The selected file is larger than 100 MB. Please choose a smaller file.","error");
+        return;
+    }
+
+    saving=true;
+
+    const button=document.getElementById("saveButton");
+    button.disabled=true;
+    button.textContent=editingId?"Updating...":"Saving...";
+
+    let uploadedPath=null;
+    let oldPath=existing?.file_path || null;
+
+    try{
+
+        let filePath=existing?.file_path || null;
+        let fileName=existing?.file_name || null;
+
+        /*
+         * Upload new file when one is selected.
+         * Storage bucket remains private.
+         */
+
+        if(selectedFile){
+
+            const uniqueName=
+                Date.now()+"-"+crypto.randomUUID()+"-"+safeFileName(selectedFile.name);
+
+            uploadedPath=currentUser.id+"/"+uniqueName;
+
+            const {error:uploadError}=await db.storage
+                .from(BUCKET_NAME)
+                .upload(uploadedPath,selectedFile,{
+                    cacheControl:"3600",
+                    upsert:false
+                });
+
+            if(uploadError) throw uploadError;
+
+            filePath=uploadedPath;
+            fileName=selectedFile.name;
+        }
+
+        const record={
+
+            title,
+            description:description || null,
+            category,
+            course_id:courseId,
+            level,
+            file_name:fileName,
+            file_path:filePath,
+            external_url:externalInput || null,
+            is_published:published
+
+        };
+
+        if(!editingId){
+            record.uploaded_by=currentUser.id;
+        }
+
+        let result;
+
+        if(editingId){
+
+            result=await db
+                .from("training_resources")
+                .update(record)
+                .eq("id",editingId)
+                .select()
+                .single();
+
+        }else{
+
+            result=await db
+                .from("training_resources")
+                .insert(record)
+                .select()
+                .single();
+        }
+
+        if(result.error) throw result.error;
+
+        /*
+         * Remove old Storage object only after
+         * the database update has succeeded.
+         */
+
+        if(selectedFile && oldPath && oldPath!==uploadedPath){
+
+            const {error:removeError}=await db.storage
+                .from(BUCKET_NAME)
+                .remove([oldPath]);
+
+            if(removeError){
+                console.warn("Old file could not be removed:",removeError);
+            }
+        }
+
+        showNotice(
+            editingId
+                ?"Resource updated successfully."
+                :"Resource added successfully.",
+            "success"
+        );
+
+        resetForm();
+        await loadResources();
+
+    }catch(error){
+
+        console.error("Resource save error:",error);
+
+        /*
+         * If upload succeeded but the database save failed,
+         * attempt to remove the newly uploaded object.
+         */
+
+        if(uploadedPath){
+
+            await db.storage
+                .from(BUCKET_NAME)
+                .remove([uploadedPath]);
+        }
+
+        showNotice(
+            "Unable to save resource: "+error.message,
+            "error"
+        );
+
+    }finally{
+
+        saving=false;
+        button.disabled=false;
+        button.textContent=
+            document.getElementById("editingId").value
+                ?"Update Resource"
+                :"Save Resource";
+    }
+
+});
+
+/* ==========================================
+   EDIT RESOURCE
+========================================== */
+
+function editResource(id){
+
+    const resource=resources.find(item=>String(item.id)===String(id));
+
+    if(!resource){
+        showNotice("Resource could not be found.","error");
+        return;
+    }
+
+    document.getElementById("editingId").value=resource.id;
+    document.getElementById("title").value=resource.title || "";
+    document.getElementById("description").value=resource.description || "";
+    document.getElementById("category").value=resource.category || "";
+    document.getElementById("course").value=resource.course_id || "";
+    document.getElementById("level").value=resource.level || "";
+    document.getElementById("externalUrl").value=resource.external_url || "";
+    document.getElementById("publishStatus").value=
+        String(isPublished(resource));
+
+    document.getElementById("resourceFile").value="";
+
+    document.getElementById("fileInfo").textContent=
+        "Current file: "+(resource.file_name || "No uploaded file")+
+        ". Choose another file only if you want to replace it.";
+
+    document.getElementById("formHeading").textContent="Edit Training Resource";
+    document.getElementById("saveButton").textContent="Update Resource";
+    document.getElementById("cancelEdit").style.display="inline-block";
+
+    document.getElementById("resourceForm").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+}
+
+/* ==========================================
+   RESET FORM
+========================================== */
+
+function resetForm(){
+
+    document.getElementById("resourceForm").reset();
+    document.getElementById("editingId").value="";
+    document.getElementById("formHeading").textContent="Add a Training Resource";
+    document.getElementById("saveButton").textContent="Save Resource";
+    document.getElementById("cancelEdit").style.display="none";
+    document.getElementById("fileInfo").textContent=
+        "Select a PDF, Word document, PowerPoint presentation or another learning file. Leave this empty when adding an external link.";
+
+    clearNotice();
+}
+
+/* ==========================================
+   PUBLISH / UNPUBLISH
+========================================== */
+
+async function togglePublish(id){
+
+    const resource=resources.find(item=>String(item.id)===String(id));
+
+    if(!resource) return;
+
+    const nextStatus=!isPublished(resource);
+
+    const action=nextStatus?"publish":"unpublish";
+
+    if(!confirm(`Are you sure you want to ${action} "${resource.title}"?`)){
+        return;
+    }
+
+    try{
+
+        const {error}=await db
+            .from("training_resources")
+            .update({is_published:nextStatus})
+            .eq("id",id);
+
+        if(error) throw error;
+
+        showNotice(
+            nextStatus
+                ?"Resource published successfully. Students can now access it."
+                :"Resource unpublished. Students can no longer see it.",
+            "success"
+        );
+
+        await loadResources();
+
+    }catch(error){
+
+        console.error("Publication update error:",error);
+        showNotice("Unable to update publication status: "+error.message,"error");
+    }
+}
+
+/* ==========================================
+   DELETE RESOURCE
+========================================== */
+
+async function deleteResource(id){
+
+    const resource=resources.find(item=>String(item.id)===String(id));
+
+    if(!resource) return;
+
+    if(!confirm(
+        `Delete "${resource.title}" permanently? This action cannot be undone.`
+    )){
+        return;
+    }
+
+    try{
+
+        const {error}=await db
+            .from("training_resources")
+            .delete()
+            .eq("id",id);
+
+        if(error) throw error;
+
+        /*
+         * Remove the private Storage file after
+         * successfully deleting its database record.
+         */
+
+        if(resource.file_path){
+
+            const {error:storageError}=await db.storage
+                .from(BUCKET_NAME)
+                .remove([resource.file_path]);
+
+            if(storageError){
+                console.warn("Storage file cleanup failed:",storageError);
+            }
+        }
+
+        showNotice("Resource deleted successfully.","success");
+
+        await loadResources();
+
+    }catch(error){
+
+        console.error("Resource deletion error:",error);
+
+        showNotice("Unable to delete resource: "+error.message,"error");
+    }
+}
+
+/* ==========================================
+   VIEW RESOURCE
+========================================== */
+
+async function openResource(id){
+
+    const resource=resources.find(item=>String(item.id)===String(id));
+
+    if(!resource) return;
+
+    if(resource.external_url){
+
+        if(!isValidHttpUrl(resource.external_url)){
+            showNotice("This resource has an invalid external URL.","error");
+            return;
+        }
+
+        window.open(resource.external_url,"_blank","noopener,noreferrer");
+        return;
+    }
+
+    if(!resource.file_path){
+        showNotice("No file or external URL is attached to this resource.","error");
+        return;
+    }
+
+    /*
+     * Open a blank tab immediately to reduce
+     * browser popup blocking while signed URL loads.
+     */
+
+    const newTab=window.open("about:blank","_blank");
+
+    try{
+
+        const {data,error}=await db.storage
+            .from(BUCKET_NAME)
+            .createSignedUrl(resource.file_path,300);
+
+        if(error) throw error;
+
+        if(!data?.signedUrl){
+            throw new Error("A secure file link could not be created.");
+        }
+
+        if(newTab){
+            newTab.location.href=data.signedUrl;
+        }else{
+            window.location.href=data.signedUrl;
+        }
+
+    }catch(error){
+
+        if(newTab) newTab.close();
+
+        console.error("File opening error:",error);
+        showNotice("Unable to open file: "+error.message,"error");
+    }
+}
+
+/* ==========================================
+   FILE INPUT DISPLAY
+========================================== */
+
+document.getElementById("resourceFile").addEventListener("change",event=>{
+
+    const file=event.target.files[0];
+
+    const info=document.getElementById("fileInfo");
+
+    if(file){
+
+        info.textContent=
+            "Selected: "+file.name+
+            " · "+(file.size/1024/1024).toFixed(2)+" MB";
+    }else{
+
+        info.textContent=
+            "No new file selected. The existing file will be kept when editing.";
+    }
+});
+
+/* ==========================================
+   MOBILE SIDEBAR
+========================================== */
+
+function toggleSidebar(){
+
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+async function logout(){
+
+    if(!confirm("Are you sure you want to sign out?")) return;
+
+    const {error}=await db.auth.signOut();
+
+    if(error){
+        alert("Unable to sign out: "+error.message);
+        return;
+    }
+
+    window.location.replace("login.html");
+}
+
+/* ==========================================
+   AUTHENTICATION STATE
+========================================== */
+
+db.auth.onAuthStateChange((event,session)=>{
+
+    if(event==="SIGNED_OUT" || !session){
+        window.location.replace("login.html");
+    }
+});
+
+/* ==========================================
+   START
+========================================== */
+
+initialiseAdmin();
+
+</script>
+
+</body>
+</html>
