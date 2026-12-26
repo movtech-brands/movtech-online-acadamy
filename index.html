@@ -331,6 +331,13 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <div class="course-grid" id="myCoursesGrid"></div>
 </section>
+  
+</section>
+  <button class="nav-item" onclick="showView('resources')">
+  <span class="nav-icon">📚</span>
+  <span>Training Resources</span>
+</button>
+</section>
 
 <section class="view" id="view-catalogue">
   <div class="section-heading"><div><div class="eyebrow">EXPLORE AND LEARN</div><h2>Course Catalogue</h2><p>Choose a course and start developing valuable practical skills.</p></div></div>
@@ -402,6 +409,27 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div class="toast" id="toast"></div>
+
+  <section class="view" id="view-resources">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">YOUR LEARNING LIBRARY</div>
+      <h2>Training Resources</h2>
+      <p>Access course materials, presentations, practical resources, assignments and assessments.</p>
+    </div>
+    <button class="secondary-btn" onclick="window.location.href='resources.html'">
+      Open Resources →
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">Learning Resources</div>
+    <p>Browse the resource library to access available training materials. All registered students can access published resources, whether or not they have enrolled in a course.</p>
+    <button class="primary-btn" onclick="window.location.href='resources.html'">
+      Browse Training Resources
+    </button>
+  </div>
+</section>
 
 <script>
 "use strict";
