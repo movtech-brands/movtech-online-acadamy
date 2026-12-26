@@ -1,0 +1,1481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102B46">
+<title>Training Resources | Movtech Online Academy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --navy:#102B46;
+    --navy2:#173D60;
+    --blue:#2563EB;
+    --light:#F3F6FA;
+    --white:#FFFFFF;
+    --text:#172B40;
+    --muted:#718096;
+    --border:#E4EAF1;
+    --green:#15803D;
+    --shadow:0 8px 25px rgba(16,43,70,.06);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:'Inter',sans-serif;
+    background:var(--light);
+    color:var(--text);
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+.app {
+    min-height:100vh;
+}
+
+.sidebar {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:250px;
+    background:var(--navy);
+    color:white;
+    padding:25px 17px;
+    z-index:20;
+    display:flex;
+    flex-direction:column;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 10px 28px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.brand img {
+    width:43px;
+    height:43px;
+    object-fit:contain;
+    border-radius:9px;
+    background:white;
+    padding:3px;
+}
+
+.brand h2 {
+    font-size:15px;
+    font-weight:800;
+    line-height:1.4;
+}
+
+.brand small {
+    display:block;
+    font-size:10px;
+    color:#B7C8D8;
+    font-weight:500;
+}
+
+.nav-label {
+    color:#8EA7BD;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    padding:25px 12px 10px;
+}
+
+.nav-link {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:12px;
+    margin:3px 0;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#D4E0EA;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background:rgba(255,255,255,.12);
+    color:white;
+}
+
+.nav-icon {
+    width:20px;
+    text-align:center;
+    font-size:17px;
+}
+
+.sidebar-bottom {
+    margin-top:auto;
+    border-top:1px solid rgba(255,255,255,.12);
+    padding-top:15px;
+}
+
+.main {
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar {
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.topbar-left {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.menu-btn {
+    display:none;
+    background:none;
+    border:0;
+    font-size:23px;
+    color:var(--navy);
+}
+
+.page-title {
+    font-size:16px;
+    font-weight:800;
+}
+
+.topbar-right {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.user-label {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.avatar {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#DBEAFE;
+    color:#1D4ED8;
+    display:grid;
+    place-items:center;
+    font-size:13px;
+    font-weight:800;
+}
+
+.content {
+    max-width:1450px;
+    padding:30px 35px 50px;
+    margin:auto;
+}
+
+.welcome {
+    background:linear-gradient(120deg,#102B46,#1D4F79);
+    color:white;
+    border-radius:17px;
+    padding:30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:25px;
+    overflow:hidden;
+}
+
+.welcome h1 {
+    font-size:25px;
+    margin-bottom:9px;
+}
+
+.welcome p {
+    color:#D5E4F0;
+    font-size:13px;
+    line-height:1.7;
+    max-width:600px;
+}
+
+.welcome-icon {
+    font-size:65px;
+    opacity:.85;
+}
+
+.info-strip {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#EAF3FF;
+    color:#1E4E85;
+    border:1px solid #D4E5FC;
+    padding:14px 17px;
+    border-radius:11px;
+    margin-bottom:25px;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.info-strip span {
+    font-size:20px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:17px;
+    margin-bottom:27px;
+}
+
+.stat {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:19px;
+    box-shadow:var(--shadow);
+}
+
+.stat-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:13px;
+}
+
+.stat-label {
+    color:var(--muted);
+    font-size:12px;
+    font-weight:600;
+}
+
+.stat-icon {
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    background:#EFF6FF;
+    color:#2563EB;
+    font-size:18px;
+}
+
+.stat-value {
+    font-size:25px;
+    font-weight:800;
+    color:var(--navy);
+}
+
+.stat-description {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin:30px 0 17px;
+}
+
+.section-heading h2 {
+    font-size:17px;
+    font-weight:800;
+}
+
+.section-heading p {
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+.refresh-btn {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 14px;
+    color:var(--navy);
+    font-size:12px;
+    font-weight:700;
+}
+
+.filters {
+    background:white;
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:13px;
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.filter-group label {
+    display:block;
+    font-size:10px;
+    font-weight:700;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.filter-group input,
+.filter-group select {
+    width:100%;
+    height:42px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:0 11px;
+    color:var(--text);
+    background:white;
+    outline:none;
+    font-size:12px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color:var(--blue);
+}
+
+.results-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.results-heading h3 {
+    font-size:14px;
+    font-weight:800;
+}
+
+.results-count {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.resource-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:17px;
+}
+
+.resource-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    overflow:hidden;
+    transition:.2s;
+    display:flex;
+    flex-direction:column;
+}
+
+.resource-card:hover {
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+}
+
+.card-top {
+    padding:17px 17px 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.file-icon {
+    width:45px;
+    height:45px;
+    border-radius:11px;
+    display:grid;
+    place-items:center;
+    background:#EFF6FF;
+    color:#2563EB;
+    font-size:22px;
+}
+
+.level-badge {
+    background:#EAF3FF;
+    color:#1D4ED8;
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:9px;
+    font-weight:800;
+    text-transform:capitalize;
+}
+
+.card-body {
+    padding:0 17px 17px;
+    flex:1;
+}
+
+.card-body h3 {
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:8px;
+    color:var(--navy);
+}
+
+.description {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    min-height:38px;
+    margin-bottom:14px;
+    overflow-wrap:anywhere;
+}
+
+.meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:15px;
+}
+
+.meta span {
+    font-size:9px;
+    color:#526579;
+    background:#F3F6FA;
+    border-radius:5px;
+    padding:6px 8px;
+}
+
+.card-footer {
+    border-top:1px solid var(--border);
+    padding:12px 17px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.file-name {
+    font-size:10px;
+    color:var(--muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    max-width:55%;
+}
+
+.open-btn {
+    background:var(--blue);
+    border:0;
+    color:white;
+    padding:9px 13px;
+    border-radius:7px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.open-btn:hover {
+    background:#1D4ED8;
+}
+
+.empty-state,
+.loading-state,
+.error-state {
+    grid-column:1/-1;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:55px 20px;
+    text-align:center;
+}
+
+.empty-icon {
+    font-size:35px;
+    margin-bottom:13px;
+}
+
+.empty-state h3,
+.loading-state h3,
+.error-state h3 {
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.empty-state p,
+.loading-state p,
+.error-state p {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.spinner {
+    width:35px;
+    height:35px;
+    border:3px solid #E5EAF0;
+    border-top-color:var(--blue);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    margin:0 auto 15px;
+}
+
+@keyframes spin {
+    to { transform:rotate(360deg); }
+}
+
+.footer {
+    text-align:center;
+    padding:30px 10px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.toast {
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:var(--navy);
+    color:white;
+    padding:13px 18px;
+    border-radius:9px;
+    font-size:12px;
+    box-shadow:var(--shadow);
+    z-index:100;
+    display:none;
+    max-width:calc(100vw - 44px);
+}
+
+.overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:15;
+}
+
+@media(max-width:1100px) {
+    .resource-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .filters {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        transform:translateX(-100%);
+        transition:.25s;
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .overlay.show {
+        display:block;
+    }
+
+    .main {
+        margin-left:0;
+    }
+
+    .topbar {
+        height:65px;
+        padding:0 17px;
+    }
+
+    .menu-btn {
+        display:block;
+    }
+
+    .user-label {
+        display:none;
+    }
+
+    .content {
+        padding:20px 15px 35px;
+    }
+
+    .welcome {
+        padding:23px 19px;
+    }
+
+    .welcome h1 {
+        font-size:20px;
+    }
+
+    .welcome-icon {
+        font-size:43px;
+    }
+
+    .stats {
+        grid-template-columns:1fr;
+        gap:11px;
+    }
+
+    .stat {
+        padding:15px;
+    }
+
+    .filters {
+        grid-template-columns:1fr;
+    }
+
+    .resource-grid {
+        grid-template-columns:1fr;
+    }
+
+    .section-heading {
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="images/logo.png" alt="Movtech Logo"
+                 onerror="this.style.display='none'">
+            <div>
+                <h2>Movtech Online Academy</h2>
+                <small>Innovative Solutions, Exceptional Results.</small>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            My Courses
+        </a>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Course Catalogue
+        </a>
+
+        <div class="nav-label">MY LEARNING</div>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">▥</span>
+            Learning Progress
+        </a>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">✓</span>
+            Assessments
+        </a>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">♜</span>
+            Certificates
+        </a>
+
+        <a href="resources.html" class="nav-link active">
+            <span class="nav-icon">▧</span>
+            Training Resources
+        </a>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">♙</span>
+            My Profile
+        </a>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="logoutBtn">
+                <span class="nav-icon">⇥</span>
+                Sign Out
+            </button>
+        </div>
+
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <div class="page-title">Training Resources</div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="user-label" id="userName">Student</span>
+                <div class="avatar" id="avatar">S</div>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <section class="welcome">
+                <div>
+                    <h1>Your Learning Resource Centre</h1>
+                    <p>
+                        Access learning materials, presentations, practical
+                        resources, assignments and assessments in one place.
+                        Explore resources across all courses and learning levels.
+                    </p>
+                </div>
+                <div class="welcome-icon">📚</div>
+            </section>
+
+            <div class="info-strip">
+                <span>ℹ</span>
+                <div>
+                    <strong>Free access for registered students.</strong>
+                    All published training resources are available without
+                    additional course enrolment or payment.
+                </div>
+            </div>
+
+            <section class="stats">
+
+                <div class="stat">
+                    <div class="stat-top">
+                        <span class="stat-label">Available Resources</span>
+                        <span class="stat-icon">📁</span>
+                    </div>
+                    <div class="stat-value" id="totalResources">0</div>
+                    <div class="stat-description">Published learning resources</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-top">
+                        <span class="stat-label">Available Courses</span>
+                        <span class="stat-icon">🎓</span>
+                    </div>
+                    <div class="stat-value" id="totalCourses">0</div>
+                    <div class="stat-description">Courses with available resources</div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-top">
+                        <span class="stat-label">Resource Categories</span>
+                        <span class="stat-icon">🗂</span>
+                    </div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-description">Learning resource categories</div>
+                </div>
+
+            </section>
+
+            <section>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Learning Materials</h2>
+                        <p>Find resources according to your learning needs.</p>
+                    </div>
+
+                    <button class="refresh-btn" id="refreshBtn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="filters">
+
+                    <div class="filter-group">
+                        <label for="searchInput">SEARCH RESOURCES</label>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by title or description..."
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="courseFilter">COURSE</label>
+                        <select id="courseFilter">
+                            <option value="">All Courses</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="levelFilter">LEARNING LEVEL</label>
+                        <select id="levelFilter">
+                            <option value="">All Levels</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="categoryFilter">CATEGORY</label>
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Course Materials">Course Materials</option>
+                            <option value="Presentations">Presentations</option>
+                            <option value="Practical Resources">Practical Resources</option>
+                            <option value="Assignments">Assignments</option>
+                            <option value="Assessments">Assessments</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="results-heading">
+                    <h3>Available Resources</h3>
+                    <span class="results-count" id="resultsCount">0 resources</span>
+                </div>
+
+                <div class="resource-grid" id="resourceGrid">
+
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <h3>Loading resources...</h3>
+                        <p>Please wait while we retrieve your learning materials.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                © <span id="year"></span> Movtech Online Academy.
+                Innovative Solutions, Exceptional Results.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let currentUser = null;
+let studentProfile = null;
+let resources = [];
+let courses = [];
+
+const RESOURCE_CATEGORIES = [
+    "Course Materials",
+    "Presentations",
+    "Practical Resources",
+    "Assignments",
+    "Assessments"
+];
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(showToast.timer);
+
+    showToast.timer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 3500);
+}
+
+function normalise(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function getInitials(name) {
+    const parts = String(name || "Student")
+        .trim()
+        .split(/\s+/);
+
+    return parts.slice(0, 2)
+        .map(part => part.charAt(0))
+        .join("")
+        .toUpperCase();
+}
+
+function getFileIcon(resource) {
+    const fileName = String(
+        resource.file_name || resource.file_path || ""
+    ).toLowerCase();
+
+    if (fileName.endsWith(".pdf")) return "📕";
+    if (/\.(doc|docx)$/.test(fileName)) return "📘";
+    if (/\.(xls|xlsx|csv)$/.test(fileName)) return "📗";
+    if (/\.(ppt|pptx)$/.test(fileName)) return "📙";
+    if (/\.(jpg|jpeg|png|gif|webp)$/.test(fileName)) return "🖼";
+    if (/\.(mp4|mov|avi)$/.test(fileName)) return "🎬";
+    if (/\.(zip|rar)$/.test(fileName)) return "📦";
+
+    if (resource.external_url) return "🔗";
+
+    return "📄";
+}
+
+function getCourseName(resource) {
+    const course = courses.find(
+        item => item.id === resource.course_id
+    );
+
+    return course?.title || "General Resource";
+}
+
+function getLevelName(level) {
+    const names = {
+        beginner: "Beginner",
+        intermediate: "Intermediate",
+        expert: "Expert"
+    };
+
+    return names[normalise(level)] || level || "Unspecified";
+}
+
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+async function checkAuthentication() {
+    const {
+        data: { session },
+        error
+    } = await db.auth.getSession();
+
+    if (error) {
+        console.error(error);
+    }
+
+    if (!session) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    currentUser = session.user;
+
+    const {
+        data: profile,
+        error: profileError
+    } = await db
+        .from("profiles")
+        .select("id, full_name, email, role")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (profileError) {
+        console.error("Profile error:", profileError);
+    }
+
+    studentProfile = profile;
+
+    // Do not allow an admin account to use the student resource page.
+    // Admins manage resources through the admin dashboard.
+    if (normalise(studentProfile?.role) === "admin") {
+        window.location.replace("admin-dashboard.html");
+        return false;
+    }
+
+    const displayName =
+        studentProfile?.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.email ||
+        "Student";
+
+    document.getElementById("userName").textContent = displayName;
+    document.getElementById("avatar").textContent =
+        getInitials(displayName);
+
+    return true;
+}
+
+
+/* =========================================
+   LOAD COURSES
+========================================= */
+
+async function loadCourses() {
+    const { data, error } = await db
+        .from("courses")
+        .select("id, title, slug")
+        .eq("is_published", true)
+        .order("title");
+
+    if (error) {
+        console.error("Course loading error:", error);
+        throw error;
+    }
+
+    courses = data || [];
+
+    const select = document.getElementById("courseFilter");
+
+    select.innerHTML =
+        '<option value="">All Courses</option>' +
+        courses.map(course => `
+            <option value="${escapeHTML(course.id)}">
+                ${escapeHTML(course.title)}
+            </option>
+        `).join("");
+}
+
+
+/* =========================================
+   LOAD RESOURCES
+========================================= */
+
+async function loadResources() {
+    const grid = document.getElementById("resourceGrid");
+
+    grid.innerHTML = `
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <h3>Loading resources...</h3>
+            <p>Please wait while we retrieve your learning materials.</p>
+        </div>
+    `;
+
+    const { data, error } = await db
+        .from("training_resources")
+        .select(`
+            id,
+            title,
+            description,
+            category,
+            file_name,
+            file_path,
+            external_url,
+            is_published,
+            course_id,
+            level,
+            created_at
+        `)
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Resource loading error:", error);
+
+        grid.innerHTML = `
+            <div class="error-state">
+                <div class="empty-icon">⚠️</div>
+                <h3>Unable to load resources</h3>
+                <p>${escapeHTML(error.message)}</p>
+                <p style="margin-top:10px">
+                    Please refresh the page or contact the academy administrator.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    resources = data || [];
+
+    document.getElementById("totalResources").textContent =
+        resources.length;
+
+    const courseIds = new Set(
+        resources.map(item => item.course_id).filter(Boolean)
+    );
+
+    document.getElementById("totalCourses").textContent =
+        courseIds.size;
+
+    renderResources();
+}
+
+
+/* =========================================
+   RENDER RESOURCE CARDS
+========================================= */
+
+function renderResources() {
+    const grid = document.getElementById("resourceGrid");
+
+    const search = normalise(
+        document.getElementById("searchInput").value
+    );
+
+    const courseId =
+        document.getElementById("courseFilter").value;
+
+    const level =
+        document.getElementById("levelFilter").value;
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    const filtered = resources.filter(resource => {
+
+        const courseName = getCourseName(resource);
+
+        const searchText = [
+            resource.title,
+            resource.description,
+            resource.category,
+            courseName,
+            resource.file_name
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            !search || searchText.includes(search);
+
+        const matchesCourse =
+            !courseId || resource.course_id === courseId;
+
+        const matchesLevel =
+            !level || normalise(resource.level) === level;
+
+        const matchesCategory =
+            !category || resource.category === category;
+
+        return (
+            matchesSearch &&
+            matchesCourse &&
+            matchesLevel &&
+            matchesCategory
+        );
+    });
+
+    document.getElementById("resultsCount").textContent =
+        `${filtered.length} resource${filtered.length === 1 ? "" : "s"}`;
+
+    if (!filtered.length) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📂</div>
+                <h3>No resources found</h3>
+                <p>
+                    There are no resources matching your search.
+                    Try changing your filters or search terms.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = filtered.map(resource => {
+
+        const courseName = getCourseName(resource);
+
+        const description =
+            resource.description || "No description provided.";
+
+        const fileName =
+            resource.file_name ||
+            (resource.external_url ? "External resource" : "Learning material");
+
+        return `
+            <article class="resource-card">
+
+                <div class="card-top">
+
+                    <div class="file-icon">
+                        ${getFileIcon(resource)}
+                    </div>
+
+                    <span class="level-badge">
+                        ${escapeHTML(getLevelName(resource.level))}
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h3>${escapeHTML(resource.title)}</h3>
+
+                    <p class="description">
+                        ${escapeHTML(description)}
+                    </p>
+
+                    <div class="meta">
+
+                        <span>🎓 ${escapeHTML(courseName)}</span>
+
+                        <span>📁 ${escapeHTML(resource.category)}</span>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+
+                    <span class="file-name" title="${escapeHTML(fileName)}">
+                        ${escapeHTML(fileName)}
+                    </span>
+
+                    <button
+                        class="open-btn"
+                        onclick="openResource('${resource.id}')"
+                    >
+                        Open Resource ↗
+                    </button>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+}
+
+
+/* =========================================
+   OPEN / DOWNLOAD RESOURCE
+========================================= */
+
+async function openResource(resourceId) {
+
+    const resource = resources.find(
+        item => item.id === resourceId
+    );
+
+    if (!resource) {
+        showToast("Resource could not be found.");
+        return;
+    }
+
+    // External resources.
+    if (resource.external_url) {
+
+        try {
+            const url = new URL(resource.external_url);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                showToast("This resource link is not valid.");
+                return;
+            }
+
+            window.open(url.href, "_blank", "noopener,noreferrer");
+
+        } catch {
+            showToast("The external resource link is invalid.");
+        }
+
+        return;
+    }
+
+    // Private Supabase Storage resources.
+    if (!resource.file_path) {
+        showToast("This resource has no attached file.");
+        return;
+    }
+
+    showToast("Preparing your secure resource link...");
+
+    const { data, error } = await db.storage
+        .from("training-resources")
+        .createSignedUrl(resource.file_path, 300);
+
+    if (error || !data?.signedUrl) {
+        console.error("File access error:", error);
+
+        showToast(
+            error?.message ||
+            "Unable to access this resource. Please try again."
+        );
+
+        return;
+    }
+
+    // The signed URL expires after five minutes.
+    const link = document.createElement("a");
+
+    link.href = data.signedUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+async function logout() {
+
+    const button = document.getElementById("logoutBtn");
+
+    button.disabled = true;
+    button.textContent = "Signing out...";
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+        console.error(error);
+        showToast("Unable to sign out. Please try again.");
+        button.disabled = false;
+        button.innerHTML = '<span class="nav-icon">⇥</span> Sign Out';
+        return;
+    }
+
+    window.location.replace("login.html");
+}
+
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+});
+
+overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+
+/* =========================================
+   FILTER EVENTS
+========================================= */
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderResources);
+
+document.getElementById("courseFilter")
+    .addEventListener("change", renderResources);
+
+document.getElementById("levelFilter")
+    .addEventListener("change", renderResources);
+
+document.getElementById("categoryFilter")
+    .addEventListener("change", renderResources);
+
+document.getElementById("refreshBtn")
+    .addEventListener("click", async () => {
+
+        try {
+            await loadCourses();
+            await loadResources();
+            showToast("Resources refreshed successfully.");
+        } catch (error) {
+            console.error(error);
+            showToast("Unable to refresh resources.");
+        }
+    });
+
+document.getElementById("logoutBtn")
+    .addEventListener("click", logout);
+
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+async function startApplication() {
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    const authenticated = await checkAuthentication();
+
+    if (!authenticated) return;
+
+    try {
+        await loadCourses();
+        await loadResources();
+
+    } catch (error) {
+        console.error("Application startup error:", error);
+
+        document.getElementById("resourceGrid").innerHTML = `
+            <div class="error-state">
+                <div class="empty-icon">⚠️</div>
+                <h3>Something went wrong</h3>
+                <p>
+                    We could not load the resource library.
+                    Please refresh the page.
+                </p>
+            </div>
+        `;
+    }
+
+    // Keep the page protected if the student signs out in another tab.
+    db.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_OUT" || !session) {
+            window.location.replace("login.html");
+        }
+    });
+}
+
+startApplication();
+
+</script>
+
+</body>
+</html>
