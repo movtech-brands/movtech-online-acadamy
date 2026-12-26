@@ -13,6 +13,7 @@
 
 <style>
 :root{
+    color-scheme:light;
     --navy:#102B46;
     --navy2:#173D5E;
     --blue:#1677C8;
@@ -31,6 +32,46 @@
     --red-bg:#FFF0F1;
     --purple:#7860C8;
     --shadow:0 5px 22px rgba(16,43,70,.045);
+    --panel:#fff;
+    --input-bg:#FBFDFF;
+    --table-head:#F9FBFD;
+    --table-hover:#FBFDFF;
+    --table-line:#F0F3F7;
+    --bar-track:#EDF1F5;
+    --notice-bg:#EAF4FF;
+    --notice-border:#CFE5FA;
+    --notice-text:#285B83;
+}
+
+body.dark-mode{
+    color-scheme:dark;
+    --navy:#E4EFF9;
+    --navy2:#BBD0E2;
+    --blue:#55A9F0;
+    --blue2:#79BCF5;
+    --pale:#1B3650;
+    --bg:#0D1927;
+    --white:#142538;
+    --text:#DCE8F3;
+    --muted:#91A5B8;
+    --border:#263C50;
+    --green:#43C99A;
+    --green-bg:#153D34;
+    --orange:#F1B85C;
+    --orange-bg:#44341D;
+    --red:#F17B83;
+    --red-bg:#46272E;
+    --purple:#B29BEF;
+    --shadow:0 5px 22px rgba(0,0,0,.16);
+    --panel:#142538;
+    --input-bg:#102033;
+    --table-head:#192D40;
+    --table-hover:#192D40;
+    --table-line:#263C50;
+    --bar-track:#263C50;
+    --notice-bg:#192F45;
+    --notice-border:#294D6B;
+    --notice-text:#BBD8F0;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -40,6 +81,7 @@ body{
     background:var(--bg);
     color:var(--text);
     min-height:100vh;
+    transition:background .25s,color .25s;
 }
 
 button,input,select{font-family:inherit}
@@ -52,7 +94,7 @@ button{cursor:pointer}
     position:fixed;
     top:0;left:0;bottom:0;
     width:250px;
-    background:var(--navy);
+    background:#102B46;
     color:white;
     display:flex;
     flex-direction:column;
@@ -107,7 +149,7 @@ button{cursor:pointer}
 }
 
 .nav-item:hover{background:rgba(255,255,255,.08);color:white}
-.nav-item.active{background:var(--blue);color:white}
+.nav-item.active{background:#1677C8;color:white}
 .nav-icon{width:19px;text-align:center;font-size:17px}
 
 .sidebar-bottom{
@@ -150,7 +192,7 @@ button{cursor:pointer}
 
 .topbar{
     height:76px;
-    background:white;
+    background:var(--panel);
     border-bottom:1px solid var(--border);
     display:flex;
     align-items:center;
@@ -170,8 +212,22 @@ button{cursor:pointer}
 .date-label{color:var(--muted);font-size:11px}
 .top-admin{display:flex;align-items:center;gap:9px}
 .top-admin .avatar{width:34px;height:34px}
-.top-admin strong{display:block;font-size:11px}
+.top-admin strong{display:block;font-size:11px;color:var(--navy)}
 .top-admin span{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+
+.theme-toggle{
+    width:36px;height:36px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--input-bg);
+    color:var(--navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    transition:.2s;
+}
+.theme-toggle:hover{border-color:var(--blue);color:var(--blue)}
 
 /* CONTENT */
 .content{padding:30px 32px;max-width:1550px;margin:auto}
@@ -196,7 +252,7 @@ button{cursor:pointer}
 
 .refresh-btn{
     border:1px solid var(--border);
-    background:white;
+    background:var(--panel);
     padding:10px 14px;
     border-radius:8px;
     color:var(--navy);
@@ -217,7 +273,7 @@ button{cursor:pointer}
     display:block;
     width:100%;
     text-align:left;
-    background:white;
+    background:var(--panel);
     border:1px solid var(--border);
     border-radius:12px;
     padding:19px;
@@ -266,7 +322,7 @@ button{cursor:pointer}
 /* PANELS */
 .panel-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:19px;margin-bottom:23px}
 .panel,.table-panel{
-    background:white;
+    background:var(--panel);
     border:1px solid var(--border);
     border-radius:12px;
     box-shadow:var(--shadow);
@@ -295,7 +351,7 @@ button{cursor:pointer}
 .level-bars{display:grid;gap:8px}
 .level-bar-row{display:grid;grid-template-columns:85px 1fr 35px;align-items:center;gap:9px}
 .level-bar-row label{font-size:9px;color:var(--muted)}
-.bar-track{height:7px;background:#EDF1F5;border-radius:20px;overflow:hidden}
+.bar-track{height:7px;background:var(--bar-track);border-radius:20px;overflow:hidden}
 .bar-fill{height:100%;border-radius:20px}
 .bar-beginner{background:#1677C8}
 .bar-intermediate{background:#20A68A}
@@ -335,7 +391,7 @@ button{cursor:pointer}
     border:1px solid var(--border);
     border-radius:7px;
     padding:0 11px;
-    background:#FBFDFF;
+    background:var(--input-bg);
     color:var(--text);
     font-size:10px;
     outline:none;
@@ -347,28 +403,28 @@ button{cursor:pointer}
     padding:0 13px;
     border:0;
     border-radius:7px;
-    background:var(--navy);
+    background:#102B46;
     color:white;
     font-size:10px;
     font-weight:700;
 }
-.export-btn:hover{background:var(--blue)}
+.export-btn:hover{background:#1677C8}
 .table-scroll{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
 th{
-    background:#F9FBFD;
+    background:var(--table-head);
     padding:13px 17px;
     text-align:left;
     font-size:9px;
     text-transform:uppercase;
     letter-spacing:.6px;
-    color:#8796A7;
+    color:var(--muted);
     font-weight:800;
     border-bottom:1px solid var(--border);
 }
-td{padding:13px 17px;border-bottom:1px solid #F0F3F7;font-size:10px;color:#43576B}
+td{padding:13px 17px;border-bottom:1px solid var(--table-line);font-size:10px;color:var(--text)}
 tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#FBFDFF}
+tbody tr:hover{background:var(--table-hover)}
 .student-cell{display:flex;align-items:center;gap:10px}
 .student-avatar{
     width:32px;height:32px;
@@ -398,7 +454,7 @@ tbody tr:hover{background:#FBFDFF}
 .status.verified,.status.active,.status.completed,.status.issued,.status.passed{color:var(--green);background:var(--green-bg)}
 .status.pending{color:var(--orange);background:var(--orange-bg)}
 .status.failed,.status.suspended,.status.refunded,.status.revoked{color:var(--red);background:var(--red-bg)}
-.status.other{color:#66758A;background:#EFF2F6}
+.status.other{color:#8291A2;background:var(--bar-track)}
 .empty-state{padding:35px 15px;text-align:center;color:var(--muted);font-size:11px}
 .table-footer{
     display:flex;
@@ -412,7 +468,7 @@ tbody tr:hover{background:#FBFDFF}
 
 /* COURSE CARDS */
 .course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.course-card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
+.course-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
 .course-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:19px}
 .course-card h3{font-size:13px;color:var(--navy);margin-bottom:6px}
 .course-card p{font-size:9px;color:var(--muted)}
@@ -427,10 +483,10 @@ tbody tr:hover{background:#FBFDFF}
 /* CERTIFICATE SUMMARY */
 .info-note{
     padding:13px 15px;
-    background:#EAF4FF;
-    border:1px solid #CFE5FA;
+    background:var(--notice-bg);
+    border:1px solid var(--notice-border);
     border-radius:8px;
-    color:#285B83;
+    color:var(--notice-text);
     font-size:10px;
     line-height:1.8;
     margin-bottom:18px;
@@ -440,7 +496,7 @@ tbody tr:hover{background:#FBFDFF}
 .loading-screen{
     position:fixed;
     inset:0;
-    background:#F4F7FB;
+    background:var(--bg);
     z-index:1000;
     display:flex;
     align-items:center;
@@ -451,7 +507,7 @@ tbody tr:hover{background:#FBFDFF}
 .loader{
     width:37px;height:37px;
     border:3px solid #DCEAF6;
-    border-top-color:var(--blue);
+    border-top-color:#1677C8;
     border-radius:50%;
     animation:spin .8s linear infinite;
 }
@@ -462,13 +518,13 @@ tbody tr:hover{background:#FBFDFF}
     position:fixed;
     inset:0;
     z-index:1100;
-    background:#F4F7FB;
+    background:var(--bg);
     align-items:center;
     justify-content:center;
     padding:20px;
 }
 .error-box{
-    background:white;
+    background:var(--panel);
     border:1px solid var(--border);
     border-radius:14px;
     padding:35px;
@@ -479,15 +535,15 @@ tbody tr:hover{background:#FBFDFF}
 }
 .error-box h2{color:var(--navy);font-size:19px;margin-bottom:10px}
 .error-box p{color:var(--muted);font-size:11px;line-height:1.8;margin-bottom:20px}
-.error-box button{border:0;background:var(--navy);color:white;padding:12px 20px;border-radius:8px;font-size:11px;font-weight:700}
+.error-box button{border:0;background:#102B46;color:white;padding:12px 20px;border-radius:8px;font-size:11px;font-weight:700}
 .data-warning{
     display:none;
     margin-bottom:18px;
     padding:12px 15px;
-    background:#FFF5E5;
-    border:1px solid #F2D9A9;
+    background:var(--orange-bg);
+    border:1px solid var(--orange);
     border-radius:8px;
-    color:#805719;
+    color:var(--text);
     font-size:10px;
     line-height:1.7;
 }
@@ -524,6 +580,7 @@ tbody tr:hover{background:#FBFDFF}
     .table-tools .search-input{flex:1;min-width:120px}
     .table-toolbar{align-items:flex-start}
     .welcome .refresh-btn{font-size:9px;padding:9px}
+    .theme-toggle{width:33px;height:33px}
 }
 @media(max-width:360px){.stats-grid{grid-template-columns:1fr}}
 </style>
@@ -613,6 +670,11 @@ tbody tr:hover{background:#FBFDFF}
 
     <div class="top-right">
         <div class="date-label" id="currentDate"></div>
+
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Switch theme" aria-label="Switch theme">
+            ☾
+        </button>
+
         <div class="top-admin">
             <div class="avatar" id="topAvatar">A</div>
             <div>
@@ -726,7 +788,7 @@ tbody tr:hover{background:#FBFDFF}
             <div class="panel-header">
                 <div>
                     <h3>Student Distribution by Course</h3>
-                    <p>Enrolment and paid-level access</p>
+                    <p>Actual learning activity by level</p>
                 </div>
                 <button class="link-btn" onclick="showSection('courses')">View courses →</button>
             </div>
@@ -738,8 +800,8 @@ tbody tr:hover{background:#FBFDFF}
 
                 <div class="course-legend">
                     <div class="legend-item"><span class="legend-dot" style="background:#1677C8"></span>Beginner</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#20A68A"></span>Intermediate access</div>
-                    <div class="legend-item"><span class="legend-dot" style="background:#8666CC"></span>Expert access</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#20A68A"></span>Intermediate</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#8666CC"></span>Expert</div>
                 </div>
             </div>
         </div>
@@ -1064,10 +1126,11 @@ tbody tr:hover{background:#FBFDFF}
         <div class="panel-body">
             <p style="font-size:10px;color:var(--muted);line-height:1.9">
                 <strong style="color:var(--navy)">Understanding these figures:</strong>
-                Beginner enrolments and paid-level access are read from course enrolment records.
-                One verified payment unlocks both Intermediate and Expert levels. Learning activity
-                is read separately from course progress records. Completed lessons are counted from
-                each student's completed lesson list.
+                Level counts are calculated from actual student learning records in
+                <strong>course_progress</strong>. Each student is counted once per course
+                and level. Course enrolments are displayed separately. One verified payment
+                unlocks both Intermediate and Expert levels. A payment alone does not mean
+                a student has started learning at both levels.
             </p>
         </div>
     </div>
@@ -1235,7 +1298,7 @@ tbody tr:hover{background:#FBFDFF}
 
 </section>
 
-<div style="text-align:center;padding:15px;color:#9AA8B7;font-size:9px">
+<div style="text-align:center;padding:15px;color:var(--muted);font-size:9px">
     © 2026 Movtech Online Academy. All rights reserved.
 </div>
 
@@ -1274,6 +1337,51 @@ let certificateTableAvailable = true;
 let certificateTableError = "";
 
 let loadingData = false;
+
+/* ==========================================
+   LIGHT AND DARK MODE
+========================================== */
+
+function applyTheme(theme){
+    const dark=theme==="dark";
+
+    document.body.classList.toggle("dark-mode",dark);
+
+    const button=document.getElementById("themeToggle");
+
+    if(button){
+        button.textContent=dark?"☀":"☾";
+        button.title=dark?"Switch to light mode":"Switch to dark mode";
+        button.setAttribute("aria-label",button.title);
+    }
+
+    const meta=document.querySelector('meta[name="theme-color"]');
+
+    if(meta){
+        meta.content=dark?"#0D1927":"#102B46";
+    }
+}
+
+function toggleTheme(){
+    const isDark=document.body.classList.contains("dark-mode");
+    const nextTheme=isDark?"light":"dark";
+
+    try{
+        localStorage.setItem("movtech-admin-theme",nextTheme);
+    }catch(error){}
+
+    applyTheme(nextTheme);
+}
+
+function initialiseTheme(){
+    let savedTheme="light";
+
+    try{
+        savedTheme=localStorage.getItem("movtech-admin-theme") || "light";
+    }catch(error){}
+
+    applyTheme(savedTheme);
+}
 
 /* ==========================================
    FORMATTERS
@@ -1490,10 +1598,12 @@ async function fetchOptionalTable(table,columns,filters={}){
         return await fetchAllPages(table,columns,filters);
     }catch(error){
         console.warn(`Optional table ${table} could not be loaded:`,error.message);
-        if(table === "course_certificates"){
-            certificateTableAvailable = false;
-            certificateTableError = error.message || "Certificate table is unavailable.";
+
+        if(table==="course_certificates"){
+            certificateTableAvailable=false;
+            certificateTableError=error.message || "Certificate table is unavailable.";
         }
+
         return [];
     }
 }
@@ -1555,10 +1665,10 @@ async function loadDashboard(){
                 "id,student_id,course_id,payment_id,access_granted_at"
             ),
 
-fetchOptionalTable(
-    "course_certificates",
-    "*"
-)
+            fetchOptionalTable(
+                "course_certificates",
+                "*"
+            )
 
         ]);
 
@@ -1572,11 +1682,6 @@ fetchOptionalTable(
             accessRows,
             certificateRows
         ]=results;
-
-        /*
-         * Merge the students table and student profiles.
-         * Student table data takes priority where available.
-         */
 
         const profileStudents=profileRows.filter(person=>
             String(person.role || "").toLowerCase()==="student"
@@ -1620,8 +1725,8 @@ fetchOptionalTable(
             assessmentsPassed:totalPassedAssessments(progressRecords),
             payments:payments.length,
             certificates:certificates.length,
-            sampleProgress:progressRecords.slice(0,5),
-            sampleCertificate:certificates.slice(0,2)
+            sampleCourses:courses.slice(0,10),
+            sampleProgress:progressRecords.slice(0,10)
         });
 
         renderAll();
@@ -1649,23 +1754,73 @@ function studentById(id){
     );
 }
 
+/*
+ * Normalise course identifiers.
+ * This handles differences such as:
+ * "Microsoft Word", "microsoft-word", "word".
+ */
+
+function normalizeCourseValue(value){
+    return String(value ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g,"");
+}
+
+function courseValues(course){
+    if(!course) return [];
+
+    return [
+        course.id,
+        course.slug,
+        course.title
+    ]
+    .filter(Boolean)
+    .map(normalizeCourseValue);
+}
+
 function courseById(id){
     if(!id) return null;
 
+    const key=normalizeCourseValue(id);
+
     return courses.find(course=>
-        String(course.id)===String(id) ||
-        String(course.slug || "").toLowerCase()===String(id).toLowerCase()
-    );
+        courseValues(course).some(value=>
+            value===key ||
+            (value.length>=4 && key.length>=4 && (
+                value.includes(key) || key.includes(value)
+            ))
+        )
+    ) || null;
 }
+
+/*
+ * Match progress and enrolment records to courses.
+ * The database may store the course UUID, slug, or course name.
+ */
 
 function courseMatches(record,course){
     if(!record || !course) return false;
 
-    const recordId=String(record.course_id || "").trim().toLowerCase();
-    const courseId=String(course.id || "").trim().toLowerCase();
-    const courseSlug=String(course.slug || "").trim().toLowerCase();
+    const recordId=normalizeCourseValue(record.course_id);
+    const recordName=normalizeCourseValue(record.course_name);
 
-    return recordId===courseId || (courseSlug && recordId===courseSlug);
+    const values=courseValues(course);
+
+    return values.some(value=>
+        value===recordId ||
+        value===recordName ||
+        (
+            value.length>=4 &&
+            recordId.length>=4 &&
+            (value.includes(recordId) || recordId.includes(value)
+        ) ||
+        (
+            value.length>=4 &&
+            recordName.length>=4 &&
+            (value.includes(recordName) || recordName.includes(value))
+        )
+    );
 }
 
 function studentEnrolments(studentId){
@@ -1682,8 +1837,6 @@ function studentProgress(studentId){
 
 /*
  * completed_lessons is a PostgreSQL integer[] column.
- * Supabase normally returns a JavaScript array.
- * This helper also handles JSON and PostgreSQL array strings.
  */
 
 function getCompletedLessons(record){
@@ -1751,6 +1904,19 @@ function getCourseProgress(course){
     return progressRecords.filter(record=>courseMatches(record,course));
 }
 
+function normalizeLevel(level){
+    const value=String(level || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z]/g,"");
+
+    if(value.includes("beginner")) return "beginner";
+    if(value.includes("intermediate")) return "intermediate";
+    if(value.includes("expert") || value.includes("advanced")) return "expert";
+
+    return value;
+}
+
 function isPaidAccess(record){
 
     const level=String(record.access_level || "").toLowerCase();
@@ -1760,28 +1926,41 @@ function isPaidAccess(record){
            ["paid","verified","completed","success","successful"].includes(payment);
 }
 
+/*
+ * IMPORTANT:
+ * Level counts now come from course_progress.level.
+ *
+ * This means:
+ * - Beginner counts students who have Beginner progress.
+ * - Intermediate counts students who have Intermediate progress.
+ * - Expert counts students who have Expert progress.
+ *
+ * A student is counted once per course per level.
+ * Enrolment counts remain separate.
+ */
+
 function getCourseStatistics(course){
 
     const courseRecords=getCourseEnrolments(course);
     const progress=getCourseProgress(course);
 
-    const beginnerRecords=courseRecords.filter(record=>{
+    function countStudentsAtLevel(level){
 
-        const level=String(record.access_level || "beginner").toLowerCase();
+        const matchingRecords=progress.filter(record=>
+            normalizeLevel(record.level)===level
+        );
 
-        return !isPaidAccess(record) &&
-               !["intermediate","expert"].includes(level);
-    });
+        return uniqueStudents(matchingRecords);
+    }
 
-    const paidRecords=courseRecords.filter(isPaidAccess);
-
-    const beginner=uniqueStudents(beginnerRecords);
-    const paid=uniqueStudents(paidRecords);
+    const beginner=countStudentsAtLevel("beginner");
+    const intermediate=countStudentsAtLevel("intermediate");
+    const expert=countStudentsAtLevel("expert");
 
     return{
         beginner,
-        intermediate:paid,
-        expert:paid,
+        intermediate,
+        expert,
         total:uniqueStudents(courseRecords),
         enrolments:courseRecords.length,
         progressRecords:progress.length,
@@ -1798,60 +1977,62 @@ function getVerifiedPayments(){
 }
 
 /*
- * Outstanding course fees are calculated from paid-level access,
- * not from pending transaction attempts.
- * One student + one course = one MWK 15,000 fee. Intermediate
- * and Expert access are covered by the same single payment.
+ * Outstanding fees are calculated per student and course.
+ * Intermediate and Expert are covered by one MWK 15,000 payment.
  */
+
 function getOutstandingPaidCourseSummary(){
 
-    const COURSE_FEE = 15000;
-    const clearedStatuses = ["paid", "verified", "completed", "success", "successful"];
-    const paidCourseMap = new Map();
+    const COURSE_FEE=15000;
+    const clearedStatuses=["paid","verified","completed","success","successful"];
+    const paidCourseMap=new Map();
 
-    enrolments.filter(isPaidAccess).forEach(record => {
+    enrolments.filter(isPaidAccess).forEach(record=>{
 
         if(!record.student_id || !record.course_id) return;
 
-        const course = courseById(record.course_id);
-        const courseKey = course
+        const course=courseById(record.course_id);
+        const courseKey=course
             ? String(course.id)
-            : String(record.course_id).trim().toLowerCase();
+            : normalizeCourseValue(record.course_id);
 
-        const key = `${record.student_id}:${courseKey}`;
+        const key=`${record.student_id}:${courseKey}`;
 
         if(!paidCourseMap.has(key)){
-            paidCourseMap.set(key, {
-                studentId: String(record.student_id),
+            paidCourseMap.set(key,{
+                studentId:String(record.student_id),
                 courseKey,
-                courseResolved: Boolean(course),
-                paymentStatus: String(record.payment_status || "").trim().toLowerCase()
+                paymentStatus:String(record.payment_status || "").trim().toLowerCase(),
+                course:course
             });
         }else{
-            const existing = paidCourseMap.get(key);
-            if(clearedStatuses.includes(String(record.payment_status || "").trim().toLowerCase())){
-                existing.paymentStatus = String(record.payment_status).trim().toLowerCase();
+            const existing=paidCourseMap.get(key);
+            const currentStatus=String(record.payment_status || "").trim().toLowerCase();
+
+            if(clearedStatuses.includes(currentStatus)){
+                existing.paymentStatus=currentStatus;
             }
         }
     });
 
-    let outstandingCourses = 0;
+    let outstandingCourses=0;
 
-    paidCourseMap.forEach(item => {
+    paidCourseMap.forEach(item=>{
 
-        const enrolmentPaid = clearedStatuses.includes(item.paymentStatus);
+        const enrolmentPaid=clearedStatuses.includes(item.paymentStatus);
 
-        const paymentVerified = payments.some(payment => {
+        const paymentVerified=payments.some(payment=>{
 
-            if(String(payment.student_id) !== item.studentId) return false;
-            if(String(payment.status || "").trim().toLowerCase() !== "verified") return false;
-            if(String(payment.currency || "MWK").trim().toUpperCase() !== "MWK") return false;
-            if(Number(payment.amount || 0) < COURSE_FEE) return false;
+            if(String(payment.student_id)!==item.studentId) return false;
+            if(String(payment.status || "").trim().toLowerCase()!=="verified") return false;
+            if(String(payment.currency || "MWK").trim().toUpperCase()!=="MWK") return false;
+            if(Number(payment.amount || 0)<COURSE_FEE) return false;
 
-            const paymentCourse = courseById(payment.course_id);
-            if(!paymentCourse) return false;
+            const paymentCourse=courseById(payment.course_id);
 
-            return String(paymentCourse.id) === item.courseKey;
+            if(!paymentCourse || !item.course) return false;
+
+            return String(paymentCourse.id)===String(item.course.id);
         });
 
         if(!enrolmentPaid && !paymentVerified){
@@ -1859,9 +2040,9 @@ function getOutstandingPaidCourseSummary(){
         }
     });
 
-    return {
+    return{
         outstandingCourses,
-        outstandingAmount: outstandingCourses * COURSE_FEE
+        outstandingAmount:outstandingCourses*COURSE_FEE
     };
 }
 
@@ -1878,14 +2059,6 @@ function allCompletedLessons(){
 /* ==========================================
    CERTIFICATE HELPERS
 ========================================== */
-
-/*
- * The existing course_certificates table is read with select("*").
- * This lets the page work with its actual returned columns.
- *
- * These helpers check common column names without requiring
- * a particular certificate table design.
- */
 
 function getCertificateStudentId(record){
     return record.student_id ??
@@ -1904,7 +2077,7 @@ function getCertificateStatus(record){
     return String(
         record.status ??
         record.certificate_status ??
-        (record.issued_at ? "issued" : "pending")
+        (record.issued_at?"issued":"pending")
     ).toLowerCase();
 }
 
@@ -1935,21 +2108,15 @@ function getCertificateUrl(record){
 }
 
 function isCertificateIssued(record){
-    const status=getCertificateStatus(record);
-
-    return ["issued","active","completed","verified"].includes(status);
+    return ["issued","active","completed","verified"].includes(getCertificateStatus(record));
 }
 
 function isCertificatePending(record){
-    return ["pending","processing","awaiting","requested"].includes(
-        getCertificateStatus(record)
-    );
+    return ["pending","processing","awaiting","requested"].includes(getCertificateStatus(record));
 }
 
 function isCertificateRevoked(record){
-    return ["revoked","cancelled","canceled"].includes(
-        getCertificateStatus(record)
-    );
+    return ["revoked","cancelled","canceled"].includes(getCertificateStatus(record));
 }
 
 /* ==========================================
@@ -1974,106 +2141,65 @@ function renderOverview(){
 
     const learningStudents=uniqueStudents(progressRecords);
 
-    document.getElementById("totalStudents").textContent=
-        students.length.toLocaleString();
-
-    document.getElementById("totalEnrolments").textContent=
-        enrolments.length.toLocaleString();
+    document.getElementById("totalStudents").textContent=students.length.toLocaleString();
+    document.getElementById("totalEnrolments").textContent=enrolments.length.toLocaleString();
 
     document.getElementById("totalCourses").textContent=
         courses.filter(course=>course.is_published===true).length.toLocaleString();
 
-    document.getElementById("totalRevenue").textContent=
-        formatMoney(getRevenue());
+    document.getElementById("totalRevenue").textContent=formatMoney(getRevenue());
+    document.getElementById("chartRevenue").textContent=formatMoney(getRevenue());
 
-    document.getElementById("chartRevenue").textContent=
-        formatMoney(getRevenue());
-
-    document.getElementById("studentsLearning").textContent=
-        learningStudents.toLocaleString();
-
-    document.getElementById("completedLessons").textContent=
-        allCompletedLessons().toLocaleString();
-
-    document.getElementById("assessmentsPassed").textContent=
-        totalPassedAssessments(progressRecords).toLocaleString();
-
-    document.getElementById("enrolledStudents").textContent=
-        uniqueStudents(enrolments).toLocaleString();
+    document.getElementById("studentsLearning").textContent=learningStudents.toLocaleString();
+    document.getElementById("completedLessons").textContent=allCompletedLessons().toLocaleString();
+    document.getElementById("assessmentsPassed").textContent=totalPassedAssessments(progressRecords).toLocaleString();
+    document.getElementById("enrolledStudents").textContent=uniqueStudents(enrolments).toLocaleString();
 
     const issued=certificates.filter(isCertificateIssued).length;
     const pending=certificates.filter(isCertificatePending).length;
 
-    document.getElementById("issuedCertificates").textContent=
-        issued.toLocaleString();
+    document.getElementById("issuedCertificates").textContent=issued.toLocaleString();
+    document.getElementById("pendingCertificates").textContent=pending.toLocaleString();
 
-    document.getElementById("pendingCertificates").textContent=
-        pending.toLocaleString();
+    document.getElementById("studentPageTotal").textContent=students.length.toLocaleString();
+    document.getElementById("studentPageEnrolments").textContent=enrolments.length.toLocaleString();
+    document.getElementById("studentPageProgress").textContent=learningStudents.toLocaleString();
+    document.getElementById("studentPageLessons").textContent=allCompletedLessons().toLocaleString();
 
-    document.getElementById("studentPageTotal").textContent=
-        students.length.toLocaleString();
+    document.getElementById("coursePageTotal").textContent=courses.length.toLocaleString();
+    document.getElementById("coursePageEnrolments").textContent=enrolments.length.toLocaleString();
+    document.getElementById("coursePageProgress").textContent=progressRecords.length.toLocaleString();
+    document.getElementById("coursePageLessons").textContent=allCompletedLessons().toLocaleString();
 
-    document.getElementById("studentPageEnrolments").textContent=
-        enrolments.length.toLocaleString();
-
-    document.getElementById("studentPageProgress").textContent=
-        learningStudents.toLocaleString();
-
-    document.getElementById("studentPageLessons").textContent=
-        allCompletedLessons().toLocaleString();
-
-    document.getElementById("coursePageTotal").textContent=
-        courses.length.toLocaleString();
-
-    document.getElementById("coursePageEnrolments").textContent=
-        enrolments.length.toLocaleString();
-
-    document.getElementById("coursePageProgress").textContent=
-        progressRecords.length.toLocaleString();
-
-    document.getElementById("coursePageLessons").textContent=
-        allCompletedLessons().toLocaleString();
-
-    document.getElementById("enrolmentTotal").textContent=
-        enrolments.length.toLocaleString();
+    document.getElementById("enrolmentTotal").textContent=enrolments.length.toLocaleString();
 
     document.getElementById("beginnerEnrolments").textContent=
         enrolments.filter(record=>
             !isPaidAccess(record) &&
-            !["intermediate","expert"].includes(
-                String(record.access_level || "beginner").toLowerCase()
-            )
+            !["intermediate","expert"].includes(normalizeLevel(record.access_level || "beginner"))
         ).length.toLocaleString();
 
     document.getElementById("paidEnrolments").textContent=
         enrolments.filter(isPaidAccess).length.toLocaleString();
 
-    document.getElementById("enrolmentStudents").textContent=
-        uniqueStudents(enrolments).toLocaleString();
+    document.getElementById("enrolmentStudents").textContent=uniqueStudents(enrolments).toLocaleString();
 
-    document.getElementById("learningRecords").textContent=
-        progressRecords.length.toLocaleString();
-
-    document.getElementById("learningLessons").textContent=
-        allCompletedLessons().toLocaleString();
-
-    document.getElementById("learningPassed").textContent=
-        totalPassedAssessments(progressRecords).toLocaleString();
-
-    document.getElementById("learningStudents").textContent=
-        learningStudents.toLocaleString();
+    document.getElementById("learningRecords").textContent=progressRecords.length.toLocaleString();
+    document.getElementById("learningLessons").textContent=allCompletedLessons().toLocaleString();
+    document.getElementById("learningPassed").textContent=totalPassedAssessments(progressRecords).toLocaleString();
+    document.getElementById("learningStudents").textContent=learningStudents.toLocaleString();
 
     document.getElementById("certificateTotal").textContent=
-        certificateTableAvailable ? certificates.length.toLocaleString() : "—";
+        certificateTableAvailable?certificates.length.toLocaleString():"—";
 
     document.getElementById("certificateIssued").textContent=
-        certificateTableAvailable ? issued.toLocaleString() : "—";
+        certificateTableAvailable?issued.toLocaleString():"—";
 
     document.getElementById("certificatePending").textContent=
-        certificateTableAvailable ? pending.toLocaleString() : "—";
+        certificateTableAvailable?pending.toLocaleString():"—";
 
     document.getElementById("certificateRevoked").textContent=
-        certificateTableAvailable ? certificates.filter(isCertificateRevoked).length.toLocaleString() : "—";
+        certificateTableAvailable?certificates.filter(isCertificateRevoked).length.toLocaleString():"—";
 
     renderCourseSummary();
     renderRevenueChart();
@@ -2237,8 +2363,7 @@ function renderStudents(){
     const container=document.getElementById("studentsTable");
     if(!container) return;
 
-    const search=(document.getElementById("studentSearch")?.value || "")
-        .toLowerCase().trim();
+    const search=(document.getElementById("studentSearch")?.value || "").toLowerCase().trim();
 
     const filtered=[...students]
         .filter(student=>{
@@ -2247,9 +2372,7 @@ function renderStudents(){
             const email=(student.email || "").toLowerCase();
             const phone=(student.phone || "").toLowerCase();
 
-            return name.includes(search) ||
-                   email.includes(search) ||
-                   phone.includes(search);
+            return name.includes(search) || email.includes(search) || phone.includes(search);
         })
         .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
 
@@ -2300,11 +2423,8 @@ function renderEnrolments(){
     const container=document.getElementById("enrolmentsTable");
     if(!container) return;
 
-    const search=(document.getElementById("enrolmentSearch")?.value || "")
-        .toLowerCase().trim();
-
-    const filter=(document.getElementById("enrolmentFilter")?.value || "")
-        .toLowerCase();
+    const search=(document.getElementById("enrolmentSearch")?.value || "").toLowerCase().trim();
+    const filter=(document.getElementById("enrolmentFilter")?.value || "").toLowerCase();
 
     const filtered=[...enrolments].filter(record=>{
 
@@ -2315,9 +2435,7 @@ function renderEnrolments(){
         const email=(student?.email || "").toLowerCase();
         const courseName=(course?.title || record.course_name || "").toLowerCase();
 
-        const matchesSearch=name.includes(search) ||
-            email.includes(search) ||
-            courseName.includes(search);
+        const matchesSearch=name.includes(search) || email.includes(search) || courseName.includes(search);
 
         const paid=isPaidAccess(record);
 
@@ -2344,18 +2462,12 @@ function renderEnrolments(){
             const course=courseById(record.course_id);
 
             const level=record.access_level || "beginner";
-            const paymentStatus=record.payment_status || (
-                isPaidAccess(record)?"paid":"free"
-            );
+            const paymentStatus=record.payment_status || (isPaidAccess(record)?"paid":"free");
 
             return `
                 <tr>
                     <td>${index+1}</td>
-
-                    <td>
-                        <div class="student-name">${escapeHTML(student?.full_name || "Unknown student")}</div>
-                    </td>
-
+                    <td><div class="student-name">${escapeHTML(student?.full_name || "Unknown student")}</div></td>
                     <td>${escapeHTML(student?.email || "—")}</td>
                     <td>${escapeHTML(course?.title || record.course_name || "Unknown course")}</td>
                     <td>${statusBadge(level)}</td>
@@ -2380,11 +2492,8 @@ function renderLearning(){
     const container=document.getElementById("learningTable");
     if(!container) return;
 
-    const search=(document.getElementById("learningSearch")?.value || "")
-        .toLowerCase().trim();
-
-    const filter=(document.getElementById("learningFilter")?.value || "")
-        .toLowerCase();
+    const search=(document.getElementById("learningSearch")?.value || "").toLowerCase().trim();
+    const filter=(document.getElementById("learningFilter")?.value || "").toLowerCase();
 
     const filtered=[...progressRecords].filter(record=>{
 
@@ -2395,10 +2504,7 @@ function renderLearning(){
         const email=(student?.email || "").toLowerCase();
         const courseName=(course?.title || "").toLowerCase();
 
-        const matchesSearch=name.includes(search) ||
-            email.includes(search) ||
-            courseName.includes(search);
-
+        const matchesSearch=name.includes(search) || email.includes(search) || courseName.includes(search);
         const passed=isAssessmentPassed(record);
 
         const matchesFilter=!filter ||
@@ -2540,22 +2646,26 @@ function renderCertificates(){
     if(!container) return;
 
     const notice=document.getElementById("certificateTableNotice");
+
     if(!certificateTableAvailable){
+
         if(notice){
             notice.innerHTML='The <strong>course_certificates</strong> table is not available yet. Create it in Supabase and refresh this page to enable certificate records.';
         }
+
         container.innerHTML='<tr><td colspan="8" class="empty-state">Certificate records are not configured yet.</td></tr>';
+
         document.getElementById("certificateCountLabel").textContent="Certificate table not configured";
         return;
+
     }else if(notice){
+
         notice.innerHTML='Certificate records are loaded from <strong>course_certificates</strong>. Eligibility is not calculated automatically because the total lesson requirements for each course are not included in the available schema.';
+
     }
 
-    const search=(document.getElementById("certificateSearch")?.value || "")
-        .toLowerCase().trim();
-
-    const filter=(document.getElementById("certificateFilter")?.value || "")
-        .toLowerCase();
+    const search=(document.getElementById("certificateSearch")?.value || "").toLowerCase().trim();
+    const filter=(document.getElementById("certificateFilter")?.value || "").toLowerCase();
 
     const filtered=[...certificates].filter(record=>{
 
@@ -2578,8 +2688,7 @@ function renderCertificates(){
         return matchesSearch && matchesFilter;
 
     }).sort((a,b)=>
-        new Date(getCertificateDate(b))-
-        new Date(getCertificateDate(a))
+        new Date(getCertificateDate(b))-new Date(getCertificateDate(a))
     );
 
     if(!filtered.length){
@@ -2671,11 +2780,9 @@ function renderPayments(){
     if(!container) return;
 
     const verified=getVerifiedPayments();
+    const outstanding=getOutstandingPaidCourseSummary();
 
-    const outstanding = getOutstandingPaidCourseSummary();
-
-    document.getElementById("paymentRevenue").textContent=
-        formatMoney(getRevenue());
+    document.getElementById("paymentRevenue").textContent=formatMoney(getRevenue());
 
     document.getElementById("pendingPayments").textContent=
         outstanding.outstandingCourses.toLocaleString();
@@ -2683,17 +2790,11 @@ function renderPayments(){
     document.getElementById("pendingAmount").textContent=
         formatMoney(outstanding.outstandingAmount);
 
-    document.getElementById("totalTransactions").textContent=
-        payments.length.toLocaleString();
+    document.getElementById("totalTransactions").textContent=payments.length.toLocaleString();
+    document.getElementById("verifiedTransactions").textContent=verified.length.toLocaleString();
 
-    document.getElementById("verifiedTransactions").textContent=
-        verified.length.toLocaleString();
-
-    const search=(document.getElementById("paymentSearch")?.value || "")
-        .toLowerCase().trim();
-
-    const status=(document.getElementById("paymentFilter")?.value || "")
-        .toLowerCase();
+    const search=(document.getElementById("paymentSearch")?.value || "").toLowerCase().trim();
+    const status=(document.getElementById("paymentFilter")?.value || "").toLowerCase();
 
     const filtered=[...payments]
         .filter(payment=>{
@@ -2704,12 +2805,9 @@ function renderPayments(){
             const email=(student?.email || "").toLowerCase();
             const reference=(payment.transaction_reference || "").toLowerCase();
 
-            const matchesSearch=name.includes(search) ||
-                email.includes(search) ||
-                reference.includes(search);
+            const matchesSearch=name.includes(search) || email.includes(search) || reference.includes(search);
 
-            const matchesStatus=!status ||
-                String(payment.status).toLowerCase()===status;
+            const matchesStatus=!status || String(payment.status).toLowerCase()===status;
 
             return matchesSearch && matchesStatus;
         })
@@ -2977,10 +3075,6 @@ function setupClickableCards(){
 
             showSection(destination);
 
-            /*
-             * Apply the relevant filter when a card has one.
-             */
-
             if(destination==="learning" && filter){
                 const select=document.getElementById("learningFilter");
                 if(select){
@@ -3023,13 +3117,11 @@ function setupClickableCards(){
 ========================================== */
 
 function toggleSidebar(){
-
     document.getElementById("sidebar").classList.toggle("open");
     document.getElementById("overlay").classList.toggle("show");
 }
 
 function closeSidebar(){
-
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("overlay").classList.remove("show");
 }
@@ -3072,6 +3164,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
    START APPLICATION
 ========================================== */
 
+initialiseTheme();
 setupClickableCards();
 initialiseAdmin();
 
