@@ -37,11 +37,36 @@ button{font-family:inherit;cursor:pointer}
 .sidebar-note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);padding:15px;border-radius:12px;margin-bottom:18px}
 .sidebar-note strong{font-size:12px;display:block;margin-bottom:6px}
 .sidebar-note p{font-size:10px;color:#aab9cf;line-height:1.7}
-.sidebar{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;position:fixed;top:0;left:0;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#45627d transparent}
-.sidebar::-webkit-scrollbar{width:5px}
-.sidebar::-webkit-scrollbar-track{background:transparent}
-.sidebar::-webkit-scrollbar-thumb{background:#45627d;border-radius:10px}
-.sidebar::-webkit-scrollbar-thumb:hover{background:#1677C8}
+  .sidebar {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #45627d transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #45627d;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #1677C8;
+}
 
 /* MAIN */
 .main{margin-left:260px;width:calc(100% - 260px);min-height:100vh}
@@ -172,36 +197,6 @@ button{font-family:inherit;cursor:pointer}
 .certificate-actions{display:flex;gap:8px;flex-wrap:wrap}
 .certificate-actions button{flex:1}
 
-/* TRAINING RESOURCES */
-.resource-toolbar{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-bottom:18px}
-.resource-control{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-family:inherit;font-size:11px;outline:none}
-.resource-control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,117,220,.09)}
-.resource-categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.resource-category-btn{border:1px solid var(--border);background:#fff;color:#64748b;padding:9px 13px;border-radius:20px;font-size:10px;font-weight:700}
-.resource-category-btn.active,.resource-category-btn:hover{background:#eaf3ff;color:var(--blue);border-color:#cfe3ff}
-.resource-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;font-size:11px;color:var(--muted)}
-.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.resource-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
-.resource-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.resource-icon{width:42px;height:42px;border-radius:11px;background:#eaf3ff;display:grid;place-items:center;font-size:20px;flex-shrink:0}
-.resource-type{font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--blue);text-transform:uppercase;text-align:right}
-.resource-card h3{font-size:14px;line-height:1.5;margin:14px 0 7px;overflow-wrap:anywhere}
-.resource-description{font-size:10px;line-height:1.8;color:var(--muted);margin-bottom:14px;overflow-wrap:anywhere}
-.resource-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;margin-bottom:15px}
-.resource-tag{font-size:9px;padding:6px 8px;border-radius:6px;background:#f2f5fa;color:#64748b;font-weight:700}
-.resource-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--border);padding-top:13px}
-.resource-date{font-size:9px;color:var(--muted)}
-.resource-open{border:0;border-radius:7px;padding:9px 12px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
-.resource-open:disabled{opacity:.6;cursor:wait}
-.resource-notice{background:#eaf3ff;border:1px solid #d7e8ff;color:#345778;padding:14px 16px;border-radius:10px;font-size:10px;line-height:1.8;margin-bottom:18px}
-.resource-loading{text-align:center;padding:40px 20px;background:#fff;border:1px solid var(--border);border-radius:13px}
-.resource-loading .spinner{margin:0 auto 13px}
-.resource-loading p{font-size:11px;color:var(--muted)}
-.resource-error{padding:17px;background:#fff4e6;border:1px solid #f5dfbb;border-radius:10px;color:#8a5a14;font-size:11px;line-height:1.7}
-.resource-error button{margin-top:12px}
-@media(max-width:760px){.resource-toolbar{grid-template-columns:1fr 1fr}.resource-toolbar input{grid-column:1/-1}.resource-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.resource-toolbar{grid-template-columns:1fr}.resource-toolbar input{grid-column:auto}.resource-summary{align-items:flex-start;flex-direction:column}}
-
 /* MODAL */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,19,39,.65);z-index:300;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.show{display:flex}
@@ -253,6 +248,36 @@ button{font-family:inherit;cursor:pointer}
 .lang-btn{padding:8px;font-size:10px}
 .progress-card-top{flex-direction:column}
 }
+
+/* TRAINING RESOURCES */
+.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.resource-category{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:#fff;border:1px solid var(--border);border-radius:15px;padding:22px;box-shadow:var(--shadow);transition:.22s;color:var(--text)}
+.resource-category:hover{transform:translateY(-3px);border-color:#b9d8fb;box-shadow:0 14px 30px rgba(22,43,78,.1)}
+.resource-category:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.resource-category-icon{width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:#eaf3ff;display:grid;place-items:center;font-size:25px}
+.resource-category:nth-child(2) .resource-category-icon{background:#e8f8f2}
+.resource-category:nth-child(3) .resource-category-icon{background:#fff4e6}
+.resource-category:nth-child(4) .resource-category-icon{background:#f2edff}
+.resource-category-copy{min-width:0;flex:1}
+.resource-category-copy strong{font-size:14px;display:block;margin-bottom:6px}
+.resource-category-copy small{font-size:10px;color:var(--muted);line-height:1.6;display:block}
+.resource-count{font-size:11px;font-weight:800;color:var(--blue);white-space:nowrap}
+.resource-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.resource-list{display:grid;gap:12px}
+.resource-item{background:#fff;border:1px solid var(--border);border-radius:13px;padding:18px;display:flex;align-items:center;gap:15px;box-shadow:var(--shadow)}
+.resource-file-icon{width:43px;height:43px;flex:0 0 43px;border-radius:11px;background:#eef5ff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+.resource-item-main{min-width:0;flex:1}
+.resource-item-main h3{font-size:13px;margin-bottom:5px;overflow-wrap:anywhere}
+.resource-item-main p{font-size:10px;color:var(--muted);line-height:1.6;margin-bottom:8px;overflow-wrap:anywhere}
+.resource-meta{display:flex;gap:7px;flex-wrap:wrap}
+.resource-tag{display:inline-block;background:#f0f4fa;color:#52647d;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700}
+.resource-open{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 13px;font-size:10px;font-weight:800;white-space:nowrap}
+.resource-open:disabled{opacity:.55;cursor:wait}
+.resource-empty{text-align:center;background:#fff;border:1px dashed #d7e0ed;border-radius:13px;padding:38px 20px;color:var(--muted)}
+.resource-empty strong{display:block;color:var(--text);font-size:13px;margin:8px 0}
+.resource-empty p{font-size:11px;line-height:1.7}
+@media(max-width:600px){.resource-grid{grid-template-columns:1fr}.resource-category{padding:17px}.resource-item{align-items:flex-start;flex-wrap:wrap}.resource-open{margin-left:58px}}
+
 </style>
 </head>
 
@@ -264,6 +289,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
   <div class="brand">
     <img src="images/logo.png" alt="Movtech Logo" onerror="this.style.display='none'">
@@ -313,6 +339,7 @@ button{font-family:inherit;cursor:pointer}
 
 <div class="content">
 
+<!-- DASHBOARD -->
 <section class="view active" id="view-dashboard">
   <div class="welcome">
     <div class="welcome-content">
@@ -346,12 +373,12 @@ button{font-family:inherit;cursor:pointer}
       <div class="quick-item" onclick="showView('catalogue')" style="cursor:pointer"><div class="quick-icon">📖</div><div><strong>Browse Courses</strong><small>Explore available learning programmes</small></div></div>
       <div class="quick-item" onclick="showView('progress')" style="cursor:pointer"><div class="quick-icon">📊</div><div><strong>Learning Progress</strong><small>Track your learning achievements</small></div></div>
       <div class="quick-item" onclick="showView('certificates')" style="cursor:pointer"><div class="quick-icon">🏆</div><div><strong>My Certificates</strong><small>View your course achievements</small></div></div>
-      <div class="quick-item" onclick="showView('resources')" style="cursor:pointer"><div class="quick-icon">📚</div><div><strong>Training Resources</strong><small>Access learning materials and downloads</small></div></div>
       <div class="quick-item" onclick="showView('profile')" style="cursor:pointer"><div class="quick-icon">👤</div><div><strong>My Profile</strong><small>View your account information</small></div></div>
     </div>
   </div>
 </section>
 
+<!-- MY COURSES -->
 <section class="view" id="view-mycourses">
   <div class="section-heading">
     <div><div class="eyebrow">YOUR EDUCATION</div><h2>My Courses</h2><p>Your enrolled courses and learning progress.</p></div>
@@ -360,6 +387,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="course-grid" id="myCoursesGrid"></div>
 </section>
 
+<!-- CATALOGUE -->
 <section class="view" id="view-catalogue">
   <div class="section-heading"><div><div class="eyebrow">EXPLORE AND LEARN</div><h2>Course Catalogue</h2><p>Choose a course and start developing valuable practical skills.</p></div></div>
   <div class="catalogue-label"><h3>Available Courses</h3><span>4 courses</span></div>
@@ -372,6 +400,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </section>
 
+<!-- PROGRESS -->
 <section class="view" id="view-progress">
   <div class="section-heading">
     <div><div class="eyebrow">YOUR DEVELOPMENT</div><h2>Learning Progress</h2><p>Monitor your learning activities and achievements.</p></div>
@@ -380,14 +409,13 @@ button{font-family:inherit;cursor:pointer}
   <div class="progress-list" id="progressList"></div>
 </section>
 
+<!-- ASSESSMENTS -->
 <section class="view" id="view-assessments">
-  <div class="section-heading">
-    <div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Assessments</h2><p>Review your course assessment results.</p></div>
-    <button class="secondary-btn" onclick="refreshLearningData()">↻ Refresh</button>
-  </div>
+  <div class="section-heading"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Assessments</h2><p>Review your course assessment results.</p></div></div>
   <div class="progress-list" id="assessmentList"></div>
 </section>
 
+<!-- CERTIFICATES -->
 <section class="view" id="view-certificates">
   <div class="section-heading"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h2>Certificates</h2><p>Access certificates associated with passed course assessments.</p></div></div>
   <div id="certificateNotice" class="modal-note" style="margin:0 0 18px">
@@ -396,59 +424,39 @@ button{font-family:inherit;cursor:pointer}
   <div class="certificate-grid" id="certificateGrid"></div>
 </section>
 
-<!-- TRAINING RESOURCES MODULE -->
+<!-- TRAINING RESOURCES -->
 <section class="view" id="view-resources">
   <div class="section-heading">
-    <div>
-      <div class="eyebrow">LEARNING LIBRARY</div>
-      <h2>Training Resources</h2>
-      <p>Access learning materials, presentations, practical guides and assessments.</p>
+    <div><div class="eyebrow">LEARNING LIBRARY</div><h2 data-en="Training Resources" data-ny="Zothandizira pa Maphunziro">Training Resources</h2><p data-en="Explore learning materials shared by the Academy for all registered students." data-ny="Onani zipangizo zophunzirira zomwe Academy yagawira ophunzira onse olembetsa.">Explore learning materials shared by the Academy for all registered students.</p></div>
+    <button class="secondary-btn" type="button" onclick="loadTrainingResources()">↻ <span data-en="Refresh" data-ny="Konzaninso">Refresh</span></button>
+  </div>
+  <div id="resourceCategories">
+    <div class="resource-grid">
+      <button class="resource-category" type="button" data-resource-category="Course Materials">
+        <span class="resource-category-icon">📚</span><span class="resource-category-copy"><strong data-en="Course Materials" data-ny="Zipangizo za Maphunziro">Course Materials</strong><small data-en="Notes, guides and learning documents." data-ny="Manotsi, maupangiri ndi zikalata zophunzirira.">Notes, guides and learning documents.</small></span><span class="resource-count" id="resourceCount-course">0</span>
+      </button>
+      <button class="resource-category" type="button" data-resource-category="Presentations">
+        <span class="resource-category-icon">📊</span><span class="resource-category-copy"><strong data-en="Presentations" data-ny="Mawonetsero">Presentations</strong><small data-en="Slides and visual learning presentations." data-ny="Ma slide ndi mawonetsero ophunzitsira.">Slides and visual learning presentations.</small></span><span class="resource-count" id="resourceCount-presentations">0</span>
+      </button>
+      <button class="resource-category" type="button" data-resource-category="Practical Resources">
+        <span class="resource-category-icon">🛠️</span><span class="resource-category-copy"><strong data-en="Practical Resources" data-ny="Zipangizo Zochitira">Practical Resources</strong><small data-en="Exercises, assignments, templates and practice files." data-ny="Zochita, ma assignment, ma template ndi mafayilo oyeserera.">Exercises, assignments, templates and practice files.</small></span><span class="resource-count" id="resourceCount-practical">0</span>
+      </button>
+      <button class="resource-category" type="button" data-resource-category="Assessments">
+        <span class="resource-category-icon">📝</span><span class="resource-category-copy"><strong data-en="Assessments" data-ny="Mayeso">Assessments</strong><small data-en="Revision questions, tests and assessment documents." data-ny="Mafunso obwereza, mayeso ndi zikalata zowunikira.">Revision questions, tests and assessment documents.</small></span><span class="resource-count" id="resourceCount-assessments">0</span>
+      </button>
     </div>
-    <button class="secondary-btn" onclick="loadTrainingResources(true)">↻ Refresh</button>
+    <p style="font-size:10px;color:var(--muted);margin-top:16px;line-height:1.7" data-en="Resources from all courses and learning levels are available here. You do not need to enrol in a course or make a payment to access published resources." data-ny="Zipangizo za maphunziro onse ndi magawo onse zikupezeka pano. Simufunika kulembetsa maphunziro kapena kulipira kuti mupeze zipangizo zofalitsidwa.">Resources from all courses and learning levels are available here. You do not need to enrol in a course or make a payment to access published resources.</p>
   </div>
-
-  <div class="resource-notice">
-    <strong>Learning Resource Centre</strong><br>
-    These materials are available to registered students. You can access published resources without enrolling in a course or making a course payment. Use the filters below to find materials relevant to your learning.
+  <div id="resourceCategoryDetail" hidden>
+    <div class="resource-toolbar">
+      <button class="secondary-btn" type="button" id="resourceBackBtn">← <span data-en="All Categories" data-ny="Magulu Onse">All Categories</span></button>
+      <strong id="resourceCategoryTitle" style="font-size:14px">Resources</strong>
+    </div>
+    <div class="resource-list" id="resourceList"></div>
   </div>
-
-  <div class="resource-toolbar">
-    <input
-      type="search"
-      id="resourceSearch"
-      class="resource-control"
-      placeholder="Search resources by title or keyword..."
-      aria-label="Search training resources"
-    >
-    <select id="resourceCourseFilter" class="resource-control" aria-label="Filter by course">
-      <option value="">All Courses</option>
-    </select>
-    <select id="resourceLevelFilter" class="resource-control" aria-label="Filter by level">
-      <option value="">All Levels</option>
-      <option value="beginner">Beginner</option>
-      <option value="intermediate">Intermediate</option>
-      <option value="expert">Expert</option>
-    </select>
-  </div>
-
-  <div class="resource-categories" id="resourceCategories">
-    <button class="resource-category-btn active" data-category="All">All Resources</button>
-    <button class="resource-category-btn" data-category="Course Materials">Course Materials</button>
-    <button class="resource-category-btn" data-category="Presentations">Presentations</button>
-    <button class="resource-category-btn" data-category="Practical Resources">Practical Resources</button>
-    <button class="resource-category-btn" data-category="Assignments">Assignments</button>
-    <button class="resource-category-btn" data-category="Assessments">Assessments</button>
-  </div>
-
-  <div class="resource-summary">
-    <span id="resourceCount">Loading resources...</span>
-    <span>Published learning materials</span>
-  </div>
-
-  <div id="resourceStatus"></div>
-  <div class="resource-grid" id="resourceGrid"></div>
 </section>
 
+<!-- PROFILE -->
 <section class="view" id="view-profile">
   <div class="section-heading"><div><div class="eyebrow">ACCOUNT SETTINGS</div><h2>My Profile</h2><p>Your personal account information.</p></div></div>
   <div class="profile-grid">
@@ -469,6 +477,7 @@ button{font-family:inherit;cursor:pointer}
 </main>
 </div>
 
+<!-- COURSE MODAL -->
 <div class="modal-overlay" id="courseModal">
   <div class="modal">
     <div class="modal-head"><h3 id="modalCourseTitle">Course Details</h3><button class="close-btn" onclick="closeModal()">×</button></div>
@@ -487,6 +496,10 @@ button{font-family:inherit;cursor:pointer}
 <script>
 "use strict";
 
+// ==========================================
+// CONFIGURATION
+// ==========================================
+
 const SUPABASE_URL = "https://qcvymivtcgbbjbwhyeiw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_VVT_CJShHxRnOvFK7QFcbg__AypBy3a";
 
@@ -501,22 +514,8 @@ let enrolledCourses = [];
 let courseProgress = [];
 let certificateRecords = [];
 
-/* RESOURCE LIBRARY STATE */
-let trainingResources = [];
-let resourcesLoaded = false;
-let resourcesLoading = false;
-let selectedResourceCategory = "All";
-
-const RESOURCE_BUCKET = "training-resources";
-
-const RESOURCE_CATEGORIES = [
-  "Course Materials",
-  "Presentations",
-  "Practical Resources",
-  "Assignments",
-  "Assessments"
-];
-
+// Known lesson totals. Add the actual lesson totals for other courses
+// after confirming the lesson count in each course page.
 const COURSE_LESSON_TOTALS = {
   word: 8
 };
@@ -527,7 +526,9 @@ const LEVEL_NAMES = {
   expert: "Expert"
 };
 
-/* HELPERS */
+// ==========================================
+// HELPERS
+// ==========================================
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -575,7 +576,7 @@ function getCoursePercent(courseId) {
     .filter(value => value !== null);
 
   if (!percentages.length) {
-    return rows.some(row => isAssessmentPassed(row.assessment_passed)) ? 100 : 0;
+    return rows.some(row => row.assessment_passed) ? 100 : 0;
   }
 
   return Math.round(
@@ -600,64 +601,9 @@ function formatDate(value) {
   });
 }
 
-/* ASSESSMENT HELPERS */
-
-function isAssessmentPassed(value) {
-  return value === true ||
-    value === 1 ||
-    String(value).toLowerCase() === "true" ||
-    String(value).toLowerCase() === "passed";
-}
-
-function hasAssessmentScore(value) {
-  return value !== null &&
-    value !== undefined &&
-    String(value).trim() !== "" &&
-    Number.isFinite(Number(value));
-}
-
-function hasAssessmentResult(row) {
-  return isAssessmentPassed(row.assessment_passed) ||
-    hasAssessmentScore(row.assessment_score) ||
-    String(row.assessment_passed).toLowerCase() === "false" ||
-    String(row.assessment_passed).toLowerCase() === "failed";
-}
-
-function getAssessmentStatus(row) {
-  if (isAssessmentPassed(row.assessment_passed)) {
-    return {
-      label:"PASSED",
-      className:"done",
-      description:"Certificate eligible"
-    };
-  }
-
-  if (
-    String(row.assessment_passed).toLowerCase() === "false" ||
-    String(row.assessment_passed).toLowerCase() === "failed"
-  ) {
-    return {
-      label:"NOT PASSED",
-      className:"pending",
-      description:"Further learning required"
-    };
-  }
-
-  return {
-    label:"RESULT RECORDED",
-    className:"",
-    description:"Assessment result recorded"
-  };
-}
-
-function formatAssessmentScore(value) {
-  if (!hasAssessmentScore(value)) return "Not recorded";
-
-  const score = Number(value);
-  return `${Number.isInteger(score) ? score : score.toFixed(1)}%`;
-}
-
-/* LOADING SCREEN */
+// ==========================================
+// LOADING SCREEN
+// ==========================================
 
 function hideLoading() {
   const screen = document.getElementById("loadingScreen");
@@ -690,7 +636,9 @@ function withTimeout(promise, milliseconds, message) {
     .finally(() => clearTimeout(timer));
 }
 
-/* SUPABASE LIBRARY */
+// ==========================================
+// SUPABASE LIBRARY
+// ==========================================
 
 async function loadSupabaseLibrary() {
   if (window.supabase && window.supabase.createClient) return true;
@@ -740,7 +688,9 @@ const loadingWatchdog = setTimeout(() => {
   }
 }, 25000);
 
-/* COURSE CATALOGUE */
+// ==========================================
+// COURSE CATALOGUE
+// ==========================================
 
 const courses = [
   {
@@ -839,7 +789,9 @@ function renderCourses() {
   document.getElementById("statAvailable").textContent = available.length;
 }
 
-/* COURSE MODAL */
+// ==========================================
+// COURSE MODAL
+// ==========================================
 
 function openCourse(id) {
   const course = getCourse(id);
@@ -857,7 +809,9 @@ document.getElementById("courseModal").addEventListener("click", function(e) {
   if (e.target === this) closeModal();
 });
 
-/* NAVIGATION */
+// ==========================================
+// NAVIGATION
+// ==========================================
 
 const viewTitles = {
   dashboard:"Dashboard",
@@ -881,21 +835,217 @@ function showView(name) {
   if (nav) nav.classList.add("active");
 
   document.getElementById("pageHeading").textContent =
-    translations[currentLanguage]?.[name] || viewTitles[name] || "Dashboard";
+    viewTitles[name] || "Dashboard";
 
   closeSidebar();
+  if (name === "resources") loadTrainingResources();
   window.scrollTo({top:0,behavior:"smooth"});
-
-  if (name === "resources") {
-    loadTrainingResources();
-  }
 }
 
 document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
   btn.addEventListener("click", () => showView(btn.dataset.view));
 });
 
-/* MOBILE SIDEBAR */
+// ==========================================
+// TRAINING RESOURCES
+// ==========================================
+
+let trainingResources = [];
+let resourcesLoaded = false;
+let selectedResourceCategory = "";
+
+const RESOURCE_CATEGORIES = [
+  "Course Materials",
+  "Presentations",
+  "Practical Resources",
+  "Assessments"
+];
+
+function resourceCategoryForDisplay(category) {
+  const value = String(category || "").trim().toLowerCase();
+  // The database also supports Assignments. Keep the student interface to
+  // four cards and group assignments with practical learning resources.
+  if (value === "assignments" || value === "practical resources") return "Practical Resources";
+  if (value === "course materials") return "Course Materials";
+  if (value === "presentations") return "Presentations";
+  if (value === "assessments") return "Assessments";
+  return "";
+}
+
+function getResourceCourseName(resource) {
+  const relation = resource.courses;
+  if (Array.isArray(relation)) return relation[0]?.title || relation[0]?.name || "Course";
+  return relation?.title || relation?.name || "Course";
+}
+
+function renderResourceCounts() {
+  const countIds = {
+    "Course Materials":"resourceCount-course",
+    "Presentations":"resourceCount-presentations",
+    "Practical Resources":"resourceCount-practical",
+    "Assessments":"resourceCount-assessments"
+  };
+
+  Object.entries(countIds).forEach(([category,id]) => {
+    const count = trainingResources.filter(resource =>
+      resourceCategoryForDisplay(resource.category) === category
+    ).length;
+    const element = document.getElementById(id);
+    if (element) element.textContent = count;
+  });
+}
+
+async function loadTrainingResources() {
+  const categoryContainer = document.getElementById("resourceCategories");
+  const list = document.getElementById("resourceList");
+  if (!db || !currentUser) return;
+
+  if (list && selectedResourceCategory) {
+    list.innerHTML = '<div class="resource-empty"><div class="spinner" style="margin:0 auto 12px"></div><p>Refreshing resources...</p></div>';
+  }
+
+  try {
+    const result = await withTimeout(
+      db.from("training_resources")
+        .select("id,title,description,category,file_name,file_path,external_url,is_published,course_id,level,created_at,courses(title,slug)")
+        .eq("is_published", true)
+        .order("created_at", {ascending:false}),
+      12000,
+      "Training resources request timed out."
+    );
+
+    if (result.error) throw result.error;
+    trainingResources = result.data || [];
+    resourcesLoaded = true;
+    renderResourceCounts();
+
+    if (selectedResourceCategory) renderResourceList(selectedResourceCategory);
+    else if (categoryContainer) categoryContainer.style.display = "block";
+  } catch (error) {
+    console.error("Training resources loading error:", error);
+    resourcesLoaded = false;
+    if (selectedResourceCategory && list) {
+      list.innerHTML = `<div class="inline-error">We could not load these resources. Please check your connection and try again.<br><br><button class="secondary-btn" type="button" onclick="loadTrainingResources()">Try Again</button></div>`;
+    } else if (categoryContainer) {
+      categoryContainer.insertAdjacentHTML("beforeend", '<div class="inline-error" style="margin-top:16px">Training resources could not be loaded. Please use Refresh to try again.</div>');
+    }
+  }
+}
+
+function openResourceCategory(category) {
+  selectedResourceCategory = category;
+  document.getElementById("resourceCategories").hidden = true;
+  document.getElementById("resourceCategoryDetail").hidden = false;
+  document.getElementById("resourceCategoryTitle").textContent = category;
+  renderResourceList(category);
+}
+
+function renderResourceList(category) {
+  const list = document.getElementById("resourceList");
+  const title = document.getElementById("resourceCategoryTitle");
+  if (!list) return;
+  if (title) title.textContent = category;
+
+  const items = trainingResources.filter(resource =>
+    resourceCategoryForDisplay(resource.category) === category
+  );
+
+  if (!items.length) {
+    list.innerHTML = `<div class="resource-empty"><div style="font-size:30px">📂</div><strong>No resources published yet</strong><p>There are currently no published resources in ${escapeHTML(category)}. Please check again later.</p></div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(resource => {
+    const courseName = getResourceCourseName(resource);
+    const level = getLevelLabel(resource.level);
+    const description = resource.description || "Learning resource shared by the Academy.";
+    const fileName = resource.file_name || "";
+    const fileType = (fileName.split(".").pop() || "FILE").toUpperCase();
+    return `<article class="resource-item">
+      <div class="resource-file-icon">📄</div>
+      <div class="resource-item-main">
+        <h3>${escapeHTML(resource.title)}</h3>
+        <p>${escapeHTML(description)}</p>
+        <div class="resource-meta">
+          <span class="resource-tag">${escapeHTML(courseName)}</span>
+          <span class="resource-tag">${escapeHTML(level)}</span>
+          <span class="resource-tag">${escapeHTML(fileType)}</span>
+        </div>
+      </div>
+      <button class="resource-open" type="button" data-resource-open="${escapeHTML(resource.id)}">Open / Download</button>
+    </article>`;
+  }).join("");
+}
+
+async function openTrainingResource(resourceId, button) {
+  const resource = trainingResources.find(item => String(item.id) === String(resourceId));
+  if (!resource) {
+    showToast("This resource is no longer available. Refresh the list.");
+    return;
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Opening...";
+  }
+
+  // Open a blank tab immediately from the user's click so the browser does
+  // not block the tab while a private-file signed URL is being generated.
+  const popup = window.open("about:blank", "_blank");
+
+  try {
+    let url = resource.external_url || "";
+    if (resource.file_path) {
+      const result = await db.storage
+        .from("training-resources")
+        .createSignedUrl(resource.file_path, 300, {download: resource.file_name || false});
+      if (result.error) throw result.error;
+      url = result.data?.signedUrl || "";
+    }
+
+    if (!url) throw new Error("No file link is available for this resource.");
+    const safeUrl = new URL(url, window.location.href);
+    if (safeUrl.protocol !== "https:" && safeUrl.protocol !== "http:") {
+      throw new Error("This resource link is not valid.");
+    }
+    if (popup) {
+      popup.opener = null;
+      popup.location.href = safeUrl.href;
+    } else {
+      // Fallback for browsers that block popups.
+      window.location.href = safeUrl.href;
+    }
+  } catch (error) {
+    if (popup) popup.close();
+    console.error("Resource opening error:", error);
+    showToast(error.message || "Unable to open this resource. Please try again.");
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Open / Download";
+    }
+  }
+}
+
+document.getElementById("resourceCategories").addEventListener("click", event => {
+  const card = event.target.closest("[data-resource-category]");
+  if (card) openResourceCategory(card.dataset.resourceCategory);
+});
+
+document.getElementById("resourceBackBtn").addEventListener("click", () => {
+  selectedResourceCategory = "";
+  document.getElementById("resourceCategoryDetail").hidden = true;
+  document.getElementById("resourceCategories").hidden = false;
+});
+
+document.getElementById("resourceList").addEventListener("click", event => {
+  const button = event.target.closest("[data-resource-open]");
+  if (button) openTrainingResource(button.dataset.resourceOpen, button);
+});
+
+// ==========================================
+// MOBILE SIDEBAR
+// ==========================================
 
 const sidebar = document.getElementById("sidebar");
 const mobileOverlay = document.getElementById("mobileOverlay");
@@ -912,7 +1062,9 @@ function closeSidebar() {
 
 mobileOverlay.addEventListener("click", closeSidebar);
 
-/* TOAST */
+// ==========================================
+// TOAST
+// ==========================================
 
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -921,7 +1073,9 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3000);
 }
 
-/* STUDENT PROFILE */
+// ==========================================
+// STUDENT PROFILE
+// ==========================================
 
 function displayProfile(user, profile) {
   if (!user) return;
@@ -977,361 +1131,9 @@ async function loadStudentProfile(user) {
   }
 }
 
-/* TRAINING RESOURCES */
-
-function getResourceCourseName(resource) {
-  const relation = resource.courses;
-  if (Array.isArray(relation)) {
-    return relation[0]?.title || "Course";
-  }
-  return relation?.title || "Course";
-}
-
-function getResourceCourseSlug(resource) {
-  const relation = resource.courses;
-  if (Array.isArray(relation)) {
-    return relation[0]?.slug || "";
-  }
-  return relation?.slug || "";
-}
-
-function getResourceIcon(category, fileName) {
-  const type = String(category || "").toLowerCase();
-  const file = String(fileName || "").toLowerCase();
-
-  if (type.includes("presentation") || file.endsWith(".ppt") || file.endsWith(".pptx")) return "📊";
-  if (type.includes("assignment")) return "📝";
-  if (type.includes("assessment")) return "📋";
-  if (type.includes("practical")) return "🛠️";
-  if (file.endsWith(".pdf")) return "📕";
-  if (file.endsWith(".doc") || file.endsWith(".docx")) return "📘";
-  if (file.endsWith(".xls") || file.endsWith(".xlsx")) return "📗";
-  if (file.endsWith(".zip")) return "🗜️";
-  return "📄";
-}
-
-function setResourceStatus(message, type = "loading") {
-  const status = document.getElementById("resourceStatus");
-  if (!status) return;
-
-  if (type === "loading") {
-    status.innerHTML = `
-      <div class="resource-loading">
-        <div class="spinner"></div>
-        <p>${escapeHTML(message)}</p>
-      </div>`;
-  } else if (type === "error") {
-    status.innerHTML = `
-      <div class="resource-error">
-        ${escapeHTML(message)}
-        <br>
-        <button class="secondary-btn" onclick="loadTrainingResources(true)">Try Again</button>
-      </div>`;
-  } else {
-    status.innerHTML = "";
-  }
-}
-
-async function loadTrainingResources(forceRefresh = false) {
-  if (!db || !currentUser) return;
-  if (resourcesLoading) return;
-  if (resourcesLoaded && !forceRefresh) {
-    renderTrainingResources();
-    return;
-  }
-
-  resourcesLoading = true;
-
-  document.getElementById("resourceCount").textContent = "Loading resources...";
-  document.getElementById("resourceGrid").innerHTML = "";
-  setResourceStatus("Loading published training resources...");
-
-  try {
-    const result = await withTimeout(
-      db.from("training_resources")
-        .select(`
-          id,
-          title,
-          description,
-          category,
-          file_name,
-          file_path,
-          external_url,
-          course_id,
-          level,
-          created_at,
-          courses(title,slug)
-        `)
-        .eq("is_published", true)
-        .order("created_at", {ascending:false}),
-      15000,
-      "Training resources request timed out."
-    );
-
-    if (result.error) throw result.error;
-
-    trainingResources = result.data || [];
-    resourcesLoaded = true;
-
-    populateResourceCourseFilter();
-    setResourceStatus("", "success");
-    renderTrainingResources();
-
-  } catch (error) {
-    console.error("Training resources loading error:", error);
-
-    document.getElementById("resourceCount").textContent = "Resources unavailable";
-
-    setResourceStatus(
-      "We could not load the training resources. Please check your internet connection or try again. If the problem continues, contact the Academy administrator.",
-      "error"
-    );
-
-  } finally {
-    resourcesLoading = false;
-  }
-}
-
-function populateResourceCourseFilter() {
-  const select = document.getElementById("resourceCourseFilter");
-  if (!select) return;
-
-  const previousValue = select.value;
-
-  const courseMap = new Map();
-
-  trainingResources.forEach(resource => {
-    const title = getResourceCourseName(resource);
-    const id = resource.course_id;
-
-    if (id && title && title !== "Course") {
-      courseMap.set(id, title);
-    }
-  });
-
-  const options = [...courseMap.entries()]
-    .sort((a,b) => a[1].localeCompare(b[1]))
-    .map(([id,title]) => `
-      <option value="${escapeHTML(id)}">${escapeHTML(title)}</option>
-    `).join("");
-
-  select.innerHTML = `<option value="">All Courses</option>${options}`;
-
-  if (courseMap.has(previousValue)) {
-    select.value = previousValue;
-  }
-}
-
-function getFilteredTrainingResources() {
-  const search = document.getElementById("resourceSearch").value
-    .trim()
-    .toLowerCase();
-
-  const courseId = document.getElementById("resourceCourseFilter").value;
-  const level = document.getElementById("resourceLevelFilter").value;
-
-  return trainingResources.filter(resource => {
-    const courseName = getResourceCourseName(resource).toLowerCase();
-
-    const searchable = [
-      resource.title,
-      resource.description,
-      resource.category,
-      resource.file_name,
-      courseName,
-      resource.level
-    ].join(" ").toLowerCase();
-
-    const matchesSearch = !search || searchable.includes(search);
-    const matchesCourse = !courseId || resource.course_id === courseId;
-    const matchesLevel = !level || normaliseLevel(resource.level) === level;
-    const matchesCategory = selectedResourceCategory === "All" ||
-      resource.category === selectedResourceCategory;
-
-    return matchesSearch && matchesCourse && matchesLevel && matchesCategory;
-  });
-}
-
-function renderTrainingResources() {
-  const container = document.getElementById("resourceGrid");
-  if (!container) return;
-
-  const filtered = getFilteredTrainingResources();
-
-  document.getElementById("resourceCount").textContent =
-    `${filtered.length} resource${filtered.length === 1 ? "" : "s"} found`;
-
-  if (!trainingResources.length) {
-    container.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1">
-        <div style="font-size:35px;margin-bottom:12px">📚</div>
-        <h3>No published resources yet</h3>
-        <p>Training materials will appear here once the Academy administrator publishes them.</p>
-      </div>`;
-    return;
-  }
-
-  if (!filtered.length) {
-    container.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1">
-        <div style="font-size:35px;margin-bottom:12px">🔎</div>
-        <h3>No matching resources</h3>
-        <p>Try changing your search words or selecting a different course, level or category.</p>
-        <button class="secondary-btn" style="margin-top:15px" onclick="clearResourceFilters()">Clear Filters</button>
-      </div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map(resource => {
-    const courseName = getResourceCourseName(resource);
-    const category = resource.category || "Learning Resource";
-    const level = getLevelLabel(resource.level);
-    const icon = getResourceIcon(category, resource.file_name);
-    const date = formatDate(resource.created_at);
-
-    return `
-      <article class="resource-card">
-        <div class="resource-card-top">
-          <div class="resource-icon">${icon}</div>
-          <div class="resource-type">${escapeHTML(category)}</div>
-        </div>
-
-        <h3>${escapeHTML(resource.title)}</h3>
-
-        <p class="resource-description">
-          ${escapeHTML(resource.description || "Access this learning resource to support your studies.")}
-        </p>
-
-        <div class="resource-tags">
-          <span class="resource-tag">${escapeHTML(courseName)}</span>
-          <span class="resource-tag">${escapeHTML(level)}</span>
-        </div>
-
-        <div class="resource-card-footer">
-          <span class="resource-date">${escapeHTML(date)}</span>
-          <button
-            class="resource-open"
-            data-resource-id="${escapeHTML(resource.id)}"
-            type="button"
-          >${resource.external_url ? "Open Resource ↗" : "Download ↓"}</button>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-function clearResourceFilters() {
-  document.getElementById("resourceSearch").value = "";
-  document.getElementById("resourceCourseFilter").value = "";
-  document.getElementById("resourceLevelFilter").value = "";
-
-  selectedResourceCategory = "All";
-
-  document.querySelectorAll(".resource-category-btn").forEach(button => {
-    button.classList.toggle("active", button.dataset.category === "All");
-  });
-
-  renderTrainingResources();
-}
-
-async function openTrainingResource(resourceId, button) {
-  const resource = trainingResources.find(item => item.id === resourceId);
-
-  if (!resource) {
-    showToast("This resource could not be found.");
-    return;
-  }
-
-  /* External links are opened only when they use HTTP or HTTPS. */
-  if (resource.external_url) {
-    try {
-      const url = new URL(resource.external_url);
-
-      if (!["http:", "https:"].includes(url.protocol)) {
-        throw new Error("Unsupported link");
-      }
-
-      window.open(url.href, "_blank", "noopener,noreferrer");
-    } catch (error) {
-      showToast("This resource link is invalid.");
-    }
-
-    return;
-  }
-
-  if (!resource.file_path) {
-    showToast("No downloadable file is attached to this resource.");
-    return;
-  }
-
-  if (button) {
-    button.disabled = true;
-    button.textContent = "Preparing...";
-  }
-
-  /* Open a blank tab immediately to avoid browser popup blocking. */
-  const newTab = window.open("about:blank", "_blank");
-
-  try {
-    const result = await db.storage
-      .from(RESOURCE_BUCKET)
-      .createSignedUrl(resource.file_path, 300);
-
-    if (result.error) throw result.error;
-
-    if (!result.data?.signedUrl) {
-      throw new Error("A secure download link could not be created.");
-    }
-
-    if (newTab) {
-      newTab.location.href = result.data.signedUrl;
-    } else {
-      window.location.href = result.data.signedUrl;
-    }
-
-    showToast("Your resource is ready.");
-
-  } catch (error) {
-    console.error("Resource download error:", error);
-
-    if (newTab) newTab.close();
-
-    showToast("Unable to open this resource. Please try again.");
-
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = "Download ↓";
-    }
-  }
-}
-
-/* RESOURCE FILTER EVENTS */
-
-document.getElementById("resourceSearch").addEventListener("input", renderTrainingResources);
-document.getElementById("resourceCourseFilter").addEventListener("change", renderTrainingResources);
-document.getElementById("resourceLevelFilter").addEventListener("change", renderTrainingResources);
-
-document.getElementById("resourceCategories").addEventListener("click", event => {
-  const button = event.target.closest(".resource-category-btn");
-  if (!button) return;
-
-  selectedResourceCategory = button.dataset.category;
-
-  document.querySelectorAll(".resource-category-btn").forEach(item => {
-    item.classList.toggle("active", item === button);
-  });
-
-  renderTrainingResources();
-});
-
-document.getElementById("resourceGrid").addEventListener("click", event => {
-  const button = event.target.closest("[data-resource-id]");
-  if (!button) return;
-
-  openTrainingResource(button.dataset.resourceId, button);
-});
-
-/* LOAD ENROLMENTS AND PROGRESS */
+// ==========================================
+// LOAD ENROLMENTS AND PROGRESS
+// ==========================================
 
 async function refreshLearningData() {
   if (!db || !currentUser) return;
@@ -1383,7 +1185,9 @@ async function refreshLearningData() {
   }
 }
 
-/* MY COURSES */
+// ==========================================
+// MY COURSES
+// ==========================================
 
 function getEnrolmentProgress(enrolment) {
   const rows = getCourseProgress(enrolment.course_id);
@@ -1399,7 +1203,7 @@ function getEnrolmentProgress(enrolment) {
 
   const percentage = total
     ? Math.min(100, Math.round((completed / total) * 100))
-    : (rows.some(row => isAssessmentPassed(row.assessment_passed)) ? 100 : 0);
+    : (rows.some(row => row.assessment_passed) ? 100 : 0);
 
   return {rows,completed,total,percentage};
 }
@@ -1457,7 +1261,7 @@ function renderMyCourses() {
 
           <div class="progress-foot">
             <span>${escapeHTML(percentText)}</span>
-            <span>${info.rows.some(row => isAssessmentPassed(row.assessment_passed)) ? "Assessment passed" : "In progress"}</span>
+            <span>${info.rows.some(row => row.assessment_passed) ? "Assessment passed" : "In progress"}</span>
           </div>
 
           <div class="course-meta">
@@ -1469,7 +1273,9 @@ function renderMyCourses() {
   }).join("");
 }
 
-/* DASHBOARD STATISTICS AND JOURNEY */
+// ==========================================
+// DASHBOARD STATISTICS AND JOURNEY
+// ==========================================
 
 function renderDashboardStats() {
   document.getElementById("statEnrolled").textContent = enrolledCourses.length;
@@ -1483,10 +1289,7 @@ function renderDashboardStats() {
 
   document.getElementById("statProgress").textContent = `${average}%`;
 
-  const passedCount = courseProgress.filter(row =>
-    isAssessmentPassed(row.assessment_passed)
-  ).length;
-
+  const passedCount = courseProgress.filter(row => row.assessment_passed).length;
   document.getElementById("statCertificates").textContent = passedCount;
 }
 
@@ -1521,7 +1324,9 @@ function renderDashboardJourney() {
   }).join("");
 }
 
-/* LEARNING PROGRESS VIEW */
+// ==========================================
+// LEARNING PROGRESS VIEW
+// ==========================================
 
 function renderProgress() {
   const container = document.getElementById("progressList");
@@ -1555,7 +1360,7 @@ function renderProgress() {
     return rows.map(row => {
       const percent = getProgressPercent(row);
       const completed = getCompletedLessons(row);
-      const passed = isAssessmentPassed(row.assessment_passed);
+      const passed = !!row.assessment_passed;
 
       return `
         <div class="progress-card">
@@ -1578,18 +1383,17 @@ function renderProgress() {
   }).join("");
 }
 
-/* ASSESSMENTS VIEW */
+// ==========================================
+// ASSESSMENTS VIEW
+// ==========================================
 
 function renderAssessments() {
   const container = document.getElementById("assessmentList");
 
-  const assessmentRows = courseProgress
-    .filter(row => hasAssessmentResult(row))
-    .sort((a,b) => {
-      const dateA = new Date(a.updated_at || 0).getTime();
-      const dateB = new Date(b.updated_at || 0).getTime();
-      return dateB - dateA;
-    });
+  const assessmentRows = courseProgress.filter(row =>
+    row.assessment_passed ||
+    row.assessment_score !== null && row.assessment_score !== undefined
+  );
 
   if (!assessmentRows.length) {
     container.innerHTML = `
@@ -1597,45 +1401,45 @@ function renderAssessments() {
         <div style="font-size:34px;margin-bottom:12px">📝</div>
         <h3>No assessment results yet</h3>
         <p>When you complete a course assessment, your result will appear here.</p>
-        <button class="secondary-btn" style="margin-top:16px" onclick="refreshLearningData()">Refresh Results</button>
       </div>`;
     return;
   }
 
   container.innerHTML = assessmentRows.map(row => {
     const course = getCourse(row.course_id);
-    const name = course?.name || row.course_name || row.course_id || "Course";
-    const status = getAssessmentStatus(row);
-    const score = formatAssessmentScore(row.assessment_score);
+    const name = course?.name || row.course_id;
+    const passed = !!row.assessment_passed;
+    const score = row.assessment_score;
 
     return `
       <div class="progress-card">
         <div class="progress-card-top">
           <div>
-            <div class="course-category" style="margin-bottom:7px">
-              ${escapeHTML(getLevelLabel(row.level))} LEVEL
-            </div>
-            <h3>${escapeHTML(name)} Assessment</h3>
-            <p>Assessment score: <strong style="color:#18243b">${escapeHTML(score)}</strong></p>
+            <h3>${escapeHTML(name)} — ${escapeHTML(getLevelLabel(row.level))}</h3>
+            <p>Assessment score: ${score === null || score === undefined ? "Not recorded" : `${escapeHTML(score)}%`}</p>
           </div>
-          <span class="status-pill ${status.className}">
-            ${escapeHTML(status.label)}
-          </span>
+          <span class="status-pill ${passed ? "done" : "pending"}">${passed ? "PASSED" : "NOT PASSED"}</span>
         </div>
-
         <div class="progress-foot" style="margin-top:14px">
           <span>Last updated ${escapeHTML(formatDate(row.updated_at))}</span>
-          <span>${escapeHTML(status.description)}</span>
+          <span>${passed ? "Certificate eligible" : "Further learning required"}</span>
         </div>
       </div>`;
   }).join("");
 }
 
-/* CERTIFICATES */
+// ==========================================
+// CERTIFICATES
+// ==========================================
+
+// The course pages currently record completed lessons and assessment_passed.
+// They unlock the assessment after lesson completion. Therefore, a passed
+// assessment is treated as the current certificate eligibility signal.
+// Permanent, verifiable certificate issuance needs a trusted backend.
 
 function getEligibleCertificates() {
   return courseProgress.filter(row =>
-    isAssessmentPassed(row.assessment_passed)
+    row.assessment_passed === true
   );
 }
 
@@ -1690,8 +1494,7 @@ function getStudentName() {
 
 function printCertificate(index) {
   const row = certificateRecords[index];
-
-  if (!row || !isAssessmentPassed(row.assessment_passed)) {
+  if (!row || !row.assessment_passed) {
     showToast("Certificate is not available.");
     return;
   }
@@ -1757,7 +1560,9 @@ h1{font-family:Georgia,serif;font-size:38px;margin:0 0 18px;color:#102344}
   certificateWindow.document.close();
 }
 
-/* RENDER ALL LEARNING VIEWS */
+// ==========================================
+// RENDER ALL LEARNING VIEWS
+// ==========================================
 
 function renderLearningDashboard() {
   renderMyCourses();
@@ -1768,7 +1573,9 @@ function renderLearningDashboard() {
   renderCertificates();
 }
 
-/* AUTHENTICATION */
+// ==========================================
+// AUTHENTICATION
+// ==========================================
 
 async function initialise() {
   if (!navigator.onLine) {
@@ -1828,6 +1635,7 @@ async function initialise() {
 
     registerAuthListener();
 
+    // Load profile and learning data after dashboard becomes visible.
     await Promise.all([
       loadStudentProfile(currentUser),
       refreshLearningData(),
@@ -1845,7 +1653,9 @@ async function initialise() {
   }
 }
 
-/* AUTH STATE LISTENER */
+// ==========================================
+// AUTH STATE LISTENER
+// ==========================================
 
 function registerAuthListener() {
   if (!db || authListenerRegistered) return;
@@ -1863,7 +1673,9 @@ function registerAuthListener() {
   });
 }
 
-/* LOGOUT */
+// ==========================================
+// LOGOUT
+// ==========================================
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   if (!db) {
@@ -1887,7 +1699,9 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   }
 });
 
-/* LANGUAGE TOGGLE */
+// ==========================================
+// LANGUAGE TOGGLE
+// ==========================================
 
 const translations = {
   en:{
@@ -1935,7 +1749,9 @@ function toggleLanguage() {
 
 document.getElementById("languageBtn").addEventListener("click", toggleLanguage);
 
-/* REFRESH WHEN STUDENT RETURNS TO DASHBOARD */
+// ==========================================
+// REFRESH WHEN STUDENT RETURNS TO DASHBOARD
+// ==========================================
 
 let lastRefresh = 0;
 
@@ -1959,21 +1775,22 @@ document.addEventListener("visibilitychange", () => {
   refreshLearningData();
 });
 
+// ==========================================
+// INTERNET CONNECTION MONITOR
+// ==========================================
+
 window.addEventListener("offline", () => {
   showToast("Internet connection lost.");
 });
 
 window.addEventListener("online", () => {
   showToast("Internet connection restored.");
-  if (db && currentUser) {
-    refreshLearningData();
-    if (document.getElementById("view-resources").classList.contains("active")) {
-      loadTrainingResources(true);
-    }
-  }
+  if (db && currentUser) refreshLearningData();
 });
 
-/* GLOBAL ERROR HANDLING */
+// ==========================================
+// GLOBAL ERROR HANDLING
+// ==========================================
 
 window.addEventListener("error", function(event) {
   console.error("Page error:", event.message);
@@ -1994,7 +1811,9 @@ window.addEventListener("unhandledrejection", function(event) {
   console.error("Unhandled promise rejection:", event.reason);
 });
 
-/* START APPLICATION */
+// ==========================================
+// START APPLICATION
+// ==========================================
 
 function startApplication() {
   if (appStarted) return;
@@ -2026,29 +1845,67 @@ if (document.readyState === "loading") {
 </a>
 
 <style>
-.whatsapp-float{
-  position:fixed;bottom:25px;right:25px;width:62px;height:62px;
-  background:#25D366;color:white;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  z-index:99999;box-shadow:0 5px 20px rgba(0,0,0,.25);
-  text-decoration:none;transition:.3s ease;
-  animation:whatsappPulse 2s infinite;
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 62px;
+  height: 62px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  box-shadow: 0 5px 20px rgba(0,0,0,.25);
+  text-decoration: none;
+  transition: .3s ease;
+  animation: whatsappPulse 2s infinite;
 }
-.whatsapp-float svg{width:35px;height:35px}
-.whatsapp-float:hover{transform:scale(1.1);background:#1ebe5d}
-.whatsapp-tooltip{
-  position:absolute;right:75px;background:#102B46;color:white;
-  padding:11px 16px;border-radius:9px;font-size:13px;
-  white-space:nowrap;opacity:0;visibility:hidden;transition:.3s;
+
+.whatsapp-float svg {
+  width: 35px;
+  height: 35px;
 }
-.whatsapp-float:hover .whatsapp-tooltip{opacity:1;visibility:visible}
-@keyframes whatsappPulse{
-  0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}
-  70%{box-shadow:0 0 0 13px rgba(37,211,102,0)}
-  100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background: #1ebe5d;
 }
-@media(max-width:600px){
-  .whatsapp-float{width:56px;height:56px;bottom:18px;right:18px}
+
+.whatsapp-tooltip {
+  position: absolute;
+  right: 75px;
+  background: #102B46;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes whatsappPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
+  70% { box-shadow: 0 0 0 13px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+@media(max-width:600px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    bottom: 18px;
+    right: 18px;
+  }
 }
 </style>
 
